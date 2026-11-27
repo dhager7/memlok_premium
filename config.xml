@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='utf-8'?>
-<widget android-versionCode="13" id="com.agilebuilders.memlokp" version="1.0.0"
+<widget android-versionCode="14" id="com.agilebuilders.memlokp" version="1.0.0"
         xmlns:tools="http://schemas.android.com/tools"
         xmlns="https://www.w3.org/ns/widgets"
         xmlns:android="http://schemas.android.com/apk/res/android"
@@ -74,7 +74,7 @@ MemLok Bible Scripture Memory
         </plugin>
         <uses-permission android:name="android.permission.INTERNET" />
         <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
-        <preference name="AndroidWindowSplashScreenAnimatedIcon" value="www/res/screen/android/Premium MemLok Logo in Glowing Circle.png" />
+        <preference name="AndroidWindowSplashScreenAnimatedIcon" value="www/res/screen/android/memlok-premium.png" />
         <preference name="AndroidWindowSplashScreenBackground" value="#E29929" />
         <preference name="AndroidPersistentFileLocation" value="Compatibility" />
         <plugin name="cordova-plugin-androidx-adapter" />
