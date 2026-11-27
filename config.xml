@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='utf-8'?>
-<widget android-versionCode="18" id="com.agilebuilders.memlokp" version="1.0.0"
+<widget android-versionCode="19" id="com.agilebuilders.memlokp" version="1.0.0"
         xmlns:tools="http://schemas.android.com/tools"
         xmlns="https://www.w3.org/ns/widgets"
         xmlns:android="http://schemas.android.com/apk/res/android"
@@ -105,8 +105,8 @@ MemLok Bible Scripture Memory
         <icon gap:density="mdpi" gap:platform="android" src="www/res/icon/android/icon-48-mdpi.png" />
         <icon gap:density="hdpi" gap:platform="android" src="www/res/icon/android/icon-72-hdpi.png" />
         <icon gap:density="xhdpi" gap:platform="android" src="www/res/icon/android/icon-96-xhdpi.png" />
-        <icon gap:density="xxhdpi" gap:platform="android" src="www/res/icon/android/icon-144-xhdpi.png" />
-        <icon gap:density="xxxhdpi" gap:platform="android" src="www/res/icon/android/icon-192-xhdpi.png" />
+        <icon gap:density="xxhdpi" gap:platform="android" src="www/res/icon/android/icon-144-xxhdpi.png" />
+        <icon gap:density="xxxhdpi" gap:platform="android" src="www/res/icon/android/icon-192-xxxhdpi.png" />
          </platform>
     <preference name="DisallowOverscroll" value="true" />
     <preference name="phonegap-version" value="cli-9.0.0" />
