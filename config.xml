@@ -101,11 +101,7 @@ MemLok Bible Scripture Memory
         <preference name="android-targetSdkVersion" value="36" />
         <preference name="android-compileSdkVersion" value="36" />
         <preference name="android-installLocation" value="auto" />
-        <icon gap:density="ldpi" gap:platform="android" src="www/res/icon/android/icon-36-ldpi.png" />
-        <icon gap:density="mdpi" gap:platform="android" src="www/res/icon/android/icon-48-mdpi.png" />
-        <icon gap:density="hdpi" gap:platform="android" src="www/res/icon/android/icon-72-hdpi.png" />
-        <icon gap:density="xhdpi" gap:platform="android" src="www/res/icon/android/icon-96-xhdpi.png" />
-    </platform>
+         </platform>
     <preference name="DisallowOverscroll" value="true" />
     <preference name="phonegap-version" value="cli-9.0.0" />
     <preference name="permissions" value="none" />

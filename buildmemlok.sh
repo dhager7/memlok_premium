@@ -1,19 +1,11 @@
 #!/bin/zsh
 
-echo "Building..."
+echo "Build Prep..."
 buildincrement.sh
 
 ./androidbuild.sh
 
-echo "build 1"
-
-./androidbuild.sh
-
-echo 'build 2'
-
-cordova build android --release -- --packageType=bundle
- 
-cordova build android --release -- --packageType=bundle
+echo 'build'
 
 cordova build android --release --buildConfig=build.json
 
