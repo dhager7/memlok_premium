@@ -338,9 +338,9 @@ var mobileDevice = {
             if (app.device.model && app.device.model.search('iPad') >= 0) {
                 app.isiPad = true;
                 iPadSetup();
-                screen.orientation.unlock();
+ //               screen.orientation.unlock();
             } else {
-                screen.orientation.lock('portrait');
+ //               screen.orientation.lock('portrait');
                 app.isiPad = false;
             }
         }

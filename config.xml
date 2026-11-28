@@ -19,6 +19,8 @@ MemLok Bible Scripture Memory
         </config-file>
     </platform>
     <platform name="ios">
+        <icon src="res/icon/icon-1024.png" />
+        <splash src="res/screen/ios/Default@2x~universal~anyany.png" />
         <plugin name="cordova-plugin-camera">
         </plugin>
         <plugin name="cordova-plugin-purchase" source="npm" version="^13.x" />
@@ -34,30 +36,8 @@ MemLok Bible Scripture Memory
         <config-file mode="merge" parent="NSPhotoLibraryUsageDescription" target="*-Info.plist">
             <string>MemLok accesses your photo library so you can select a photo to use as a visual memory prompt on a custom Bible verse card. For example, you can choose a family or nature photo to help you remember a verse.</string>
         </config-file>
-        <splash src="www/res/screen/ios/Default@2x~universal~anyany.jpg" />
-        <icon height="1024" src="www/res/icon/ios/icon-1024.png" width="1024" />
-        <icon height="76" src="www/res/icon/ios/icon-76.png" width="76" />
-        <icon height="114" src="www/res/icon/ios/icon-50@2x.png" width="114" />
-        <icon height="152" src="www/res/icon/ios/icon-76@2x.png" width="152" />
-        <icon height="180" src="www/res/icon/ios/icon-60@3x.png" width="180" />
-        <icon height="60" src="www/res/icon/ios/icon-60.png" width="60" />
-        <icon height="120" src="www/res/icon/ios/icon-60@2x.png" width="120" />
-        <icon height="29" src="www/res/icon/ios/icon-small.png" width="29" />
-        <icon height="58" src="www/res/icon/ios/icon-small@2x.png" width="58" />
-        <icon height="40" src="www/res/icon/ios/icon-40.png" width="40" />
-        <icon height="80" src="www/res/icon/ios/icon-40@2x.png" width="80" />
-        <icon height="120" src="www/res/icon/ios/icon-40@3x.png" width="120" />
-        <icon height="57" src="www/res/icon/ios/icon.png" width="57" />
-        <icon height="72" src="www/res/icon/ios/icon-72.png" width="72" />
-        <icon height="144" src="www/res/icon/ios/icon-72@2x.png" width="144" />
-        <icon height="29" src="www/res/icon/ios/icon-small.png" width="29" />
-        <icon height="58" src="www/res/icon/ios/icon-small@2x.png" width="58" />
-        <icon height="87" src="www/res/icon/ios/icon-small@3x.png" width="87" />
-        <icon height="50" src="www/res/icon/ios/icon-50.png" width="50" />
-        <icon height="100" src="www/res/icon/ios/icon-50@2x.png" width="100" />
-        <icon height="50" src="www/res/icon/ios/icon-small-50.png" width="50" />
-        <icon height="100" src="www/res/icon/ios/icon-small-50@2x.png" width="100" />
-        <icon height="167" src="www/res/icon/ios/icon-83.5x83.5@2x.png" width="167" />
+        <splash src="www/res/screen/ios/Default@2x~universal~anyany.png" />
+        <icon height="1024" src="www/res/icon/icon-1024.png" width="1024" />
     </platform>
     <platform name="android">
         <resource-file
@@ -74,7 +54,7 @@ MemLok Bible Scripture Memory
         </plugin>
         <uses-permission android:name="android.permission.INTERNET" />
         <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
-        <preference name="AndroidWindowSplashScreenAnimatedIcon" value="www/res/screen/android/memlokppp-premium.png" />
+        <preference name="AndroidWindowSplashScreenAnimatedIcon" value="www/res/screen/android/memlokppppppppp-premium.png" />
         <preference name="AndroidWindowSplashScreenBackground" value="#E29929" />
         <preference name="AndroidPersistentFileLocation" value="Compatibility" />
         <plugin name="cordova-plugin-androidx-adapter" />
@@ -175,7 +155,7 @@ MemLok Bible Scripture Memory
     </feature>
     <platform name="android">
         <allow-intent href="market:*" />
-        <allow-intent href="*://*.memlokpppapp.com/*" />
+        <allow-intent href="*://*.memlokpppppppppapp.com/*" />
         <allow-intent href="*://*.stbaserver.com/*" />
         <allow-intent href="http://*/*" />
         <allow-intent href="https://*/*" />
@@ -183,18 +163,18 @@ MemLok Bible Scripture Memory
         <allow-intent href="sms:*" />
         <allow-intent href="mailto:*" />
         <allow-intent href="geo:*" />
-        <allow-intent href="https://www.memlokpppapp.com/*" />
+        <allow-intent href="https://www.memlokpppppppppapp.com/*" />
         <allow-intent href="https://www.stbaserver.com/*" />
     </platform>
     <platform name="ios">
         <allow-intent href="itms:*" />
         <allow-intent href="itms-apps:*" />
     </platform>
-    <access origin="https://www.memlokpppapp.com/*" />
-    <access origin="https://www.memlokpppapp.com/online" />
-    <access origin="https://www.memlokpppapp.com/version" />
+    <access origin="https://www.memlokpppppppppapp.com/*" />
+    <access origin="https://www.memlokpppppppppapp.com/online" />
+    <access origin="https://www.memlokpppppppppapp.com/version" />
     <access origin="https://www.stbaserver.com/*" />
-    <allow-intent href="*://*.memlokpppapp.com/*" />
+    <allow-intent href="*://*.memlokpppppppppapp.com/*" />
     <allow-intent href="*://*.stbaserver.com/*" />
     <allow-intent href="http://*/*" />
     <allow-intent href="https://*/*" />
