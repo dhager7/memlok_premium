@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='utf-8'?>
-<widget android-versionCode="19" id="com.agilebuilders.memlokp" version="1.0.0"
+<widget android-versionCode="19" id="com.agilebuilders.memlokpppp" version="1.0.0"
         xmlns:tools="http://schemas.android.com/tools"
         xmlns="https://www.w3.org/ns/widgets"
         xmlns:android="http://schemas.android.com/apk/res/android"
@@ -74,7 +74,7 @@ MemLok Bible Scripture Memory
         </plugin>
         <uses-permission android:name="android.permission.INTERNET" />
         <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
-        <preference name="AndroidWindowSplashScreenAnimatedIcon" value="www/res/screen/android/memlok-premium.png" />
+        <preference name="AndroidWindowSplashScreenAnimatedIcon" value="www/res/screen/android/memlokppp-premium.png" />
         <preference name="AndroidWindowSplashScreenBackground" value="#E29929" />
         <preference name="AndroidPersistentFileLocation" value="Compatibility" />
         <plugin name="cordova-plugin-androidx-adapter" />
@@ -175,7 +175,7 @@ MemLok Bible Scripture Memory
     </feature>
     <platform name="android">
         <allow-intent href="market:*" />
-        <allow-intent href="*://*.memlokapp.com/*" />
+        <allow-intent href="*://*.memlokpppapp.com/*" />
         <allow-intent href="*://*.stbaserver.com/*" />
         <allow-intent href="http://*/*" />
         <allow-intent href="https://*/*" />
@@ -183,18 +183,18 @@ MemLok Bible Scripture Memory
         <allow-intent href="sms:*" />
         <allow-intent href="mailto:*" />
         <allow-intent href="geo:*" />
-        <allow-intent href="https://www.memlokapp.com/*" />
+        <allow-intent href="https://www.memlokpppapp.com/*" />
         <allow-intent href="https://www.stbaserver.com/*" />
     </platform>
     <platform name="ios">
         <allow-intent href="itms:*" />
         <allow-intent href="itms-apps:*" />
     </platform>
-    <access origin="https://www.memlokapp.com/*" />
-    <access origin="https://www.memlokapp.com/online" />
-    <access origin="https://www.memlokapp.com/version" />
+    <access origin="https://www.memlokpppapp.com/*" />
+    <access origin="https://www.memlokpppapp.com/online" />
+    <access origin="https://www.memlokpppapp.com/version" />
     <access origin="https://www.stbaserver.com/*" />
-    <allow-intent href="*://*.memlokapp.com/*" />
+    <allow-intent href="*://*.memlokpppapp.com/*" />
     <allow-intent href="*://*.stbaserver.com/*" />
     <allow-intent href="http://*/*" />
     <allow-intent href="https://*/*" />
