@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='utf-8'?>
-<widget android-versionCode="19" id="com.agilebuilders.memlokpppp" version="1.0.0"
+<widget android-versionCode="22" id="com.agilebuilders.memlokp" version="1.0.0"
         xmlns:tools="http://schemas.android.com/tools"
         xmlns="https://www.w3.org/ns/widgets"
         xmlns:android="http://schemas.android.com/apk/res/android"
@@ -97,7 +97,7 @@ MemLok Bible Scripture Memory
         <preference name="SplashMaintainAspectRatio" value="true" />
         <preference name="SplashScreenSpinnerColor" value="#ccffff" />
         <preference name="AndroidPersistentFileLocation" value="Compatibility" />
-        <preference name="android-minSdkVersion" value="23" />
+        <preference name="android-minSdkVersion" value="25" />
         <preference name="android-targetSdkVersion" value="36" />
         <preference name="android-compileSdkVersion" value="36" />
         <preference name="android-installLocation" value="auto" />
