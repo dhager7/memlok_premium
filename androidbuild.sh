@@ -1,7 +1,7 @@
 #bash
 rm -rf platforms/android
 rm -rf plugins
-version=$(grep 'com.agilebuilders.memlok' config.xml | cut -d '"' -f 6)
+version=$(grep 'com.agilebuilders.memlokp' config.xml | cut -d '"' -f 6)
 echo $version
 myDate=$(date)
 echo $myDate
