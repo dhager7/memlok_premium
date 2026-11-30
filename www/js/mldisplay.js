@@ -82,10 +82,18 @@ function imageSource(pictureId, id, review) {
 	if (pictureId >= mlConstants.userImagesStartingIndex) {
 		if (!app.userImages[parseInt(pictureId)] ) {
 			memlokServer.getImage(parseInt(pictureId), function (image) {
-				imageSrc = 'data:image/png;base64,' + app.userImages[parseInt(pictureId)];
+                if (pictureId < 2000000) {
+                    imageSrc = 'data:image/png;base64,' + app.userImages[parseInt(pictureId)];
+                } else {
+                    imageSrc = 'data:image/webp;base64,' + app.userImages[parseInt(pictureId)];
+                }
 			})
 		} else {
-			imageSrc = 'data:image/png;base64,' + app.userImages[parseInt(pictureId)];
+            if (pictureId < 2000000) {
+                imageSrc = 'data:image/png;base64,' + app.userImages[parseInt(pictureId)];
+            } else {
+                imageSrc = 'data:image/webp;base64,' + app.userImages[parseInt(pictureId)];
+            }
 			return imageSrc;
 		}
 	} else {
@@ -101,18 +109,26 @@ function imageSourcea(pictureId, id, review) {
 	}
 	var imageSrc = 'imga/' + pictureId + '.webp';
 
-	if (pictureId >= mlConstants.userImagesStartingIndex) {
-		if (!app.userImages[parseInt(pictureId)] ) {
-			memlokServer.getImage(parseInt(pictureId), function (image) {
-				imageSrc = 'data:image/png;base64,' + app.userImages[parseInt(pictureId)];
-			})
-		} else {
-			imageSrc = 'data:image/png;base64,' + app.userImages[parseInt(pictureId)];
-			return imageSrc;
-		}
-	} else {
-		return imageSrc;
-	}
+    if (pictureId >= mlConstants.userImagesStartingIndex) {
+        if (!app.userImages[parseInt(pictureId)] ) {
+            memlokServer.getImage(parseInt(pictureId), function (image) {
+                if (pictureId < 2000000) {
+                    imageSrc = 'data:image/png;base64,' + app.userImages[parseInt(pictureId)];
+                } else {
+                    imageSrc = 'data:image/webp;base64,' + app.userImages[parseInt(pictureId)];
+                }
+            })
+        } else {
+            if (pictureId < 2000000) {
+                imageSrc = 'data:image/png;base64,' + app.userImages[parseInt(pictureId)];
+            } else {
+                imageSrc = 'data:image/webp;base64,' + app.userImages[parseInt(pictureId)];
+            }
+            return imageSrc;
+        }
+    } else {
+        return imageSrc;
+    }
 }
 
 
@@ -123,12 +139,20 @@ function imageSourceReview(pictureId, id, review) {
 	if (pictureId >= mlConstants.userVersesStartingIndex) {
 		if (!app.userImages[parseInt(pictureId)] ) {
 			memlokServer.getImage(parseInt(pictureId), function (image) {
-				imageSrc = 'data:image/png;base64,' + app.userImages[parseInt(pictureId)];
+                if (pictureId < 2000000) {
+                    imageSrc = 'data:image/png;base64,' + app.userImages[parseInt(pictureId)];
+                } else {
+                    imageSrc = 'data:image/webp;base64,' + app.userImages[parseInt(pictureId)];
+                }
                 app.imageSrc = imageSrc;
                 return imageSrc;
 			})
 		} else {
-			imageSrc = 'data:image/png;base64,' + app.userImages[parseInt(pictureId)];
+            if (pictureId < 2000000) {
+                imageSrc = 'data:image/png;base64,' + app.userImages[parseInt(pictureId)];
+            } else {
+                imageSrc = 'data:image/webp;base64,' + app.userImages[parseInt(pictureId)];
+            }
 			return imageSrc;
 		}
 	} else {
@@ -145,11 +169,19 @@ function imageSourceReview2(pictureId, id, review) {
 	if (pictureId >= mlConstants.userVersesStartingIndex) {
 		if (!app.userImages[parseInt(pictureId)]) {
 			memlokServer.getImage(parseInt(pictureId), function (image) {
-				imageSrc = 'data:image/png;base64,' + app.userImages[parseInt(pictureId)];
+                if (pictureId < 2000000) {
+                    imageSrc = 'data:image/png;base64,' + app.userImages[parseInt(pictureId)];
+                } else {
+                    imageSrc = 'data:image/webp;base64,' + app.userImages[parseInt(pictureId)];
+                }
 				memlokServer.syncToServer(app.userPreferences);
 			})
 		} else {
-			imageSrc = 'data:image/png;base64,' + app.userImages[parseInt(pictureId)];
+            if (pictureId < 2000000) {
+                imageSrc = 'data:image/png;base64,' + app.userImages[parseInt(pictureId)];
+            } else {
+                imageSrc = 'data:image/webp;base64,' + app.userImages[parseInt(pictureId)];
+            }
 			return imageSrc;
 		}
 	} else {
@@ -218,5 +250,3 @@ function displayHelps() {
 
 
 }
-
-

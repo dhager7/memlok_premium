@@ -29,6 +29,7 @@ mlConstants = {
 	dashboardLimit: 25,
 	userVersesStartingIndex: 1000000,
 	userImagesStartingIndex: 1000000,
+    userImagesStartingIndexWebp: 2000000,
 
 
 	reviewWordLength: 3,

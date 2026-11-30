@@ -480,10 +480,11 @@
             Image
         </button>
     </div>
-    <div class=" userFontSize text-center">
-    Verse Hint <span class="userFontSize text-danger font-weight-bold">(only one hint per verse)</span>
+
+    <div class=" userFontSize text-center mb-3 mt-2" style="clear: both; display: block;">
+        Verse Hint <span class="userFontSize text-danger font-weight-bold">(only one hint per verse)</span>
     </div>
-    <div class=" ml-2 d-flex flex-row text-center userFontSize">
+     <div class=" ml-2 d-flex flex-row text-center userFontSize">
               <textarea id="hintInput" style="width: 100%; height: 100%;" class="mr-2 userFontSize createVerseInputForm"
                         name="hintInput"
                         placeholder="Enter a hint for this verse (only one hint per verse)..."
@@ -493,6 +494,24 @@
         <div class=" h2 text-center">Choose an Image</div>
         <p class="userFontSize centerText mb-2">Select an image from your preferred image library.</p>
         <p class="userFontSize centerText mb-2 blue-underlined jsTipsCreatingPics">Tips for creating great images</p>
+         <div class="review-border-div ">
+            <div class=" userFontSize  text-center mb-3 mt-2" style="font-weight: bold;">
+                Generate Image with Verse Prompt
+            </div>
+            <div class=" ml-2 d-flex flex-row text-center userFontSize">
+              <textarea id="versePrompt" style="width: 100%; height: 100%;" class="mr-2 userFontSize createVerseInputForm"
+                        name="versePrompt"
+                        placeholder="Enter first 5 to 10 words of the verse..."
+              ></textarea>
+
+                <button type="button"
+                        id="generateImageBtn"
+                        class="btn btn-primary userFontSize"
+                        onclick="generateImage()">
+                    Generate Image
+                </button>
+            </div>
+        </div>
         <div id="showUserImages" class="px-1  text-center ui-btn-dialog-medium btn-outline-memlok   jsViewUserImages  "
              data-toggle="collapse" data-target="#userImages">
 
@@ -500,6 +519,7 @@
                 class="iconmoonFont  userFontSize icon-arrow-down5"></span>
 
         </div>
+
         <div id="userImages" class="scrollable-user-images collapse "></div>
 
         <div id="importImages" class="px-1 my-2 userFontSize text-center ui-btn-dialog-medium btn-outline-memlok"
