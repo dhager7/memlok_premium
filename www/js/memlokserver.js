@@ -455,7 +455,18 @@ function featureNotAvailable(message) {
         }
     );
 }
+function generateImage(){
+    let versePrompt = $("#versePrompt").val().trim();
+    let reference = generateReference(app.editVerse);
+    memlokServer.generateImageFromPrompt (reference, versePrompt, function (dataURL) {
+            memlokServer.writeImage(dataURL, 0)
+          },
+        () => {
+            alert('error generating image');
+        })
 
+//    memlokServer.writeImage(dataURL, 0)
+}
 var memlokServer = {
 
     serverPort: 'https://memlokapp.com:443',
@@ -490,6 +501,34 @@ var memlokServer = {
             });
         }
     },
+    generateImageFromPrompt: function (reference, prompt, successCB, errorCB) {
+        if (app.online === true) {
+            mlLoading('show');
+            $.ajax({
+                timeout: app.timeout,
+                url: this.serverPort + "/generate/image/" + reference+ '/' + prompt,
+                dataType: "JSON",
+                type: 'GET',
+                cache: false,
+                error: function (xhr, ajaxOptions, thrownError) {
+                    mlLoading('hide');
+                },
+                success: function (returnJSON) {
+                    mlLoading('hide');
+                    if (returnJSON.error) {
+                        if (errorCB) {
+                            errorCB(returnJSON.error);
+                        }
+                        return;
+                    }
+                    if (successCB) {
+                        successCB(returnJSON);
+                    }
+                }
+            })
+        }
+    },
+
     getUpdates: function ( successCB) {
 
         if (app.online === true) {

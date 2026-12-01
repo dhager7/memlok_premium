@@ -20,7 +20,7 @@
 var app;
 var _test = false;
 var _trace = 0;
-
+window.memlokServer = memlokServer;
 /**
  * Convert a base64 string in a Blob according to the data and contentType.
  *
