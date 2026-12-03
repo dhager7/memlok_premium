@@ -1218,7 +1218,7 @@ function saveImage() {
         dataURL = canvas.toDataURL("image/png");
     }
     dataURL = dataURL.substring(dataURL.indexOf(',') + 1);
-    memlokServer.writeImage(dataURL, 0);
+    memlokServer.writeImage(dataURL, 0, importImageFinish);
 
 
 }
@@ -3810,6 +3810,8 @@ app = {
                 app.editVerse.topic = newVerse.topic;
                 app.secondVerseImage = false;
                 setupNewImages();
+                $('#versePrompt').val(app.editVerse.scripture.split(' ').slice(0, 9).toString().replace(/,/ig, " "))
+
                 mlShowPage('addNewVerseImage');
                 showFirstImage();
             }

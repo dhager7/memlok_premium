@@ -494,11 +494,13 @@
         <div class=" h2 text-center">Choose an Image</div>
         <p class="userFontSize centerText mb-2">Select an image from your preferred image library.</p>
         <p class="userFontSize centerText mb-2 blue-underlined jsTipsCreatingPics">Tips for creating great images</p>
-         <div class="review-border-div ">
-            <div class=" userFontSize  text-center mb-3 mt-2" style="font-weight: bold;">
-                Generate Image with Verse Prompt
+
+        <div id="generateImage" class="px-1  text-center ui-btn-dialog-medium btn-outline-memlok userFontSize  "
+             data-toggle="collapse" data-target="#generateImageCollapse">
+            GENERATE IMAGE
             </div>
-            <div class=" ml-2 d-flex flex-row text-center userFontSize">
+
+            <div id="generateImageCollapse" class=" panel-collapse collapse  text-center userFontSize">
               <textarea id="versePrompt" style="width: 100%; height: 100%;" class="mr-2 userFontSize createVerseInputForm"
                         name="versePrompt"
                         placeholder="Enter first 5 to 10 words of the verse..."
@@ -511,8 +513,10 @@
                     Generate Image
                 </button>
             </div>
-        </div>
-        <div id="showUserImages" class="px-1  text-center ui-btn-dialog-medium btn-outline-memlok   jsViewUserImages  "
+
+
+
+          <div id="showUserImages" class="px-1  text-center ui-btn-dialog-medium btn-outline-memlok   jsViewUserImages  "
              data-toggle="collapse" data-target="#userImages">
 
             <span class="HTMLShowUserImages userFontSize "></span><span

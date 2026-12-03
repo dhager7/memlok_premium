@@ -459,7 +459,7 @@ function generateImage(){
     let versePrompt = $("#versePrompt").val().trim();
     let reference = generateReference(app.editVerse);
     memlokServer.generateImageFromPrompt (reference, versePrompt, function (dataURL) {
-            memlokServer.writeImage(dataURL, 0)
+            memlokServer.writeImage(dataURL, 0, generateImageFinish)
           },
         () => {
             alert('error generating image');
@@ -467,6 +467,46 @@ function generateImage(){
 
 //    memlokServer.writeImage(dataURL, 0)
 }
+
+function importImageFinish(imageId) {
+    $('#imagesImport').collapse('hide');
+    BootstrapDialog.show({
+        title: 'IMAGE ADDED',
+        closable: false,
+        message: property.imageSaved,
+        buttons: [{
+            label: 'OK',
+            cssClass: 'ui-btn-dialog-small btn-outline-memlok aleft',
+            action: function (dialogRef) {
+                dialogRef.close();
+                mlShowPage(browserHistoryBack());
+                userChooseImage(imageId);
+                viewUserImages(true); //Update the imported images display
+            }
+        }],
+        draggable: true
+    });
+}
+
+function generateImageFinish(imageId) {
+    $('#generateImage').collapse("hide");
+    BootstrapDialog.show({
+        title: 'IMAGE GENERATED',
+        closable: false,
+        message: property.imageSaved,
+        buttons: [{
+            label: 'OK',
+            cssClass: 'ui-btn-dialog-small btn-outline-memlok aleft',
+            action: function (dialogRef) {
+                dialogRef.close();
+                userChooseImage(imageId);
+                viewUserImages(true); //Update the imported images display
+            }
+        }],
+        draggable: true
+    });
+}
+
 var memlokServer = {
 
     serverPort: 'https://memlokapp.com:443',
@@ -2888,7 +2928,7 @@ var memlokServer = {
         }
     },
 
-    writeImage: function (dataURL, share) {
+    writeImage: function (dataURL, share, successCB) {
         var newImage = {
             share: share,
             image: dataURL,
@@ -2913,23 +2953,7 @@ var memlokServer = {
                     app.userImages[imageId] = dataURL;
 
                     $('#userImages').collapse('show');
-                    $('#imagesImport').collapse('hide');
-                    BootstrapDialog.show({
-                        title: 'IMAGE ADDED',
-                        closable: false,
-                        message: property.imageSaved,
-                        buttons: [{
-                            label: 'OK',
-                            cssClass: 'ui-btn-dialog-small btn-outline-memlok aleft',
-                            action: function (dialogRef) {
-                                dialogRef.close();
-                                mlShowPage(browserHistoryBack());
-                                userChooseImage(imageId);
-                                viewUserImages(true); //Update the imported images display
-                            }
-                        }],
-                        draggable: true
-                    });
+                    successCB(imageId);
 
                 }
             });
