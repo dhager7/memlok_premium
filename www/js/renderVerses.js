@@ -544,8 +544,8 @@ function getReviewCardPos() {
         return parseInt(window.localStorage.getItem('reviewPos') || 0);
     } else {
         let pos = parseInt(window.localStorage.getItem('seldomReviewPos') || 0);
-        var verse = getVerseById(mldisplay.reviewVerseFlowVerses[pos]);
-        if (mldisplay.reviewVerseFlowVerses.length > 0) {
+        if (mldisplay.reviewVerseFlowVerses.length !== 0) {
+            var verse = getVerseById(mldisplay.reviewVerseFlowVerses[pos]);
             while (!verse) {
                 if (pos < mldisplay.reviewVerseFlowVerses.length - 1) {
                     pos++;
@@ -556,6 +556,7 @@ function getReviewCardPos() {
             }
         } else {
             pos = 0;
+            window.localStorage.setItem('seldomReviewPos', 0)
         }
         app.seldomReviewPos = pos;
         return pos;
