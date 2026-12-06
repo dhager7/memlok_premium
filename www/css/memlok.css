@@ -4208,3 +4208,8 @@ header {
     width: 50%;
     padding: 3px 8px;
 }
+
+#verseInput {
+    height: 25% !important;
+    width: 100%;
+}

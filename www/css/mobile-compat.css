@@ -1,0 +1,38 @@
+/* Hide inactive pages */
+[data-role="page"] {
+    display: none;
+    width: 100%;
+    min-height: 100vh;
+    box-sizing: border-box;
+}
+
+/* Display the active page */
+[data-role="page"].ui-page-active {
+    display: block;
+}
+
+/* Content styling */
+[data-role="content"] {
+    box-sizing: border-box;
+    padding: 1em;
+}
+
+/* Dark theme */
+.ui-page-theme-b {
+    background-color: #ffffff !important;
+    color: #000000;
+}
+
+/* Basic grid block styling */
+.ui-block-a {
+    box-sizing: border-box;
+    float: left;
+    clear: left;
+}
+
+/* Clear floated content */
+[data-role="content"]::after {
+    content: "";
+    display: table;
+    clear: both;
+}
