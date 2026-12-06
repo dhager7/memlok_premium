@@ -185,7 +185,7 @@ function mlShowPage(name, transition) {
             displayTransition = 'flip';
         }
         $.mobile.changePage($('#' + name), {transition: displayTransition});
-        $.mobile.pushStateEnabled = false;
+  //      $.mobile.pushStateEnabled = false;
         if (name === 'startup') {
             app.browserHistory = ['startup', 'startup'];
         }
@@ -247,7 +247,7 @@ function androidBrowserHistoryBack() {
 
 
 function mlLoading(state) {
-    $.mobile.loading(state);
+//    $.mobile.loading(state);
 }
 
 

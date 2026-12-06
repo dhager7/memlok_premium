@@ -3009,8 +3009,8 @@ app = {
 
             });
             //		memlokServer.syncToServer(app.userPreferences, syncFromServerCB);
-            $("#review-menu").menu();
-            $.mobile.zoom.disable();
+  //          $("#review-menu").menu();
+  //          $.mobile.zoom.disable();
             $('.jsElNoVerseTitle').hide();
             $('[data-submenu]').submenupicker();
 
@@ -5191,7 +5191,7 @@ function updateVerse(text) {
     app.previewText = text;
 //	renderPreviewVerse();
     mlShowPage('addNewVerseText');
-    setHeight($('#verseInput'));
+ //   setHeight($('#verseInput'));
 }
 
 

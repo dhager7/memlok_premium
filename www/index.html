@@ -22,6 +22,7 @@
     <link rel="stylesheet" href="lib/bootstrap-datepicker.css"/>
     <link rel="stylesheet" href="lib/jquery.timepicker.css"/>
     <link rel="stylesheet" href="css/memlok.css"/>
+    <link rel="stylesheet" href="css/mobile-compat.css"/>
 
 
 </head>
@@ -274,12 +275,12 @@
             </ul>
 
         </div>
-        <div class="container-fluid">
-            <div class="d-flex justify-content-between stickyFooter-topic">
+
+            <div class="d-flex justify-content-between w-100">
                 <button class=" btn btn-primary  userFontSize jsCancelNewcard ">CANCEL</button>
                 <button class=" btn btn-primary jsCheckTopic  userFontSize ">NEXT</button>
             </div>
-        </div>
+
     </div>
 
     <!--
@@ -428,10 +429,15 @@
 
         </div>
     </div>
-    <div class=" container d-flex flex-row text-center">
+    <div class="d-flex justify-content-between w-100">
+        <button class="btn btn-primary userFontSize jsCancelNewcardBegin">
+            CANCEL
+        </button>
 
-        <button class=" btn btn-primary  userFontSize jsCancelNewcardBegin ">CANCEL</button>
-        <button id="refSaveBtn" class=" btn btn-primary  userFontSize jsCheckVerseReference ">NEXT</button>
+        <button id="refSaveBtn"
+                class="btn btn-primary userFontSize jsCheckVerseReference">
+            NEXT
+        </button>
     </div>
 </section>
 
@@ -461,7 +467,7 @@
         </form>
 
     </div>
-    <div class=" container d-flex flex-row text-center">
+    <div class="d-flex justify-content-between w-100">
 
         <button class=" btn btn-primary  userFontSize jsCancelNewcard ">CANCEL</button>
         <button class=" btn btn-primary jsCheckVerseText  userFontSize ">NEXT</button>
@@ -485,30 +491,30 @@
         Verse Hint <span class="userFontSize text-danger font-weight-bold">(only one hint per verse)</span>
     </div>
      <div class=" ml-2 d-flex flex-row text-center userFontSize">
-              <textarea id="hintInput" style="width: 100%; height: 100%;" class="mr-2 userFontSize createVerseInputForm"
+              <textarea id="hintInput" style="width: 100%; height: 100%;" class="mr-2 userFontSize form-control form-control-hint "
                         name="hintInput"
                         placeholder="Enter a hint for this verse (only one hint per verse)..."
               ></textarea>
     </div>
-    <div id="addNewVerseImageContent" class="userEditFontSize  mainContent container  " data-role="content">
+    <div id="addNewVerseImageContent" class="userEditFontSize   container  " data-role="content">
         <div class=" h2 text-center">Choose an Image</div>
-        <p class="userFontSize centerText mb-2">Select an image from your preferred image library.</p>
-        <p class="userFontSize centerText mb-2 blue-underlined jsTipsCreatingPics">Tips for creating great images</p>
+        <p class="userFontSize centerText mb-2 ">Select an image from your preferred image library.</p>
+        <p class="userFontSize centerText mb-2 blue-underlined jsTipsCreatingPics ">Tips for creating great images</p>
 
         <div id="generateImage" class="px-1  text-center ui-btn-dialog-medium btn-outline-memlok userFontSize  "
              data-toggle="collapse" data-target="#generateImageCollapse">
             GENERATE IMAGE
             </div>
 
-            <div id="generateImageCollapse" class=" panel-collapse collapse  text-center userFontSize">
-              <textarea id="versePrompt" style="width: 100%; height: 100%;" class="mr-2 userFontSize createVerseInputForm"
+            <div id="generateImageCollapse" class=" panel-collapse collapse  text-center userFontSize ">
+              <textarea id="versePrompt"  style="width: 100%;" class="mr-2 mt-3 mb-3 form-control form-control-hint"
                         name="versePrompt"
                         placeholder="Enter first 5 to 10 words of the verse..."
               ></textarea>
 
                 <button type="button"
                         id="generateImageBtn"
-                        class="btn btn-primary userFontSize"
+                        class="btn btn-primary userFontSize mb-3"
                         onclick="generateImage()">
                     Generate Image
                 </button>
@@ -550,7 +556,7 @@
         </div>
 
 
-        <div id="memlok-images" class="scrollable-memlok-images collapse userFontSize">
+        <div id="memlok-images" class="scrollable-memlok-images collapse userFontSize mainContent">
 
 
             <div class="container">
@@ -577,12 +583,12 @@
                 </div>
 
             </div>
-            <div id="memLokImages"></div>
+            <div id="memLokImages" class="mainContent"></div>
 
         </div>
 
         <div class="container">
-            <div class="d-flex justify-content-between">
+            <div class="d-flex justify-content-between mainContent">
 
 
             </div>
@@ -608,7 +614,7 @@
         </script>
 
 
-        <script id="image-chosen-template" type="text/x-handlebars-template">
+        <script id="image-chosen-template" type="text/x-handlebars-template" class="">
 
 
             <div id="firstVerseImageDiv" class="">
@@ -633,11 +639,18 @@
         <div id="myImages"><h1 class="userFontSize">Original Image</h1></div>
     </div>
 
-    <div class=" container d-flex flex-row text-center">
+    <footer class="fixed-bottom bg-light border-top p-2">
+        <div class="d-flex justify-content-between w-100">
+            <button class="btn btn-primary jsCancelNewcard userFontSize">
+                CANCEL
+            </button>
 
-        <button class=" btn btn-primary jsCancelNewcard  userFontSize">CANCEL</button>
-        <button class=" btn btn-primary  userFontSize " onclick="previewAndSave()">NEXT</button>
-    </div>
+            <button class="btn btn-primary userFontSize"
+                    onclick="previewAndSave()">
+                NEXT
+            </button>
+        </div>
+    </footer>
 </section>
 
 <section id="editUserNewVerse" data-role="page" class="userFontSize ui-page-theme-b">
@@ -1921,7 +1934,7 @@
 
 </script>
 
-<section id="choose-verse" data-role="page" class="ui-page-review userFontSize ">
+<section id="choose-verse" data-role="page" class="ui-page-theme-b ui-page-review userFontSize ">
 
     <div id="choose-verse-header"></div>
 
@@ -2484,7 +2497,7 @@
 
 </section>
 
-<section id="welcome-user" data-role="page" class="ui-page-review userFontSize ">
+<section id="welcome-user" data-role="page" class="ui-page-theme-b ui-page-review userFontSize ">
 
     <div id="intro-welcome-user"></div>
     <div id="welcome-sidebar"></div>
@@ -4661,7 +4674,7 @@
     </div>
 </section>
 
-<section id="topics" data-role="page" class="userFontSize list-button-style ">
+<section id="topics" data-role="page" class="ui-page-theme-b userFontSize list-button-style ">
 
     <div data-tap-toggle="false" data-role="header" data-theme="b" data-position="fixed">
         <div id="topicsHeader" class="template-nav-header"></div>
@@ -5549,15 +5562,10 @@ current work
 
 <!-- please note thi is really an older version -->
 
-<script type="text/javascript" charset="utf-8" src="lib/jquery3.2.4.js"></script>
+<script type="text/javascript" charset="utf-8" src="lib/jquery.3.8.0.js"></script>
 
 
-<!--
 
-<script type="text/javascript" charset="utf-8" src="lib/jquery3.4.js"></script>
-<script type="text/javascript" charset="utf-8" src="lib/jquery-migrate-3.3.2.js"></script>
-
--->
 
 
 <script src="lib/popper.min.js"></script>
@@ -5571,8 +5579,7 @@ current work
 <script type="text/javascript" src="lib/moment.js"></script>
 <script type="text/javascript" charset="utf-8" src="lib/jquery.timepicker.js"></script>
 <script type="text/javascript" charset="utf-8" src="js/customizejquery.js"></script>
-<script type="text/javascript" charset="utf-8" src="lib/jquery.mobile-1.4.5.min.js"></script>
-<script type="text/javascript" charset="utf-8" src="lib/jquery-ui.min.js"></script>
+<script type="text/javascript" charset="utf-8" src="lib/mobile-compat.js"></script>
 <script type="text/javascript" charset="utf-8" src="lib/handlebars-v3.0.0.js"></script>
 <script type="text/javascript" charset="utf-8" src="lib/fabric.min.js"></script>
 
