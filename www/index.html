@@ -22,6 +22,7 @@
     <link rel="stylesheet" href="lib/bootstrap-datepicker.css"/>
     <link rel="stylesheet" href="lib/jquery.timepicker.css"/>
     <link rel="stylesheet" href="css/memlok.css"/>
+    <link rel="stylesheet" href="css/printCards.css"/>
 
 
 </head>
@@ -2966,6 +2967,8 @@
         <a class="menu-level-1 userFontSize jsElLicensed jsElOffline jsElOnline waitingListMenu  "
            href="javascript:void(0)" onclick="closeNav('{{this.menu}}'); showWaitingListPage()" tabindex="0">Waiting
             List</a>
+        <a class="menu-level-1 userFontSize jsElLicensed" href="javascript:void(0)" onclick="showPrintCardsPage()"
+           tabindex="0">Print Cards</a>
         <a class="d-none menu-level userFontSize-1 jsElLicensed  jsShowGiftCards HTMLGiftCards" tabindex="0"></a>
         <a class="menu-level-1 userFontSize jsElLicensed jsEditUserNewVerse jsElOnline HTMLEditCardMenu"
            tabindex="0"></a>
@@ -3008,6 +3011,8 @@
 	$('#flipcard').addClass('btn-header');" tabindex="0">Review Seldom Verses</a>
         <a class="menu-level-1 userFontSize jsElLicensed waitingListMenu jsElOffline jsElOnline jsWaitingList "
            onclick="closeNav('{{this.menu}}');" tabindex="0">Waiting List</a>
+        <a class="menu-level-1 userFontSize jsElLicensed" href="javascript:void(0)" onclick="showPrintCardsPage()"
+           tabindex="0">Print Cards</a>
         <a class="d-none menu-level-1 userFontSize jsElLicensed  jsShowGiftCards HTMLGiftCards" tabindex="0"></a>
         <a class="menu-level-1 userFontSize jsElLicensed jsEditUserNewVerse jsElOnline HTMLEditCardMenu"
            tabindex="0"></a>
@@ -4432,6 +4437,118 @@
 
 </section>
 
+<section id="printCards" data-role="page" class="userFontSize ui-page-theme-b">
+    <div id="printCards-header" class="sticky-top"></div>
+    <div id="printCardsContent" class="container userFontSize"></div>
+</section>
+
+<script id="print-cards-template" type="text/x-handlebars-template">
+    {{#if hasCards}}
+        <fieldset id="printCardsForm">
+            <div class="print-heading">Cards (<span id="printCardsCount"></span>)</div>
+            <label class="print-field">Group by
+                <select data-role="none" onchange="setPrintGrouping(this.value)">
+                    {{#each groupings}}
+                        <option value="{{key}}" {{#if chosen}}selected{{/if}}>{{label}}</option>
+                    {{/each}}
+                </select>
+            </label>
+            <div class="print-select-buttons">
+                <button type="button" data-role="none" class="btn-outline-memlok"
+                        onclick="selectAllPrintCards(true)">Select all</button>
+                <button type="button" data-role="none" class="btn-outline-memlok"
+                        onclick="selectAllPrintCards(false)">Select none</button>
+            </div>
+            <div id="printCardsList" class="print-list"></div>
+
+            <div class="print-heading">Size and layout</div>
+            <label class="print-field">Card size
+                <select data-role="none" onchange="setPrintOption('preset', this.value)">
+                    {{#each presets}}
+                        <option value="{{key}}" {{#if chosen}}selected{{/if}}>{{label}}</option>
+                    {{/each}}
+                </select>
+            </label>
+            <label class="print-field">Layout
+                <select data-role="none" onchange="setPrintOption('mode', this.value)">
+                    {{#each modes}}
+                        <option value="{{key}}" {{#if chosen}}selected{{/if}}>{{label}}</option>
+                    {{/each}}
+                </select>
+            </label>
+            <label class="print-field">Turn cards over
+                <select data-role="none" onchange="setPrintOption('turn', this.value)">
+                    {{#each turns}}
+                        <option value="{{key}}" {{#if chosen}}selected{{/if}}>{{label}}</option>
+                    {{/each}}
+                </select>
+            </label>
+            <label class="print-field jsPrintHome">Print sides
+                <select data-role="none" onchange="setPrintOption('sides', this.value)">
+                    {{#each sides}}
+                        <option value="{{key}}" {{#if chosen}}selected{{/if}}>{{label}}</option>
+                    {{/each}}
+                </select>
+            </label>
+            <div class="jsPrintHome">
+                <span id="printCardsPerSheet"></span> cards per sheet. For double-sided printing, choose "flip on long
+                edge".
+            </div>
+            <div class="jsPrintShop">
+                <label class="print-check">
+                    <input type="checkbox" data-role="none" {{#if cropMarks}}checked{{/if}}
+                           onchange="setPrintOption('cropMarks', this.checked)"/>
+                    Show crop marks
+                </label>
+            </div>
+
+            <div class="print-heading">Preview</div>
+            <div id="printPreviewNone">Select a card to preview it.</div>
+            <div id="printPreview">
+                <label class="print-field">Card
+                    <select id="printPreviewSelect" data-role="none" onchange="setPrintPreview(this.value)"></select>
+                </label>
+                <div>Front</div>
+                <div id="printPreviewFront"></div>
+                <div>Back</div>
+                <div id="printPreviewBack"></div>
+            </div>
+        </fieldset>
+
+        <div id="printCardsTooLong" class="print-note"></div>
+        <div id="printCardsCharacters" class="print-note"></div>
+        <div id="printCardsMany" class="print-note"></div>
+        <div class="print-tip jsPrintHome">For correct size, print at 100% / Actual size. Double-sided may not be
+            available from your phone. If not, print fronts and backs separately.
+        </div>
+        <button id="printCardsButton" type="button" data-role="none" class="btn-outline-memlok"
+                onclick="printOrShareCards()">Print / Share</button>
+        <div id="printCardsStatus" role="status"></div>
+        <div id="printCardsMessage" class="print-note" role="alert"></div>
+    {{else}}
+        <div class="text-center">You don't have any cards in your Card Deck yet.</div>
+    {{/if}}
+</script>
+
+<script id="print-cards-list-template" type="text/x-handlebars-template">
+    {{#each groups}}
+        <label class="print-check font-weight-bold">
+            <input id="printGroup{{index}}" type="checkbox" data-role="none"
+                   onchange="selectPrintGroup({{index}}, this.checked)"/>
+            {{label}} ({{count}})
+        </label>
+        {{#each cards}}
+            <label class="print-check print-group-card">
+                <input id="printCard{{id}}" type="checkbox" data-role="none"
+                       onchange="selectPrintCard({{id}}, this.checked)"/>
+                {{label}}
+                <span id="printCardProblem{{id}}" class="print-problem">Can't print</span>
+            </label>
+        {{/each}}
+    {{/each}}
+</script>
+
+
 <section id="waitingList" data-role="page" class="userFontSize ui-page-theme-b">
 
     <div id="waitingList-header" class="mb-6 "></div>
@@ -5514,6 +5631,10 @@ current work
 <script type="text/javascript" src="js/renderSocial.js"></script>
 <script type="text/javascript" src="js/renderImageCarousel.js"></script>
 <script type="text/javascript" src="js/renderPurchase.js"></script>
+<script type="text/javascript" charset="utf-8" src="lib/jspdf.umd.min.js"></script>
+<script type="text/javascript" charset="utf-8" src="lib/printCardsFonts.js"></script>
+<script type="text/javascript" charset="utf-8" src="js/printCards.js"></script>
+<script type="text/javascript" charset="utf-8" src="js/renderPrintCards.js"></script>
 <script type="text/javascript" src="js/renderContext.js"></script>
 <script type="text/javascript" src="js/notes.js"></script>
 <script type="text/javascript" src="data/verses.js"></script>

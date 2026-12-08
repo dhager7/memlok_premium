@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<!--
+  Development page for the Print Cards PDF renderer. Nothing in the app links to it.
+  Serve the www folder (for example: npx http-server www) and open /test/print-harness.html.
+  It must be served: from file:// the browser won't let a canvas export the card images.
+-->
+<html>
+<head>
+    <meta charset="utf-8"/>
+    <title>Print Cards harness</title>
+    <base href="../"/>
+    <style>
+        body { font-family: sans-serif; margin: 1rem; }
+        select, button, label { margin: 0 .5rem .5rem 0; }
+        iframe { width: 100%; height: 80vh; border: 1px solid #999; }
+        pre { background: #f4f4f4; padding: .5rem; white-space: pre-wrap; }
+    </style>
+</head>
+<body>
+<h1>Print Cards harness</h1>
+<div>
+    <select id="cards">
+        <option value="samples">Sample cards</option>
+        <option value="hundred">100 built-in cards</option>
+    </select>
+    <select id="preset"></select>
+    <select id="mode"></select>
+    <select id="turn"></select>
+    <select id="sides"></select>
+    <label><input type="checkbox" id="cropMarks"/> Crop marks</label>
+    <button onclick="showPdf()">Make PDF</button>
+    <button onclick="showFitReport()">Check every built-in verse</button>
+</div>
+<pre id="log">Ready</pre>
+<iframe id="pdf"></iframe>
+
+<script src="lib/lodash.js"></script>
+<script src="lib/moment.js"></script>
+<script src="lib/jspdf.umd.min.js"></script>
+<script src="lib/printCardsFonts.js"></script>
+<script src="data/mlconstants.js"></script>
+<script src="data/verses.js"></script>
+<script src="js/renderUserVerses.js"></script>
+<script src="js/printCards.js"></script>
+<script>
+    // Only what printCards.js needs from the rest of the app.
+    var app = {os: 'harness', online: false, userImages: [], userPreferences: {userId: 'harness'}};
+
+    function mlConsoleLog(message) {
+        console.log(message);
+    }
+
+    function drawnImage(width, height, draw) {
+        var canvas = document.createElement('canvas');
+        canvas.width = width;
+        canvas.height = height;
+        draw(canvas.getContext('2d'));
+        return canvas.toDataURL('image/png').split(',')[1];
+    }
+
+    // A transparent PNG (must print on white, not black) and a tall photo (must not be stretched).
+    app.userImages[1000001] = drawnImage(600, 400, function (context) {
+        context.fillStyle = '#2060c0';
+        context.beginPath();
+        context.arc(300, 200, 180, 0, 2 * Math.PI);
+        context.fill();
+        context.clearRect(250, 150, 100, 100);
+    });
+    app.userImages[1000002] = drawnImage(800, 1200, function (context) {
+        context.fillStyle = '#80b060';
+        context.fillRect(0, 0, 800, 1200);
+        context.strokeStyle = '#ffffff';
+        context.lineWidth = 20;
+        context.beginPath();
+        context.arc(400, 600, 300, 0, 2 * Math.PI);
+        context.stroke();
+    });
+
+    function sample(id, reference, verseText, translation, imageIds) {
+        return {
+            id: id, bucket: 'daily', topic: 'Samples', reference: reference, verseText: verseText,
+            translation: translation, imageIds: imageIds
+        };
+    }
+
+    var longVerse = _.sortBy(allVersesOrig, function (verse) {
+        return -verse.scripture.length;
+    })[0];
+    var builtIn = _.map(allVersesOrig, function (verse) {
+        return toPrintCard(verse, parseInt(verse.id), 'daily');
+    });
+    var sampleCards = [
+        _.find(builtIn, {reference: 'John 3:16'}),
+        toPrintCard(longVerse, parseInt(longVerse.id), 'daily'),
+        sample(2000001, 'John 11:35', 'Jesus wept.', 'KJV', [11190]),
+        sample(2000002, 'Psalm 117:1-2', 'No images on this card, so the reference stands alone.', 'ESV', []),
+        sample(2000003, 'Ecclesiastes 4:9-10', 'Two images side by side, both WebP.', 'NIV', [1, 12163]),
+        sample(2000004, 'Romans 8:28', 'Transparent PNG beside a tall photo.', 'NLT', [1000001, 1000002]),
+        sample(2000005, 'Song of Solomon 8:6-7', 'One image is missing, so a placeholder prints.', 'NKJV', [1, 1999999]),
+        sample(2000006, '1 Thessalonians 5:16-18',
+            '“Curly quotes” — dashes, ‘apostrophes’ and accents: José, Señor, Müller, français.', '', [684])
+    ];
+    // Checks that must not print.
+    var unprintableCards = [
+        sample(3000001, 'John 1:1', '태초에 말씀이 계시니라', '', []),
+        sample(3000002, 'John 1:2', 'Emoji 🙏 in the verse', '', []),
+        sample(3000003, 'John 1:3', _.times(60, _.constant('A very long custom verse.')).join(' '), '', [])
+    ];
+
+    function makePdf(options, cards) {
+        var start = performance.now();
+        var last = start, longestBlock = 0;
+        var timer = setInterval(function () {
+            longestBlock = Math.max(longestBlock, performance.now() - last);
+            last = performance.now();
+        }, 5);
+        return loadPrintCardImages(cards || sampleCards).then(function (loaded) {
+            var imagesDone = performance.now();
+            return renderPrintCardsPdf(loaded, buildPrintLayoutConfig(options)).then(function (blob) {
+                clearInterval(timer);
+                longestBlock = Math.max(longestBlock, performance.now() - last);
+                return {
+                    blob: blob,
+                    name: printFileName(options),
+                    imagesMs: Math.round(imagesDone - start),
+                    pdfMs: Math.round(performance.now() - imagesDone),
+                    longestBlockMs: Math.round(longestBlock),
+                    kilobytes: Math.round(blob.size / 1024)
+                };
+            });
+        });
+    }
+
+    function fitReport() {
+        return _.mapValues(printCardsConfig.presets, function (preset, key) {
+            var config = buildPrintLayoutConfig({preset: key});
+            var flagged = _.filter(builtIn, function (card) {
+                return layoutPrintCard(card, config).problem;
+            });
+            return {
+                checked: builtIn.length,
+                flagged: flagged.length,
+                characterProblems: _.filter(flagged, function (card) {
+                    return layoutPrintCard(card, config).problem === 'characters';
+                }).length,
+                examples: _.map(flagged.slice(0, 5), function (card) {
+                    return card.reference + ' ' + card.translation + ' (' + card.verseText.length + ')';
+                }),
+                unprintable: _.map(unprintableCards, function (card) {
+                    return layoutPrintCard(card, config).problem;
+                })
+            };
+        });
+    }
+
+    function log(value) {
+        document.getElementById('log').textContent = typeof value === 'string' ? value : JSON.stringify(value, null, 2);
+    }
+
+    function showFitReport() {
+        log(fitReport());
+    }
+
+    function showPdf() {
+        var options = {cropMarks: document.getElementById('cropMarks').checked};
+        _.forEach(['preset', 'mode', 'turn', 'sides'], function (name) {
+            options[name] = document.getElementById(name).value;
+        });
+        log('Working...');
+        makePdf(options, document.getElementById('cards').value === 'hundred' ? builtIn.slice(0, 100) : sampleCards)
+            .then(function (result) {
+                document.getElementById('pdf').src = URL.createObjectURL(result.blob);
+                log(_.omit(result, 'blob'));
+            })
+            .catch(function (err) {
+                log('Failed: ' + err.stack);
+            });
+    }
+
+    _.forEach({preset: 'presets', mode: 'modes', turn: 'turns', sides: 'sides'}, function (configKey, name) {
+        var select = document.getElementById(name);
+        _.forEach(printCardsConfig[configKey], function (value, key) {
+            select.add(new Option(value.label || value, key));
+        });
+        select.value = printCardsConfig.defaults[name];
+    });
+</script>
+</body>
+</html>

@@ -1,0 +1,143 @@
+/* Print Cards screen */
+#printCardsContent {
+    max-width: 45rem;
+    padding-top: 1rem;
+    padding-bottom: 5rem;
+}
+
+#printCardsForm {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.print-heading {
+    margin: 1.25rem 0 .5rem;
+    font-weight: bold;
+}
+
+/* Overrides the app-wide label style, which is small and bold. */
+#printCardsContent label {
+    font-family: inherit;
+    font-size: inherit;
+    font-weight: normal;
+}
+
+#printCardsContent label.font-weight-bold {
+    font-weight: bold;
+}
+
+.print-field {
+    display: block;
+    margin: 0 0 .75rem;
+}
+
+.print-field select {
+    display: block;
+    width: 100%;
+    min-height: 44px;
+    padding: .25rem .5rem;
+    font-size: inherit;
+    color: #000;
+    background-color: #fff;
+    border: 1px solid #999;
+    border-radius: 5px;
+}
+
+.print-list {
+    max-height: 45vh;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 0 .5rem;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+#printCardsContent .print-check {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    margin: 0;
+}
+
+#printCardsContent .print-check input {
+    position: static;
+    flex: none;
+    width: 22px;
+    height: 22px;
+    margin: 0 .75rem 0 0;
+}
+
+#printCardsContent .print-group-card {
+    padding-left: 1.5rem;
+}
+
+.print-problem {
+    display: none;
+    margin-left: .5rem;
+    font-weight: bold;
+    color: #b00020;
+}
+
+.print-select-buttons {
+    display: flex;
+    margin-bottom: .75rem;
+}
+
+.print-select-buttons button {
+    flex: 1;
+    min-height: 44px;
+    font-size: inherit;
+}
+
+.print-select-buttons button + button {
+    margin-left: .75rem;
+}
+
+.print-preview-card {
+    display: block;
+    width: 100%;
+    max-width: 420px;
+    margin-bottom: .75rem;
+    background-color: #fff;
+    border: 1px solid #999;
+}
+
+/* The app's text shadows and spacing must not change the preview. */
+.print-preview-card text {
+    text-shadow: none;
+    letter-spacing: normal;
+    white-space: pre;
+}
+
+.print-note {
+    display: none;
+    margin: .75rem 0;
+    padding: .75rem;
+    color: #000;
+    background-color: #fff3cd;
+    border-left: 4px solid #ed7d31;
+}
+
+.print-tip {
+    margin: .75rem 0;
+}
+
+#printCardsButton {
+    display: block;
+    width: 100%;
+    min-height: 50px;
+    margin-top: 1rem;
+    font-size: inherit;
+}
+
+#printCardsButton:disabled {
+    opacity: .5;
+}
+
+#printCardsStatus {
+    min-height: 1.5rem;
+    margin-top: .5rem;
+    text-align: center;
+}
