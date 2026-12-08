@@ -2261,7 +2261,7 @@ function setCardHeader() {
 function hideFeaturesForAndroid() {
     if (app.syncLevel === SYNC.HIGH && ( app.os === 'android' || app.os === 'win')) {
         memlokServer.version(function (version) {
-            if (_.contains(version.clients, buildConfig.version)) {
+            if (_.includes(version.clients, buildConfig.version)) {
                 $('.jsElAndroid').show();
                 //             $('.jsElAndroidContext').show();
             } else {

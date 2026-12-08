@@ -191,6 +191,25 @@ function rotateCanvas(canvas, img, degree) {
     cContext.drawImage(img, cx, cy);
 }
 
+// Keeps the first item for each value of key (Lodash 3's _.uniq(list, key)).
+function mlUniqBy(list, key) {
+    var seen = new Set();
+    return _.filter(list, function (item) {
+        var value = item == null ? undefined : item[key];
+        if (seen.has(value)) {
+            return false;
+        }
+        seen.add(value);
+        return true;
+    });
+}
+
+// Splits like Lodash 3's _.words, which breaks at apostrophes (Lodash 4 doesn't).
+// Expects lower-case text.
+function mlWords(text) {
+    return String(text == null ? '' : text).match(/[a-zß-öø-ÿ]+|[0-9]+/g) || [];
+}
+
 function verseFilter(verseList) { //array of numbers we have to get the verse
     var tempVerse;
     if (app.intro === false && app.online === true) {
@@ -2112,14 +2131,14 @@ function setFullApp(state) {
 
 
 function localizeHTML(properties) {
-    _.forEach(_.pairs(properties), function (languagePair) {
+    _.forEach(Object.entries(properties || {}),function (languagePair) {
         $('.' + languagePair[0]).prepend(languagePair[1]);
     });
 }
 
 
 function localizeHTMLReplace(properties) {
-    _.forEach(_.pairs(properties), function (languagePair) {
+    _.forEach(Object.entries(properties || {}),function (languagePair) {
         $('.' + languagePair[0]).html(languagePair[1]);
     });
 }

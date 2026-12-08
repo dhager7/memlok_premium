@@ -19,7 +19,7 @@ function searchVersesHaveWord() {
 
 function searchForWordVerses(searchString) {
     var verseText, searchArray, regSearchString = '', reg, verses;
-    searchArray = _.words(searchString.toLowerCase());
+    searchArray = mlWords(searchString.toLowerCase());
     _.forEach(searchArray, function (n) {
         regSearchString += '(?=.*' + n + ')'
     })
@@ -57,12 +57,12 @@ function readBibleBookList(book, version, noCache) {
 
 //    setupUpSearchArray();
 //    verses = _.cloneDeep(allVerses);
-    verses = _.sortBy(_.where(verses, {book: book, bible_id: versionId}), 'bible_ref_id_start');
+    verses = _.sortBy(_.filter(verses,{book: book, bible_id: versionId}), 'bible_ref_id_start');
     _.forEach(verses, function (verse) {
         setReferences(verse);
     });
     verses = _.sortBy(verses, 'bible_ref_id_start');
-    verses = _.uniq(verses,"id")
+    verses = mlUniqBy(verses, 'id')
     app.chooseVerseList = verses;
     //todo: may be needed
     //$('.jsBackFromVerses').unbind().bind('click', function () {
@@ -103,7 +103,7 @@ function readTopicList(topic, inVersion, setCache) {
 
     memlokServer.getTopicVerses(topic, versionId, function (inVerses) {
         inVerses = _.sortBy( inVerses, 'bible_ref_id_start');
-        inVerses = _.uniq(inVerses, 'ID');
+        inVerses = mlUniqBy(inVerses, 'ID');
         app.chooseVerseList = _.cloneDeep(inVerses);
         displayVersesToSelect(inVerses, versionId, topic, 'topics');
 
@@ -171,7 +171,7 @@ function setTopicVersion(version, verses) {
 
         memlokServer.getTopicVerses (app.currentSelection.list, bibleVersion, function (verses) {
             verses = _.sortBy( verses, 'bible_ref_id_start');
-            verses = _.uniq(verses, 'bible_ref_id_start');
+            verses = mlUniqBy(verses, 'bible_ref_id_start');
             app.chooseVerseList = _.cloneDeep(verses);
             if (app.intro === true) {
                 renderIntroVerses(verses);

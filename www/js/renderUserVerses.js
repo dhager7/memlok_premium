@@ -188,7 +188,7 @@ async function renderEditUserVerses(book) {
 
 	versesForEdit();
 	var verseList = data.verses;
-	var verseList = _.uniq(verseList,'_id');
+	var verseList = mlUniqBy(verseList, '_id');
 	if (app.customCardSort === false) {
 		verseList = sortVerseList(verseList);
 	} else {
