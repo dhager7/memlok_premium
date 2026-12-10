@@ -220,6 +220,7 @@ var HTMLGiftProperty = {
 }
 // localize html conte nt that are displaying text
 var HTMLProperties = {
+	HTMLPrintCardsMenu: 'Print Cards',
 	HTMLImages: 'Image',
 	HTMLOneImage:   'One Pic',
 	HTMLManyImages: 'More Pics',
@@ -773,6 +774,36 @@ var myStudentProperties = {
 	HTMLRegistered: 'Registered'
 };
 
+
+var printCardProperties = {
+	title: 'PRINT CARDS',
+	intro: 'Print your cards on paper: the picture on one side, the verse on the other. Cut along the crop marks.',
+	sourceLabel: 'Cards',
+	sourceCard: 'This card',
+	sourceAll: 'All my cards',
+	selectAll: 'Select all',
+	selectNone: 'Select none',
+	noCards: 'There are no cards in this list.',
+	sizeLabel: 'Card size',
+	size_business: 'Business card (3.5 × 2 in)',
+	size_index: 'Index card (3 × 5 in)',
+	size_postcard: 'Postcard (4 × 6 in)',
+	size_quarter: 'Quarter letter / A2 (4.25 × 5.5 in)',
+	size_large: 'Large postcard (5 × 7 in)',
+	perSheet: 'per sheet',
+	paperLabel: 'Paper',
+	paperLetter: 'US Letter (8.5 × 11 in)',
+	paperA4: 'A4',
+	cropMarks: 'Crop marks',
+	summary: '{cards} cards on {sheets} sheets (printed on both sides)',
+	create: 'Create PDF',
+	creating: 'Creating PDF…',
+	duplexTip: 'Print at 100% (actual size), double-sided, flip on long edge. If your printer cannot print on both sides, print the odd pages, put the sheets back in the tray, then print the even pages.',
+	shareTitle: 'Print MemLok cards',
+	pictureMissing: 'Picture not available offline',
+	overflow: 'These verses were too long for this card size and were shortened. Choose a larger card size to print them in full:',
+	failed: 'The PDF could not be created. Please try again.'
+};
 
 var cardProperties = {
 	HTMLCopyVerse: 'Edit',

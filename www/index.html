@@ -1158,6 +1158,74 @@
 </section>
 
 
+<section id="printCards" data-role="page" class="ui-page-theme-b">
+    <div id="printCards-header" class="sticky-top"></div>
+
+    <div class="template-printCards"></div>
+</section>
+
+<script id="print-cards-template" type="text/x-handlebars-template">
+    <div class="container userFontSize print-cards py-3">
+        <p>{{text.intro}}</p>
+
+        <div class="form-group">
+            <label for="printCardsSource" class="font-weight-bold">{{text.sourceLabel}}</label>
+            <select id="printCardsSource" class="form-control jsPrintCardsSource">
+                {{#each sources}}
+                    <option value="{{key}}" {{#if selected}}selected{{/if}}>{{label}}</option>
+                {{/each}}
+            </select>
+        </div>
+
+        {{#if noCards}}
+            <p class="font-italic">{{text.noCards}}</p>
+        {{else}}
+            <div class="d-flex justify-content-end mb-1">
+                <a class="jsPrintCardsAll pr-3" href="javascript:void(0)">{{text.selectAll}}</a>
+                <a class="jsPrintCardsNone" href="javascript:void(0)">{{text.selectNone}}</a>
+            </div>
+            <div class="print-cards-list mb-3">
+                {{#each cards}}
+                    <div class="form-check">
+                        <input class="form-check-input jsPrintCardsCheck" type="checkbox" value="{{id}}"
+                               id="printCard{{id}}" {{#if checked}}checked{{/if}}>
+                        <label class="form-check-label" for="printCard{{id}}">{{this.reference}}</label>
+                    </div>
+                {{/each}}
+            </div>
+        {{/if}}
+
+        <div class="form-group">
+            <label for="printCardsSize" class="font-weight-bold">{{text.sizeLabel}}</label>
+            <select id="printCardsSize" class="form-control jsPrintCardsSize">
+                {{#each sizes}}
+                    <option value="{{key}}" {{#if selected}}selected{{/if}}>{{label}}</option>
+                {{/each}}
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="printCardsPaper" class="font-weight-bold">{{text.paperLabel}}</label>
+            <select id="printCardsPaper" class="form-control jsPrintCardsPaper">
+                <option value="letter" {{#if letter}}selected{{/if}}>{{text.paperLetter}}</option>
+                <option value="a4" {{#if a4}}selected{{/if}}>{{text.paperA4}}</option>
+            </select>
+        </div>
+
+        <div class="form-check mb-3">
+            <input class="form-check-input jsPrintCardsCropMarks" type="checkbox" id="printCardsCropMarks"
+                   {{#if cropMarks}}checked{{/if}}>
+            <label class="form-check-label" for="printCardsCropMarks">{{text.cropMarks}}</label>
+        </div>
+
+        <p class="jsElPrintCardsSummary font-weight-bold"></p>
+        <div class="text-center mb-3">
+            <button type="button" class="btn btn-outline-memlok ui-btn-border px-4 jsPrintCardsCreate">{{text.create}}</button>
+        </div>
+        <p class="small font-italic">{{text.duplexTip}}</p>
+    </div>
+</script>
+
 <section id="contact" data-role="page" class="ui-page-theme-b">
     <div id="contact-header"></div>
 
@@ -1862,8 +1930,13 @@
                     <!--					<div>{{this.id}}</div> -->
                 </div>
 
-                <div class="   jsShareWithFriends">
-                    <span class="card-display-font moonfont icon-share2" onClick="shareWithFriends()"></span>
+                <div class="d-flex">
+                    <div class="pr-3">
+                        <span class="card-display-font moonfont icon-printer" onClick="showPrintCards({{this.id}})"></span>
+                    </div>
+                    <div class="   jsShareWithFriends">
+                        <span class="card-display-font moonfont icon-share2" onClick="shareWithFriends()"></span>
+                    </div>
                 </div>
             </div>
         </div>
@@ -2998,6 +3071,7 @@
 
         <a class="menu-level-0 userFontSize jsShowSidebar" onclick="stopEvent();">My Memory Cards</a>
         <a class="menu-level-1 userFontSize  jsMyReviewVerses" tabindex="0">Card Deck</a>
+        <a class="menu-level-1 userFontSize HTMLPrintCardsMenu" onclick="closeNav(); showPrintCards();" tabindex="0"></a>
         <a class="menu-level-1 userFontSize  " onclick="showSeldomVerses(); $('#flipcard').removeClass();
 	$('#flipcard').addClass('btn-header');" tabindex="0">Review Seldom Verses</a>
         <a class="menu-level-1 userFontSize jsElLicensed jsElOffline jsElOnline waitingListMenu  "
@@ -3041,6 +3115,7 @@
 
         <a class="menu-level-0 userFontSize jsShowSidebar" onclick="stopEvent();">My Memory Cards</a>
         <a class="menu-level-1 userFontSize  jsMyReviewVerses" tabindex="0">Card Deck</a>
+        <a class="menu-level-1 userFontSize HTMLPrintCardsMenu" onclick="closeNav(); showPrintCards();" tabindex="0"></a>
         <a class="menu-level-1 userFontSize " onclick="showSeldomVerses(); $('#flipcard').removeClass();
 	$('#flipcard').addClass('btn-header');" tabindex="0">Review Seldom Verses</a>
         <a class="menu-level-1 userFontSize jsElLicensed waitingListMenu jsElOffline jsElOnline jsWaitingList "
@@ -5549,6 +5624,7 @@ current work
 <script type="text/javascript" src="js/renderPurchase.js"></script>
 <script type="text/javascript" src="js/renderContext.js"></script>
 <script type="text/javascript" src="js/notes.js"></script>
+<script type="text/javascript" src="js/printCards.js"></script>
 <script type="text/javascript" src="data/verses.js"></script>
 <script type="text/javascript" src="data/biblebooks.js"></script>
 <script type="text/javascript" src="data/properties.js"></script>
