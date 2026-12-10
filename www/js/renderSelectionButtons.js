@@ -14,7 +14,7 @@ function makeTopicList(topics) {
 
 		newTopicList.push({topic: topic, size: app.btnTopicSize * app.iPadScale});
 	});
-	return _.uniq(newTopicList, 'topic');
+	return mlUniqBy(newTopicList, 'topic');
 }
 
 function createTopicList (topics) {

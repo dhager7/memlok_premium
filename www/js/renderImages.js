@@ -354,8 +354,8 @@ function searchForImage(searchString) {
     } else {
         app.images = _.sortBy(_.uniq(_.map(_.filter(allVerses, function (verse) {
             if (verse.scripture) {
-                var textArray = _.words(verse.scripture.toLowerCase()),
-                    searchArray = _.words(searchString.toLowerCase());
+                var textArray = mlWords(verse.scripture.toLowerCase()),
+                    searchArray = mlWords(searchString.toLowerCase());
 
                 return (_.intersection(textArray, searchArray).length == searchArray.length);
             } else {
@@ -374,8 +374,8 @@ function searchForImageHave(searchString) {
     } else {
         app.images = _.sortBy(_.uniq(_.map(_.filter(allVerses, function (verse) {
             if (verse && verse.scripture) {
-                var textArray = _.words(verse.scripture.toLowerCase()),
-                    searchArray = _.words(searchString.toLowerCase());
+                var textArray = mlWords(verse.scripture.toLowerCase()),
+                    searchArray = mlWords(searchString.toLowerCase());
 
                 return (_.intersection(textArray, searchArray).length > 0);
             } else {
