@@ -1,0 +1,2 @@
+# Never show content diffs for card images
+*.webp binary
