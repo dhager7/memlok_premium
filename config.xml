@@ -155,7 +155,7 @@ MemLok Bible Scripture Memory
     </feature>
     <platform name="android">
         <allow-intent href="market:*" />
-        <allow-intent href="*://*.memlokpppppppppapp.com/*" />
+        <allow-intent href="*://*.memlokapp.com/*" />
         <allow-intent href="*://*.stbaserver.com/*" />
         <allow-intent href="http://*/*" />
         <allow-intent href="https://*/*" />
@@ -163,18 +163,18 @@ MemLok Bible Scripture Memory
         <allow-intent href="sms:*" />
         <allow-intent href="mailto:*" />
         <allow-intent href="geo:*" />
-        <allow-intent href="https://www.memlokpppppppppapp.com/*" />
+        <allow-intent href="https://www.memlokapp.com/*" />
         <allow-intent href="https://www.stbaserver.com/*" />
     </platform>
     <platform name="ios">
         <allow-intent href="itms:*" />
         <allow-intent href="itms-apps:*" />
     </platform>
-    <access origin="https://www.memlokpppppppppapp.com/*" />
-    <access origin="https://www.memlokpppppppppapp.com/online" />
-    <access origin="https://www.memlokpppppppppapp.com/version" />
+    <access origin="https://www.memlokapp.com/*" />
+    <access origin="https://www.memlokapp.com/online" />
+    <access origin="https://www.memlokapp.com/version" />
     <access origin="https://www.stbaserver.com/*" />
-    <allow-intent href="*://*.memlokpppppppppapp.com/*" />
+    <allow-intent href="*://*.memlokapp.com/*" />
     <allow-intent href="*://*.stbaserver.com/*" />
     <allow-intent href="http://*/*" />
     <allow-intent href="https://*/*" />
