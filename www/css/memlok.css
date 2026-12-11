@@ -3983,6 +3983,7 @@ textarea::-webkit-input-placeholder {
 .header-sticky {
     position: fixed;
     top: 0;
+    left: 0;
     width: 100%;
 }
 
@@ -4248,4 +4249,9 @@ header {
 #addNewVerseTopic .scrollable-topic-menu {
     flex: 0 1 auto;
     min-height: 0;
+}
+
+/* Bottom button bar: keep buttons above the iPhone home indicator */
+.footer-safe-area {
+    padding-bottom: calc(env(safe-area-inset-bottom) + 0.5rem);
 }
