@@ -3152,6 +3152,13 @@ app = {
     },
 // Update DOM on a Received Event
     receivedEvent: function () {
+        // The Android sharing plugin (community-cordova-plugin-social-sharing)
+        // registers itself as window.SocialSharingPlugin; the app calls
+        // window.plugins.socialsharing, as the iOS plugin provides.
+        if (window.SocialSharingPlugin && !(window.plugins && window.plugins.socialsharing)) {
+            window.plugins = window.plugins || {};
+            window.plugins.socialsharing = window.SocialSharingPlugin;
+        }
 // todo: review this code
         window.addEventListener("orientationchange", function () {
             if (app.os === 'ios') {

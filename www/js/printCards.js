@@ -8,7 +8,7 @@
  *
  * The PDF is built here (each page drawn on a canvas, JPEG-encoded, wrapped in
  * a small PDF writer), so no plugin is needed. It is handed to the share sheet
- * on iOS/Android and saved and opened on the NW.js desktop.
+ * on iOS, opened in the PDF viewer on Android, and saved and opened on the NW.js desktop.
  */
 
 var printCardSizes = [
@@ -600,7 +600,7 @@ function printCardsErrorText(err) {
     }
 }
 
-// Hands the PDF to the platform: share sheet on iOS/Android, save and open on desktop.
+// Hands the PDF to the platform: share sheet on iOS, PDF viewer on Android, save and open on desktop.
 function printCardsDeliver(pdfBytes, fileName, done) {
     if (printCardsIsDesktop() && typeof require === 'function') {
         var fs = require('fs');
@@ -629,14 +629,33 @@ function printCardsDeliver(pdfBytes, fileName, done) {
                 done(err);
                 return;
             }
-            window.plugins.socialsharing.shareWithOptions({
-                files: [fileUrl],
-                chooserTitle: printCardProperties.shareTitle
-            }, function () {
-                done(null, fileUrl);
-            }, function (shareErr) {
-                done(shareErr || 'share failed');
-            });
+            var share = function () {
+                window.plugins.socialsharing.shareWithOptions({
+                    files: [fileUrl],
+                    chooserTitle: printCardProperties.shareTitle
+                }, function () {
+                    done(null, fileUrl);
+                }, function (shareErr) {
+                    done(shareErr || 'share failed');
+                });
+            };
+            // Android's share sheet cannot display a PDF, so open it in the
+            // phone's PDF viewer (which can print or share it). Fall back to
+            // the share sheet when no viewer is installed.
+            if (window.cordova && cordova.platformId === 'android' &&
+                cordova.plugins && cordova.plugins.fileOpener2) {
+                cordova.plugins.fileOpener2.open(fileUrl, 'application/pdf', {
+                    success: function () {
+                        done(null, fileUrl);
+                    },
+                    error: function (openErr) {
+                        console.log('fileOpener2: ' + printCardsErrorText(openErr));
+                        share();
+                    }
+                });
+                return;
+            }
+            share();
         });
         return;
     }

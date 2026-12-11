@@ -19,6 +19,7 @@ cordova plugin add cordova-plugin-tts-advanced
 #cordova plugin add cordova-pdf-generator 
 #cordova plugin add cordova-plugin-x-socialsharing-android12
 cordova plugin add community-cordova-plugin-social-sharing
+cordova plugin add cordova-plugin-file-opener2
 #cordova plugin add cordova-plugin-local-notification-12
 cordova plugin add cordova-plugin-local-notification
 cordova plugin add cordova-plugin-purchase
