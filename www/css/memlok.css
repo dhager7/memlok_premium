@@ -4278,3 +4278,18 @@ header {
 body [data-role="page"].ui-page-active {
     display: flow-root;
 }
+
+/* Fixed headers keep clear of side safe areas (e.g. iPhone Duo camera/status bar),
+   matching the page content beneath them. */
+.ml-nav-header-b6.header-sticky {
+    padding-left: calc(env(safe-area-inset-left) + 15px) !important;
+    padding-right: calc(env(safe-area-inset-right) + 15px) !important;
+}
+/* Version buttons: spread evenly so the row fits the width instead of overflowing. */
+#selectVersion {
+    justify-content: space-evenly !important;
+}
+#selectVersion .versionSelect {
+    margin-left: 2px !important;
+    margin-right: 2px !important;
+}
