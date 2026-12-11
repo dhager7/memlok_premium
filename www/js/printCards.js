@@ -173,7 +173,8 @@ function printCardsFetchUserImages(verses, done) {
     }));
 
     function next() {
-        if (missing.length === 0 || app.online !== true) {
+        // getImage calls neither callback when offline or signed out, so stop here then.
+        if (missing.length === 0 || app.online !== true || !app.userPreferences.userId) {
             done();
             return;
         }
@@ -543,17 +544,60 @@ function printCardsCreatePdf(verseIds, settings) {
     });
 }
 
-function printCardsBytesToBase64(bytes) {
-    var binary = '';
-    var step = 0x8000;
-    for (var i = 0; i < bytes.length; i += step) {
-        binary += String.fromCharCode.apply(null, bytes.subarray(i, i + step));
-    }
-    return btoa(binary);
-}
-
 function printCardsIsDesktop() {
     return (typeof buildConfig !== 'undefined' && buildConfig.desktop === true) || app.desktop === true;
+}
+
+// Writes bytes to cordova.file.cacheDirectory in 512 KB pieces, so no single
+// message across the Cordova bridge is large. Calls done(err, nativeFileUrl).
+function printCardsWriteCacheFile(bytes, fileName, done) {
+    var chunkSize = 512 * 1024;
+    window.resolveLocalFileSystemURL(cordova.file.cacheDirectory, function (dirEntry) {
+        dirEntry.getFile(fileName, {create: true, exclusive: false}, function (fileEntry) {
+            fileEntry.createWriter(function (writer) {
+                var offset = 0;
+                writer.onerror = function (e) {
+                    done(e && e.target && e.target.error ? e.target.error : e);
+                };
+                writer.onwriteend = function () {
+                    if (offset >= bytes.length) {
+                        done(null, fileEntry.nativeURL || fileEntry.toURL());
+                        return;
+                    }
+                    writeNext();
+                };
+
+                function writeNext() {
+                    var end = Math.min(offset + chunkSize, bytes.length);
+                    var piece = new Blob([bytes.subarray(offset, end)], {type: 'application/pdf'});
+                    offset = end;
+                    writer.write(piece);
+                }
+
+                writeNext();
+            }, done);
+        }, done);
+    }, done);
+}
+
+function printCardsErrorText(err) {
+    if (!err) {
+        return '';
+    }
+    if (typeof err === 'string') {
+        return err;
+    }
+    if (err.message) {
+        return err.message;
+    }
+    if (err.code !== undefined) {
+        return 'File error ' + err.code;
+    }
+    try {
+        return JSON.stringify(err);
+    } catch (e) {
+        return String(err);
+    }
 }
 
 // Hands the PDF to the platform: share sheet on iOS/Android, save and open on desktop.
@@ -577,15 +621,22 @@ function printCardsDeliver(pdfBytes, fileName, done) {
         });
         return;
     }
-    if (window.plugins && window.plugins.socialsharing) {
-        var dataUrl = 'df:' + fileName + ';data:application/pdf;base64,' + printCardsBytesToBase64(pdfBytes);
-        window.plugins.socialsharing.shareWithOptions({
-            files: [dataUrl],
-            chooserTitle: printCardProperties.shareTitle
-        }, function () {
-            done(null, fileName);
-        }, function (err) {
-            done(err || 'share failed');
+    if (window.plugins && window.plugins.socialsharing && window.resolveLocalFileSystemURL) {
+        // Write the PDF to the app's cache folder first and share the file's path:
+        // passing a multi-megabyte base64 string to the sharing plugin can fail on Android.
+        printCardsWriteCacheFile(pdfBytes, fileName, function (err, fileUrl) {
+            if (err) {
+                done(err);
+                return;
+            }
+            window.plugins.socialsharing.shareWithOptions({
+                files: [fileUrl],
+                chooserTitle: printCardProperties.shareTitle
+            }, function () {
+                done(null, fileUrl);
+            }, function (shareErr) {
+                done(shareErr || 'share failed');
+            });
         });
         return;
     }
@@ -739,6 +790,12 @@ function printCardsMessage(title, message) {
     });
 }
 
+function printCardsFailed(err) {
+    console.log('printCards failed', err);
+    printCardsMessage(printCardProperties.title,
+        printCardProperties.failed + '<br><br>' + _.escape(printCardsErrorText(err)));
+}
+
 function printCardsBusy(busy) {
     $('.jsPrintCardsCreate').prop('disabled', busy)
         .text(busy ? printCardProperties.creating : printCardProperties.create);
@@ -761,7 +818,7 @@ function printCardsRun() {
                 printCardsDeliver(result.pdf, fileName, function (err) {
                     printCardsBusy(false);
                     if (err) {
-                        printCardsMessage(printCardProperties.title, printCardProperties.failed);
+                        printCardsFailed(err);
                         return;
                     }
                     if (result.overflow.length > 0) {
@@ -772,7 +829,7 @@ function printCardsRun() {
             }).catch(function (err) {
                 console.log(err);
                 printCardsBusy(false);
-                printCardsMessage(printCardProperties.title, printCardProperties.failed);
+                printCardsFailed(err);
             });
         }, 50);
     });
