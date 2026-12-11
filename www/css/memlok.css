@@ -4255,3 +4255,26 @@ header {
 .footer-safe-area {
     padding-bottom: calc(env(safe-area-inset-bottom) + 0.5rem);
 }
+
+/* Orange page headers: title sits 5px below the status bar on every device.
+   !important overrides the per-model inline padding/height set in iosDeviceFixes().
+   Headers in the page flow already sit below the body's safe-area padding;
+   fixed (header-sticky) headers start at the top of the screen. */
+.ml-nav-header-b6 {
+    padding-top: 5px !important;
+    padding-bottom: 5px !important;
+    height: auto !important;
+}
+.ml-nav-header-b6.header-sticky {
+    padding-top: calc(env(safe-area-inset-top) + 5px) !important;
+}
+.ml-nav-header-b6 h1 {
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+}
+
+/* Keep a page's top margin inside its own white background, so the orange
+   body never shows between a fixed header and the page content. */
+body [data-role="page"].ui-page-active {
+    display: flow-root;
+}
