@@ -4293,3 +4293,12 @@ body [data-role="page"].ui-page-active {
     margin-left: 2px !important;
     margin-right: 2px !important;
 }
+
+/* Dialogs (BootstrapDialog / Bootstrap modals) stay inside the safe area,
+   e.g. clear of the iPhone Duo's side status bar and the notch. */
+.modal {
+    padding-top: env(safe-area-inset-top) !important;
+    padding-right: env(safe-area-inset-right) !important;
+    padding-bottom: env(safe-area-inset-bottom) !important;
+    padding-left: env(safe-area-inset-left) !important;
+}
