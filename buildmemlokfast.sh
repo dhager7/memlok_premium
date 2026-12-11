@@ -9,7 +9,7 @@ echo 'build'
 
 cordova build android --release --buildConfig=build.json
 
-cd  /Users/delmarhager/dev3/memlok/platforms/android/app/build/outputs/bundle/release/
+cd  /Users/delmarhager/dev3/memlok_premium/platforms/android/app/build/outputs/bundle/release/
 
 open .
 
