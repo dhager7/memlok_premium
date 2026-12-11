@@ -410,7 +410,7 @@ html {
 body {
     margin: 0;
     padding-top: env(safe-area-inset-top);
-    background-color: #b0fffd;
+    background-color: #EE7D31;
  }
 
 #main{
@@ -3752,7 +3752,7 @@ textarea {
 .btn-primary:hover,
 .btn-primary:focus {
     background-color: #fff;
-    background-position: 00;
+    background-position: 0;
 }
 
 .span2 {
