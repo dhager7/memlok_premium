@@ -55412,6 +55412,7 @@ var sortedVerses  =  [],
             "topics" : [
                 66
             ],
+            "topic" : "Trust",
             "man_says" : "I don't think I can hold out much longer."
         },
         {
@@ -55429,6 +55430,7 @@ var sortedVerses  =  [],
             "topics" : [
                 47
             ],
+            "topic" : "Priorities",
             "man_says" : "I know following God fully is a decision. I'm considering it."
         },
         {
@@ -55446,6 +55448,7 @@ var sortedVerses  =  [],
             "topics" : [
                 19
             ],
+            "topic" : "Fasting",
             "man_says" : "I'm interested in fasting. What's the Bible say about it?"
         },
         {
@@ -55464,6 +55467,7 @@ var sortedVerses  =  [],
                 32,
                 59
             ],
+            "topic" : "Hope",
             "man_says" : "Some things seem impossible for God to accomplish."
         },
         {
@@ -55482,6 +55486,7 @@ var sortedVerses  =  [],
                 28,
                 70
             ],
+            "topic" : "Grumbling",
             "man_says" : "Who am I actually resenting when I grumble?"
         },
         {
@@ -55500,6 +55505,7 @@ var sortedVerses  =  [],
                 50,
                 64
             ],
+            "topic" : "Purity",
             "man_says" : "I don't think God considers homosexuality to be sinful."
         },
         {
@@ -55518,6 +55524,7 @@ var sortedVerses  =  [],
                 33,
                 41
             ],
+            "topic" : "Humility",
             "man_says" : "It's hard to imagine a great leader being humble."
         },
         {
@@ -55538,6 +55545,7 @@ var sortedVerses  =  [],
                 25,
                 59
             ],
+            "topic" : "Suffering",
             "man_says" : "What good could ever come from this trouble!"
         },
         {
@@ -55559,6 +55567,7 @@ var sortedVerses  =  [],
                 61,
                 63
             ],
+            "topic" : "Trust",
             "man_says" : "I'm so frustrated trying to make this happen."
         },
         {
@@ -55577,6 +55586,7 @@ var sortedVerses  =  [],
                 28,
                 63
             ],
+            "topic" : "Grumbling",
             "man_says" : "Grumbling about my situation can't hurt me."
         },
         {
@@ -55598,6 +55608,7 @@ var sortedVerses  =  [],
                 55,
                 68
             ],
+            "topic" : "Family relations",
             "man_says" : "What is a good book to help me with my kids?"
         },
         {
@@ -55618,6 +55629,7 @@ var sortedVerses  =  [],
                 32,
                 59
             ],
+            "topic" : "Trust",
             "man_says" : "Encourage me that God will do what He says He'll do."
         },
         {
@@ -55635,6 +55647,7 @@ var sortedVerses  =  [],
             "topics" : [
                 35
             ],
+            "topic" : "Judging",
             "man_says" : "I don't know you, but I can judge by watching you."
         },
         {
@@ -55652,6 +55665,7 @@ var sortedVerses  =  [],
             "topics" : [
                 4
             ],
+            "topic" : "Associations",
             "man_says" : "I have friends, but they're not too deep."
         },
         {
@@ -55669,6 +55683,7 @@ var sortedVerses  =  [],
             "topics" : [
                 33
             ],
+            "topic" : "Humility",
             "man_says" : "My hard work has brought me all this success."
         },
         {
@@ -55686,6 +55701,7 @@ var sortedVerses  =  [],
             "topics" : [
                 54
             ],
+            "topic" : "Satan",
             "man_says" : "I'm fully in charge of my own decisions."
         },
         {
@@ -55706,6 +55722,7 @@ var sortedVerses  =  [],
                 33,
                 46
             ],
+            "topic" : "Repentance",
             "man_says" : "God will overlook my shortcomings. I can live the way I am. He'll take me."
         },
         {
@@ -55725,6 +55742,7 @@ var sortedVerses  =  [],
                 46,
                 63
             ],
+            "topic" : "Fasting",
             "man_says" : "God isn't involved in national security."
         },
         {
@@ -55743,6 +55761,7 @@ var sortedVerses  =  [],
                 63,
                 28
             ],
+            "topic" : "Suffering",
             "man_says" : "It doesn't seem \"godly\" people ever have the anguish I have."
         },
         {
@@ -55762,6 +55781,7 @@ var sortedVerses  =  [],
                 33,
                 49
             ],
+            "topic" : "Fasting",
             "man_says" : "Praying and fasting for protection is silly."
         },
         {
@@ -55781,6 +55801,7 @@ var sortedVerses  =  [],
                 28,
                 65
             ],
+            "topic" : "Suffering",
             "man_says" : "Everything was going so well. Now this! Grr!"
         },
         {
@@ -55801,6 +55822,7 @@ var sortedVerses  =  [],
                 47,
                 55
             ],
+            "topic" : "Bible study",
             "man_says" : "I just LOVE to eat!"
         },
         {
@@ -55821,6 +55843,7 @@ var sortedVerses  =  [],
                 55,
                 68
             ],
+            "topic" : "Meditation",
             "man_says" : "My Bible reading is fruitless. Actually I get sleepy."
         },
         {
@@ -55840,6 +55863,7 @@ var sortedVerses  =  [],
                 39,
                 67
             ],
+            "topic" : "Word",
             "man_says" : "Reading the Bible is interesting, certainly not life changing though."
         },
         {
@@ -55858,6 +55882,7 @@ var sortedVerses  =  [],
                 45,
                 32
             ],
+            "topic" : "Praise",
             "man_says" : "When I'm in tears, praising God isn't easy."
         },
         {
@@ -55875,6 +55900,7 @@ var sortedVerses  =  [],
             "topics" : [
                 45
             ],
+            "topic" : "Praise",
             "man_says" : "I'd rather praise God in my mind. Out loud is embarrassing."
         },
         {
@@ -55894,6 +55920,7 @@ var sortedVerses  =  [],
                 32,
                 34
             ],
+            "topic" : "Trust",
             "man_says" : "I long for this to take place. What should I do?"
         },
         {
@@ -55913,6 +55940,7 @@ var sortedVerses  =  [],
                 32,
                 56
             ],
+            "topic" : "Trust",
             "man_says" : "What if I make an unwise decision?"
         },
         {
@@ -55931,6 +55959,7 @@ var sortedVerses  =  [],
                 58,
                 64
             ],
+            "topic" : "Sin",
             "man_says" : "If I just do what comes naturally, I won't hurt anyone."
         },
         {
@@ -55950,6 +55979,7 @@ var sortedVerses  =  [],
                 8,
                 55
             ],
+            "topic" : "Meditation",
             "man_says" : "I read my Bible. Why chew it over in my mind during the day?"
         },
         {
@@ -55969,6 +55999,7 @@ var sortedVerses  =  [],
                 23,
                 49
             ],
+            "topic" : "Suffering",
             "man_says" : "When things get really bad, I need a \"safe\" place."
         },
         {
@@ -55986,6 +56017,7 @@ var sortedVerses  =  [],
             "topics" : [
                 47
             ],
+            "topic" : "Priorities",
             "man_says" : "I can't say as I believe God has personal relationships with people."
         },
         {
@@ -56006,6 +56038,7 @@ var sortedVerses  =  [],
                 55,
                 68
             ],
+            "topic" : "Meditation",
             "man_says" : "People's religious beliefs should be reflected in their actions."
         },
         {
@@ -56023,6 +56056,7 @@ var sortedVerses  =  [],
             "topics" : [
                 58
             ],
+            "topic" : "Sin",
             "man_says" : "No one is hurt by my secret sins."
         },
         {
@@ -56045,6 +56079,7 @@ var sortedVerses  =  [],
                 37,
                 65
             ],
+            "topic" : "Meditation",
             "man_says" : "I've cleaned up my language. God isn't listening to my mind."
         },
         {
@@ -56064,6 +56099,7 @@ var sortedVerses  =  [],
                 12,
                 23
             ],
+            "topic" : "Suffering",
             "man_says" : "I wonder if I'll ever come out of this grief."
         },
         {
@@ -56085,6 +56121,7 @@ var sortedVerses  =  [],
                 23,
                 49
             ],
+            "topic" : "Suffering",
             "man_says" : "Where is God when I need Him?"
         },
         {
@@ -56102,6 +56139,7 @@ var sortedVerses  =  [],
             "topics" : [
                 46
             ],
+            "topic" : "Prayer",
             "man_says" : "God will always listen to my prayers."
         },
         {
@@ -56121,6 +56159,7 @@ var sortedVerses  =  [],
                 8,
                 45
             ],
+            "topic" : "Hope",
             "man_says" : "What is the connection between hope and praise?"
         },
         {
@@ -56139,6 +56178,7 @@ var sortedVerses  =  [],
                 50,
                 61
             ],
+            "topic" : "Purity",
             "man_says" : "Looking at bad things is OK if I don't do anything."
         },
         {
@@ -56158,6 +56198,7 @@ var sortedVerses  =  [],
                 25,
                 37
             ],
+            "topic" : "Praise",
             "man_says" : "If God is so good, explain all the war and injustice!"
         },
         {
@@ -56177,6 +56218,7 @@ var sortedVerses  =  [],
                 8,
                 27
             ],
+            "topic" : "Grumbling",
             "man_says" : "I'm so glad I finally got my way."
         },
         {
@@ -56194,6 +56236,7 @@ var sortedVerses  =  [],
             "topics" : [
                 35
             ],
+            "topic" : "Judging",
             "man_says" : "I'm mean - things go bad. I'm nice - things go great."
         },
         {
@@ -56212,6 +56255,7 @@ var sortedVerses  =  [],
                 59,
                 66
             ],
+            "topic" : "Sovereignty",
             "man_says" : "It seems to me God's hands are tied in this situation."
         },
         {
@@ -56229,6 +56273,7 @@ var sortedVerses  =  [],
             "topics" : [
                 45
             ],
+            "topic" : "Praise",
             "man_says" : "I figure I earned every thing I got!!"
         },
         {
@@ -56247,6 +56292,7 @@ var sortedVerses  =  [],
                 66,
                 44
             ],
+            "topic" : "Trust",
             "man_says" : "Seemingly reliable people keep letting me down."
         },
         {
@@ -56267,6 +56313,7 @@ var sortedVerses  =  [],
                 58,
                 68
             ],
+            "topic" : "Meditation",
             "man_says" : "Scripture memory? Ha! That wouldn't change me much!"
         },
         {
@@ -56284,6 +56331,7 @@ var sortedVerses  =  [],
             "topics" : [
                 6
             ],
+            "topic" : "Bible study",
             "man_says" : "What's a short prayer to say before studying the Word?"
         },
         {
@@ -56303,6 +56351,7 @@ var sortedVerses  =  [],
                 10,
                 68
             ],
+            "topic" : "Sovereignty",
             "man_says" : "I worry about how long I'll live."
         },
         {
@@ -56324,6 +56373,7 @@ var sortedVerses  =  [],
                 37,
                 40
             ],
+            "topic" : "Tongue",
             "man_says" : "I think I need someone to be there and close my mouth."
         },
         {
@@ -56341,6 +56391,7 @@ var sortedVerses  =  [],
             "topics" : [
                 45
             ],
+            "topic" : "Praise",
             "man_says" : "I earned my way with hard work. Actually, I'm pretty proud about that!"
         },
         {
@@ -56359,6 +56410,7 @@ var sortedVerses  =  [],
                 64,
                 50
             ],
+            "topic" : "Temptation",
             "man_says" : "What's the best advice for when I'm tempted?"
         },
         {
@@ -56378,6 +56430,7 @@ var sortedVerses  =  [],
                 39,
                 68
             ],
+            "topic" : "Bible study",
             "split" : true,
             "man_says" : "How can I learn to fear and know God?"
         },
@@ -56400,6 +56453,7 @@ var sortedVerses  =  [],
                 47,
                 49
             ],
+            "topic" : "Trust",
             "man_says" : "Look, I'm a self-made man. I get it done!"
         },
         {
@@ -56419,6 +56473,7 @@ var sortedVerses  =  [],
                 47,
                 71
             ],
+            "topic" : "Stewardship",
             "man_says" : "I need to pay my bills before I know how much I can give."
         },
         {
@@ -56439,6 +56494,7 @@ var sortedVerses  =  [],
                 39,
                 55
             ],
+            "topic" : "Word",
             "man_says" : "I listen to sermons, but reading and memorizing are useless."
         },
         {
@@ -56459,6 +56515,7 @@ var sortedVerses  =  [],
                 27,
                 64
             ],
+            "topic" : "Purity",
             "man_says" : "I'm tempted to be unfaithful to my mate."
         },
         {
@@ -56477,6 +56534,7 @@ var sortedVerses  =  [],
                 64,
                 50
             ],
+            "topic" : "Temptation",
             "man_says" : "Just this once won't hurt."
         },
         {
@@ -56495,6 +56553,7 @@ var sortedVerses  =  [],
                 64,
                 50
             ],
+            "topic" : "Temptation",
             "man_says" : "How can I spot it when I'm being tricked into sin?"
         },
         {
@@ -56513,6 +56572,7 @@ var sortedVerses  =  [],
                 6,
                 46
             ],
+            "topic" : "Bible study",
             "man_says" : "I can figure this out on my own"
         },
         {
@@ -56532,6 +56592,7 @@ var sortedVerses  =  [],
                 20,
                 67
             ],
+            "topic" : "Tongue",
             "man_says" : "It really irritates me when you try and straighten me out!"
         },
         {
@@ -56550,6 +56611,7 @@ var sortedVerses  =  [],
                 13,
                 67
             ],
+            "topic" : "Diligence",
             "man_says" : "I'd rather do it \"later\"."
         },
         {
@@ -56569,6 +56631,7 @@ var sortedVerses  =  [],
                 28,
                 67
             ],
+            "topic" : "Tongue",
             "man_says" : "I know I talk quite a bit, but don't I communicate well?"
         },
         {
@@ -56588,6 +56651,7 @@ var sortedVerses  =  [],
                 33,
                 67
             ],
+            "topic" : "Accountability",
             "man_says" : "I don't feel I need any advice."
         },
         {
@@ -56607,6 +56671,7 @@ var sortedVerses  =  [],
                 27,
                 31
             ],
+            "topic" : "Stewardship",
             "man_says" : "I have a lot of needs and I do want to get ahead."
         },
         {
@@ -56626,6 +56691,7 @@ var sortedVerses  =  [],
                 3,
                 67
             ],
+            "topic" : "Tongue",
             "man_says" : "I speak my mind pretty quickly so I won't forget."
         },
         {
@@ -56644,6 +56710,7 @@ var sortedVerses  =  [],
                 65,
                 55
             ],
+            "topic" : "Tongue",
             "man_says" : "What can I do to help a person who is really down?"
         },
         {
@@ -56662,6 +56729,7 @@ var sortedVerses  =  [],
                 13,
                 62
             ],
+            "topic" : "Diligence",
             "man_says" : "I tend to dawdle, then wish I hadn't."
         },
         {
@@ -56681,6 +56749,7 @@ var sortedVerses  =  [],
                 34,
                 63
             ],
+            "topic" : "Hope",
             "man_says" : "When my wife gets herself straightened out, I will definitely take her on a vacation."
         },
         {
@@ -56700,6 +56769,7 @@ var sortedVerses  =  [],
                 20,
                 67
             ],
+            "topic" : "Associations",
             "man_says" : "What kind of friend would make me wiser?"
         },
         {
@@ -56719,6 +56789,7 @@ var sortedVerses  =  [],
                 13,
                 38
             ],
+            "topic" : "Family relations",
             "man_says" : "I'm against spanking."
         },
         {
@@ -56738,6 +56809,7 @@ var sortedVerses  =  [],
                 34,
                 63
             ],
+            "topic" : "Accountability",
             "man_says" : "Everyone seems to be so happy."
         },
         {
@@ -56757,6 +56829,7 @@ var sortedVerses  =  [],
                 8,
                 44
             ],
+            "topic" : "Anger",
             "man_says" : "How does staying calm affect my body?"
         },
         {
@@ -56778,6 +56851,7 @@ var sortedVerses  =  [],
                 37,
                 43
             ],
+            "topic" : "Tongue",
             "man_says" : "What's wrong with raising my voice to make my point!"
         },
         {
@@ -56795,6 +56869,7 @@ var sortedVerses  =  [],
             "topics" : [
                 34
             ],
+            "topic" : "Joy",
             "man_says" : "I may not look happy, but I am."
         },
         {
@@ -56816,6 +56891,7 @@ var sortedVerses  =  [],
                 64,
                 66
             ],
+            "topic" : "Peace",
             "man_says" : "If I had more money, my life would be easier."
         },
         {
@@ -56834,6 +56910,7 @@ var sortedVerses  =  [],
                 68,
                 49
             ],
+            "topic" : "Word",
             "man_says" : "Any ideas to rid myself of a bad habit?"
         },
         {
@@ -56854,6 +56931,7 @@ var sortedVerses  =  [],
                 55,
                 68
             ],
+            "topic" : "Peace",
             "man_says" : "I want a deep seated peace based on fact not feeling."
         },
         {
@@ -56872,6 +56950,7 @@ var sortedVerses  =  [],
                 34,
                 15
             ],
+            "topic" : "Joy",
             "man_says" : "Real men don't cry."
         },
         {
@@ -56891,6 +56970,7 @@ var sortedVerses  =  [],
                 43,
                 44
             ],
+            "topic" : "Grumbling",
             "man_says" : "I must admit it's sure better around here when I don't complain."
         },
         {
@@ -56911,6 +56991,7 @@ var sortedVerses  =  [],
                 31,
                 44
             ],
+            "topic" : "Obedience",
             "man_says" : "Even God couldn't change him!!"
         },
         {
@@ -56928,6 +57009,7 @@ var sortedVerses  =  [],
             "topics" : [
                 59
             ],
+            "topic" : "Sovereignty",
             "man_says" : "I have my next year all planned."
         },
         {
@@ -56946,6 +57028,7 @@ var sortedVerses  =  [],
                 33,
                 35
             ],
+            "topic" : "Humility",
             "man_says" : "You can expect great things from me, because I do it right."
         },
         {
@@ -56964,6 +57047,7 @@ var sortedVerses  =  [],
                 65,
                 37
             ],
+            "topic" : "Tongue",
             "man_says" : "If you can't say anything nice, don't say anything at all, right?"
         },
         {
@@ -56983,6 +57067,7 @@ var sortedVerses  =  [],
                 37,
                 65
             ],
+            "topic" : "Anger",
             "man_says" : "Absolutely nothing can stop us from arguing!"
         },
         {
@@ -57002,6 +57087,7 @@ var sortedVerses  =  [],
                 38,
                 63
             ],
+            "topic" : "Associations",
             "man_says" : "I've had it with him. I'm out of here!"
         },
         {
@@ -57026,6 +57112,7 @@ var sortedVerses  =  [],
                 43,
                 67
             ],
+            "topic" : "Tongue",
             "man_says" : "I've got to say something! I don't want to look stupid."
         },
         {
@@ -57045,6 +57132,7 @@ var sortedVerses  =  [],
                 20,
                 67
             ],
+            "topic" : "Accountability",
             "man_says" : "I don't need to reach out."
         },
         {
@@ -57064,6 +57152,7 @@ var sortedVerses  =  [],
                 31,
                 57
             ],
+            "topic" : "Diligence",
             "man_says" : "It won't hurt anyone else if I slack off a little."
         },
         {
@@ -57084,6 +57173,7 @@ var sortedVerses  =  [],
                 65,
                 67
             ],
+            "topic" : "Judging",
             "man_says" : "I tend to give my opinion before listening."
         },
         {
@@ -57101,6 +57191,7 @@ var sortedVerses  =  [],
             "topics" : [
                 21
             ],
+            "topic" : "Forgiveness",
             "man_says" : "I know I upset him, but I think he'll forget it."
         },
         {
@@ -57119,6 +57210,7 @@ var sortedVerses  =  [],
                 3,
                 21
             ],
+            "topic" : "Anger",
             "man_says" : "What good can overlooking a wrong do?"
         },
         {
@@ -57140,6 +57232,7 @@ var sortedVerses  =  [],
                 44,
                 67
             ],
+            "topic" : "Anger",
             "man_says" : "I seem to get in arguments so easily!"
         },
         {
@@ -57157,6 +57250,7 @@ var sortedVerses  =  [],
             "topics" : [
                 3
             ],
+            "topic" : "Anger",
             "man_says" : "Nothing calms her down once she gets started."
         },
         {
@@ -57175,6 +57269,7 @@ var sortedVerses  =  [],
                 18,
                 23
             ],
+            "topic" : "Family relations",
             "man_says" : "What's my first priority as a parent?"
         },
         {
@@ -57195,6 +57290,7 @@ var sortedVerses  =  [],
                 44,
                 55
             ],
+            "topic" : "Meditation",
             "man_says" : "I'm a pretty insightful and intelligent guy."
         },
         {
@@ -57214,6 +57310,7 @@ var sortedVerses  =  [],
                 27,
                 47
             ],
+            "topic" : "Temptation",
             "man_says" : "I need to work this much so we can have a comfortable living."
         },
         {
@@ -57232,6 +57329,7 @@ var sortedVerses  =  [],
                 50,
                 64
             ],
+            "topic" : "Purity",
             "man_says" : "Sometimes I wish I could do what bad people do."
         },
         {
@@ -57252,6 +57350,7 @@ var sortedVerses  =  [],
                 25,
                 37
             ],
+            "topic" : "Servant",
             "man_says" : "I feel no need to stay in touch actually."
         },
         {
@@ -57272,6 +57371,7 @@ var sortedVerses  =  [],
                 40,
                 65
             ],
+            "topic" : "Sin",
             "man_says" : "I'm getting away with mean things."
         },
         {
@@ -57292,6 +57392,7 @@ var sortedVerses  =  [],
                 31,
                 65
             ],
+            "topic" : "Humility",
             "man_says" : "Tomorrow I will do even better. Watch me!"
         },
         {
@@ -57310,6 +57411,7 @@ var sortedVerses  =  [],
                 1,
                 38
             ],
+            "topic" : "Accountability",
             "man_says" : "I'm afraid to offend my friend by telling the truth."
         },
         {
@@ -57328,6 +57430,7 @@ var sortedVerses  =  [],
                 1,
                 33
             ],
+            "topic" : "Accountability",
             "man_says" : "I don't like being criticized!"
         },
         {
@@ -57346,6 +57449,7 @@ var sortedVerses  =  [],
                 51,
                 58
             ],
+            "topic" : "Repentance",
             "man_says" : "I absolutely am NOT going to share my private life with him!"
         },
         {
@@ -57367,6 +57471,7 @@ var sortedVerses  =  [],
                 65,
                 67
             ],
+            "topic" : "Anger",
             "man_says" : "When I get mad, it's hard to hold it in."
         },
         {
@@ -57387,6 +57492,7 @@ var sortedVerses  =  [],
                 49,
                 55
             ],
+            "topic" : "Word",
             "man_says" : "I can't seem to rely on anyone's word anymore."
         },
         {
@@ -57405,6 +57511,7 @@ var sortedVerses  =  [],
                 18,
                 42
             ],
+            "topic" : "Family relations",
             "man_says" : "I get away with most anything with my parents."
         },
         {
@@ -57423,6 +57530,7 @@ var sortedVerses  =  [],
                 18,
                 50
             ],
+            "topic" : "Family relations",
             "man_says" : "What's a most important quality to find in a woman?"
         },
         {
@@ -57443,6 +57551,7 @@ var sortedVerses  =  [],
                 62,
                 67
             ],
+            "topic" : "Accountability",
             "man_says" : "I can do it by myself."
         },
         {
@@ -57462,6 +57571,7 @@ var sortedVerses  =  [],
                 66,
                 67
             ],
+            "topic" : "Grumbling",
             "man_says" : "I'm unhappy. Things used to be so much better."
         },
         {
@@ -57482,6 +57592,7 @@ var sortedVerses  =  [],
                 34,
                 38
             ],
+            "topic" : "Family relations",
             "man_says" : "My wife and I get along OK. Honestly though, my work is my life."
         },
         {
@@ -57500,6 +57611,7 @@ var sortedVerses  =  [],
                 13,
                 31
             ],
+            "topic" : "Diligence",
             "man_says" : "Just call me Jack of all trades, master of none!"
         },
         {
@@ -57518,6 +57630,7 @@ var sortedVerses  =  [],
                 18,
                 38
             ],
+            "topic" : "Family relations",
             "man_says" : "Does the Bible talk about \"physical attraction\" love?"
         },
         {
@@ -57537,6 +57650,7 @@ var sortedVerses  =  [],
                 10,
                 70
             ],
+            "topic" : "Hope",
             "man_says" : "No one could understand how hopeless I feel."
         },
         {
@@ -57555,6 +57669,7 @@ var sortedVerses  =  [],
                 66,
                 32
             ],
+            "topic" : "Trust",
             "man_says" : "I'd like to survive this without being totally drained."
         },
         {
@@ -57572,6 +57687,7 @@ var sortedVerses  =  [],
             "topics" : [
                 66
             ],
+            "topic" : "Trust",
             "man_says" : "I'm scared! You'd be too!"
         },
         {
@@ -57589,6 +57705,7 @@ var sortedVerses  =  [],
             "topics" : [
                 41
             ],
+            "topic" : "Multiplying your ministry",
             "man_says" : "I find it hard to fully commit to anything. Why should I?"
         },
         {
@@ -57606,6 +57723,7 @@ var sortedVerses  =  [],
             "topics" : [
                 42
             ],
+            "topic" : "Obedience",
             "man_says" : "I'm kind of unreliable. I start out good, then quit."
         },
         {
@@ -57625,6 +57743,7 @@ var sortedVerses  =  [],
                 21,
                 26
             ],
+            "topic" : "Sin",
             "man_says" : "I don't think all people are self-centered."
         },
         {
@@ -57644,6 +57763,7 @@ var sortedVerses  =  [],
                 12,
                 61
             ],
+            "topic" : "Fasting",
             "man_says" : "I see no value at all in fasting!"
         },
         {
@@ -57664,6 +57784,7 @@ var sortedVerses  =  [],
                 61,
                 63
             ],
+            "topic" : "Hope",
             "man_says" : "Where is hope for the broken-hearted or oppressed?"
         },
         {
@@ -57682,6 +57803,7 @@ var sortedVerses  =  [],
                 51,
                 58
             ],
+            "topic" : "Repentance",
             "man_says" : "Why stop my evil. I fear nothing or no one!"
         },
         {
@@ -57701,6 +57823,7 @@ var sortedVerses  =  [],
                 6,
                 39
             ],
+            "topic" : "Joy",
             "man_says" : "I cannot comprehend why Christians are so devoted to the Bible."
         },
         {
@@ -57722,6 +57845,7 @@ var sortedVerses  =  [],
                 44,
                 59
             ],
+            "topic" : "Hope",
             "man_says" : "Things are looking BAD, and I fully doubt they will get any better."
         },
         {
@@ -57740,6 +57864,7 @@ var sortedVerses  =  [],
                 46,
                 17
             ],
+            "topic" : "Prayer",
             "man_says" : "When I've prayed to God, He didn't seem to be there."
         },
         {
@@ -57760,6 +57885,7 @@ var sortedVerses  =  [],
                 59,
                 70
             ],
+            "topic" : "Trust",
             "man_says" : "Good idea. But nothing could make it happen!"
         },
         {
@@ -57778,6 +57904,7 @@ var sortedVerses  =  [],
                 56,
                 59
             ],
+            "topic" : "Security",
             "man_says" : "If I DID turn to God, I doubt it would stick!"
         },
         {
@@ -57798,6 +57925,7 @@ var sortedVerses  =  [],
                 38,
                 40
             ],
+            "topic" : "Hope",
             "man_says" : "No one would want me ~ I just keep finding new ways to blow it!"
         },
         {
@@ -57817,6 +57945,7 @@ var sortedVerses  =  [],
                 51,
                 58
             ],
+            "topic" : "Grumbling",
             "man_says" : "I have a right to complain about this punishment!"
         },
         {
@@ -57835,6 +57964,7 @@ var sortedVerses  =  [],
                 47,
                 36
             ],
+            "topic" : "Priorities",
             "man_says" : "God could care less about the rise and fall of countries. He watches. That's it."
         },
         {
@@ -57852,6 +57982,7 @@ var sortedVerses  =  [],
             "topics" : [
                 3
             ],
+            "topic" : "Anger",
             "man_says" : "When I'm furious, will I do stupid things?"
         },
         {
@@ -57872,6 +58003,7 @@ var sortedVerses  =  [],
                 49,
                 59
             ],
+            "topic" : "Angels",
             "man_says" : "I'd love an angel's help when I'm in trouble!"
         },
         {
@@ -57892,6 +58024,7 @@ var sortedVerses  =  [],
                 33,
                 70
             ],
+            "topic" : "Priorities",
             "man_says" : "If I thought God would care enough to meet my needs, I'd join up!"
         },
         {
@@ -57910,6 +58043,7 @@ var sortedVerses  =  [],
                 19,
                 51
             ],
+            "topic" : "Fasting",
             "man_says" : "I seriously doubt anything could turn around our country!"
         },
         {
@@ -57928,6 +58062,7 @@ var sortedVerses  =  [],
                 50,
                 49
             ],
+            "topic" : "Purity",
             "man_says" : "I believe the end justifies the means."
         },
         {
@@ -57945,6 +58080,7 @@ var sortedVerses  =  [],
             "topics" : [
                 36
             ],
+            "topic" : "Judgment",
             "man_says" : "No problem, I always get away with it!"
         },
         {
@@ -57963,6 +58099,7 @@ var sortedVerses  =  [],
                 42,
                 47
             ],
+            "topic" : "Obedience",
             "man_says" : "I just feel like running away. What you're asking is too much."
         },
         {
@@ -57982,6 +58119,7 @@ var sortedVerses  =  [],
                 3,
                 38
             ],
+            "topic" : "Forgiveness",
             "man_says" : "You just don't understand all the bad I've done! I'm beyond forgiveness."
         },
         {
@@ -58000,6 +58138,7 @@ var sortedVerses  =  [],
                 58,
                 36
             ],
+            "topic" : "Sin",
             "man_says" : "Why doesn't God stop evil people's plans?"
         },
         {
@@ -58018,6 +58157,7 @@ var sortedVerses  =  [],
                 45,
                 63
             ],
+            "topic" : "Praise",
             "man_says" : "Seriously, every area of my life is broken and unproductive. Dead End."
         },
         {
@@ -58036,6 +58176,7 @@ var sortedVerses  =  [],
                 42,
                 66
             ],
+            "topic" : "Obedience",
             "man_says" : "It's pretty hard to obey anyone when I feel far from God."
         },
         {
@@ -58054,6 +58195,7 @@ var sortedVerses  =  [],
                 47,
                 62
             ],
+            "topic" : "Priorities",
             "man_says" : "When I get some of these projects paid for, I'll give to God."
         },
         {
@@ -58071,6 +58213,7 @@ var sortedVerses  =  [],
             "topics" : [
                 19
             ],
+            "topic" : "Fasting",
             "man_says" : "I'm going to fast, so I can think through my life."
         },
         {
@@ -58089,6 +58232,7 @@ var sortedVerses  =  [],
                 62,
                 47
             ],
+            "topic" : "Stewardship",
             "man_says" : "The tithe thing? Ridiculous. I earned it, the church doesn't get it!"
         },
         {
@@ -58107,6 +58251,7 @@ var sortedVerses  =  [],
                 11,
                 48
             ],
+            "topic" : "Deity",
             "man_says" : "I don't believe in the virgin birth. Let alone that the child became a savior."
         },
         {
@@ -58125,6 +58270,7 @@ var sortedVerses  =  [],
                 11,
                 71
             ],
+            "topic" : "Deity",
             "man_says" : "I've never understood why people make so much out of the magi finding baby Jesus."
         },
         {
@@ -58143,6 +58289,7 @@ var sortedVerses  =  [],
                 51,
                 24
             ],
+            "topic" : "Repentance",
             "man_says" : "Do I have to change if I become a believer?"
         },
         {
@@ -58163,6 +58310,7 @@ var sortedVerses  =  [],
                 39,
                 55
             ],
+            "topic" : "Word",
             "man_says" : "I read my Bible once a week or so."
         },
         {
@@ -58182,6 +58330,7 @@ var sortedVerses  =  [],
                 16,
                 41
             ],
+            "topic" : "Evangelism / Lifestyle",
             "man_says" : "If I trusted in Christ, you've got to know, I could never share that with others."
         },
         {
@@ -58201,6 +58350,7 @@ var sortedVerses  =  [],
                 37,
                 40
             ],
+            "topic" : "Judging",
             "man_says" : "When I get a chance, I'm going to get even for this!"
         },
         {
@@ -58221,6 +58371,7 @@ var sortedVerses  =  [],
                 37,
                 69
             ],
+            "topic" : "Evangelism / Lifestyle",
             "man_says" : "I certainly am impressed your group is so helpful to people not at your church."
         },
         {
@@ -58239,6 +58390,7 @@ var sortedVerses  =  [],
                 21,
                 51
             ],
+            "topic" : "Forgiveness",
             "man_says" : "Yes, I think I hurt her, but I just can't go to her now."
         },
         {
@@ -58256,6 +58408,7 @@ var sortedVerses  =  [],
             "topics" : [
                 38
             ],
+            "topic" : "Love",
             "man_says" : "I have time for those who like me, but others are a pain."
         },
         {
@@ -58274,6 +58427,7 @@ var sortedVerses  =  [],
                 33,
                 69
             ],
+            "topic" : "Humility",
             "man_says" : "Hey, I donate to charity, work the soup-lines, go to church!"
         },
         {
@@ -58291,6 +58445,7 @@ var sortedVerses  =  [],
             "topics" : [
                 21
             ],
+            "topic" : "Forgiveness",
             "man_says" : "I get along with God OK - it's that guy I can't forgive."
         },
         {
@@ -58309,6 +58464,7 @@ var sortedVerses  =  [],
                 19,
                 33
             ],
+            "topic" : "Fasting",
             "man_says" : "Why should I keep it private when I am fasting?"
         },
         {
@@ -58328,6 +58484,7 @@ var sortedVerses  =  [],
                 39,
                 47
             ],
+            "topic" : "Stewardship",
             "man_says" : "I don't know why, but my heart just isn't inclined to give."
         },
         {
@@ -58348,6 +58505,7 @@ var sortedVerses  =  [],
                 62,
                 64
             ],
+            "topic" : "Priorities",
             "man_says" : "I can focus on loving God and accumulating riches at the same time."
         },
         {
@@ -58368,6 +58526,7 @@ var sortedVerses  =  [],
                 24,
                 66
             ],
+            "topic" : "Priorities",
             "man_says" : "I'm having trouble getting my priorities figured out."
         },
         {
@@ -58387,6 +58546,7 @@ var sortedVerses  =  [],
                 8,
                 66
             ],
+            "topic" : "Peace",
             "man_says" : "It's the next couple of days that worry me!"
         },
         {
@@ -58406,6 +58566,7 @@ var sortedVerses  =  [],
                 28,
                 37
             ],
+            "topic" : "Judging",
             "man_says" : "Why shouldn't I judge? Some people are so out of it!"
         },
         {
@@ -58425,6 +58586,7 @@ var sortedVerses  =  [],
                 59,
                 12
             ],
+            "topic" : "Faith",
             "man_says" : "I'd like faith like the centurion with a sick servant."
         },
         {
@@ -58444,6 +58606,7 @@ var sortedVerses  =  [],
                 16,
                 46
             ],
+            "topic" : "Multiplying your ministry",
             "man_says" : "How does your church get so many to go into missions?"
         },
         {
@@ -58462,6 +58625,7 @@ var sortedVerses  =  [],
                 41,
                 13
             ],
+            "topic" : "Multiplying your ministry",
             "man_says" : "My spiritual walk is just starting. Is it wise to teach others?"
         },
         {
@@ -58482,6 +58646,7 @@ var sortedVerses  =  [],
                 44,
                 46
             ],
+            "topic" : "Salvation",
             "man_says" : "I wish God would lead me to someone who would lift my burden."
         },
         {
@@ -58501,6 +58666,7 @@ var sortedVerses  =  [],
                 11,
                 48
             ],
+            "topic" : "Resurrection",
             "man_says" : "Why would God have the Jonah and big fish story in the Bible?"
         },
         {
@@ -58518,6 +58684,7 @@ var sortedVerses  =  [],
             "topics" : [
                 70
             ],
+            "topic" : "Works of power",
             "man_says" : "There's NO WAY my life could get turned around now!"
         },
         {
@@ -58537,6 +58704,7 @@ var sortedVerses  =  [],
                 12,
                 70
             ],
+            "topic" : "Faith",
             "man_says" : "Hey, only one guy ever walked on water you know!"
         },
         {
@@ -58556,6 +58724,7 @@ var sortedVerses  =  [],
                 31,
                 50
             ],
+            "topic" : "Sin",
             "man_says" : "Basically, people are good at heart."
         },
         {
@@ -58575,6 +58744,7 @@ var sortedVerses  =  [],
                 54,
                 61
             ],
+            "topic" : "Priorities",
             "man_says" : "Honestly, I think little about God. My mind is set on work."
         },
         {
@@ -58593,6 +58763,7 @@ var sortedVerses  =  [],
                 41,
                 70
             ],
+            "topic" : "Multiplying your ministry",
             "man_says" : "You know - God would have to appear to me to get my attention."
         },
         {
@@ -58613,6 +58784,7 @@ var sortedVerses  =  [],
                 51,
                 58
             ],
+            "topic" : "Associations",
             "man_says" : "Hey, if your friend slammed you like this, you'd tell the world too!"
         },
         {
@@ -58632,6 +58804,7 @@ var sortedVerses  =  [],
                 40,
                 58
             ],
+            "topic" : "Forgiveness",
             "man_says" : "There's a limit to how many times you forgive someone!"
         },
         {
@@ -58649,6 +58822,7 @@ var sortedVerses  =  [],
             "topics" : [
                 30
             ],
+            "topic" : "Heaven",
             "man_says" : "I'd need all my questions answered before I'd become a Christian."
         },
         {
@@ -58667,6 +58841,7 @@ var sortedVerses  =  [],
                 42,
                 13
             ],
+            "topic" : "Obedience",
             "man_says" : "I'll carry out your instructions, but \"my way\"."
         },
         {
@@ -58686,6 +58861,7 @@ var sortedVerses  =  [],
                 39,
                 70
             ],
+            "topic" : "Bible study",
             "man_says" : "I feel no necessity to read the Bible. I've got better things to do."
         },
         {
@@ -58706,6 +58882,7 @@ var sortedVerses  =  [],
                 47,
                 51
             ],
+            "topic" : "Stewardship",
             "man_says" : "I give my money regularly. What else do you expect?!"
         },
         {
@@ -58724,6 +58901,7 @@ var sortedVerses  =  [],
                 14,
                 16
             ],
+            "topic" : "End times",
             "man_says" : "People have thought the end was soon forever!"
         },
         {
@@ -58744,6 +58922,7 @@ var sortedVerses  =  [],
                 30,
                 54
             ],
+            "topic" : "Judgment",
             "split" : true,
             "man_says" : "A good God wouldn't punish people eternally."
         },
@@ -58763,6 +58942,7 @@ var sortedVerses  =  [],
                 2,
                 70
             ],
+            "topic" : "Angels",
             "man_says" : "Jesus was a good teacher. End of story."
         },
         {
@@ -58781,6 +58961,7 @@ var sortedVerses  =  [],
                 52,
                 70
             ],
+            "topic" : "Resurrection",
             "man_says" : "It would be easier to accept the resurrection with other examples."
         },
         {
@@ -58803,6 +58984,7 @@ var sortedVerses  =  [],
                 60,
                 71
             ],
+            "topic" : "Evangelism / Responsibility",
             "man_says" : "I doubt Jesus intended little more than to have people respect him at the time"
         },
         {
@@ -58821,6 +59003,7 @@ var sortedVerses  =  [],
                 46,
                 47
             ],
+            "topic" : "Prayer",
             "man_says" : "How could anyone think of praying early in the morning!"
         },
         {
@@ -58838,6 +59021,7 @@ var sortedVerses  =  [],
             "topics" : [
                 19
             ],
+            "topic" : "Fasting",
             "man_says" : "Fasting seems kind of dated to me."
         },
         {
@@ -58859,6 +59043,7 @@ var sortedVerses  =  [],
                 61,
                 70
             ],
+            "topic" : "Multiplying your ministry",
             "man_says" : "Tell me three things Jesus did to train others."
         },
         {
@@ -58878,6 +59063,7 @@ var sortedVerses  =  [],
                 54,
                 68
             ],
+            "topic" : "Evangelism / Responsibility",
             "man_says" : "What's with the people who say they become Christians, then don't change?"
         },
         {
@@ -58897,6 +59083,7 @@ var sortedVerses  =  [],
                 34,
                 40
             ],
+            "topic" : "Evangelism / Responsibility",
             "man_says" : "I don't get it why some Christians feel a need to tell me about their conversion!"
         },
         {
@@ -58915,6 +59102,7 @@ var sortedVerses  =  [],
                 1,
                 41
             ],
+            "topic" : "Accountability",
             "man_says" : "Who thinks it's important to give an account anyway?"
         },
         {
@@ -58932,6 +59120,7 @@ var sortedVerses  =  [],
             "topics" : [
                 69
             ],
+            "topic" : "Works",
             "man_says" : "I go to church and keep all my church requirements."
         },
         {
@@ -58952,6 +59141,7 @@ var sortedVerses  =  [],
                 36,
                 53
             ],
+            "topic" : "Priorities",
             "man_says" : "To be a success, I need to pour my life into my career."
         },
         {
@@ -58971,6 +59161,7 @@ var sortedVerses  =  [],
                 50,
                 36
             ],
+            "topic" : "Repentance",
             "man_says" : "I'll quit this wrong thing a little bit at a time."
         },
         {
@@ -58989,6 +59180,7 @@ var sortedVerses  =  [],
                 57,
                 33
             ],
+            "topic" : "Servant",
             "man_says" : "What's the best thing I can do to become a leader?"
         },
         {
@@ -59008,6 +59200,7 @@ var sortedVerses  =  [],
                 17,
                 46
             ],
+            "topic" : "Works of power",
             "man_says" : "If I really thought God could move a few mountains in my life, I'd join up."
         },
         {
@@ -59026,6 +59219,7 @@ var sortedVerses  =  [],
                 62,
                 27
             ],
+            "topic" : "Stewardship",
             "man_says" : "I'm comfortable with my present giving."
         },
         {
@@ -59045,6 +59239,7 @@ var sortedVerses  =  [],
                 2,
                 30
             ],
+            "topic" : "End times",
             "man_says" : "Who knows the exact time of the end of the world?"
         },
         {
@@ -59062,6 +59257,7 @@ var sortedVerses  =  [],
             "topics" : [
                 11
             ],
+            "topic" : "Deity",
             "man_says" : "Well, Jesus really claimed nothing more than that He was a teacher worth following."
         },
         {
@@ -59079,6 +59275,7 @@ var sortedVerses  =  [],
             "topics" : [
                 47
             ],
+            "topic" : "Priorities",
             "man_says" : "I admit it. What people think of me is very important."
         },
         {
@@ -59096,6 +59293,7 @@ var sortedVerses  =  [],
             "topics" : [
                 70
             ],
+            "topic" : "Works of power",
             "man_says" : "Do you believe Christians can pray for people and see healing happen?"
         },
         {
@@ -59115,6 +59313,7 @@ var sortedVerses  =  [],
                 34,
                 53
             ],
+            "topic" : "Praise",
             "man_says" : "Mary, the Blessed Mother of God, was sinless"
         },
         {
@@ -59135,6 +59334,7 @@ var sortedVerses  =  [],
                 41,
                 67
             ],
+            "topic" : "Diligence",
             "man_says" : "I wonder if Jesus had to learn diligence?"
         },
         {
@@ -59152,6 +59352,7 @@ var sortedVerses  =  [],
             "topics" : [
                 36
             ],
+            "topic" : "Judgment",
             "man_says" : "Too bad people try to make out hell to be all about fire! God's not that way."
         },
         {
@@ -59173,6 +59374,7 @@ var sortedVerses  =  [],
                 54,
                 60
             ],
+            "topic" : "Temptation",
             "man_says" : "If Jesus is God, then he can't understand the tough stuff we face."
         },
         {
@@ -59191,6 +59393,7 @@ var sortedVerses  =  [],
                 46,
                 71
             ],
+            "topic" : "Prayer",
             "man_says" : "I'm a busy person. Finding time for extended prayer is hard."
         },
         {
@@ -59208,6 +59411,7 @@ var sortedVerses  =  [],
             "topics" : [
                 62
             ],
+            "topic" : "Stewardship",
             "man_says" : "I don't give very often because I have so little."
         },
         {
@@ -59226,6 +59430,7 @@ var sortedVerses  =  [],
                 70,
                 52
             ],
+            "topic" : "Works of power",
             "man_says" : "I heard Jesus walked on water. Right. Of course, only his disciples saw it!"
         },
         {
@@ -59243,6 +59448,7 @@ var sortedVerses  =  [],
             "topics" : [
                 62
             ],
+            "topic" : "Stewardship",
             "man_says" : "Others will give. I don't need to."
         },
         {
@@ -59262,6 +59468,7 @@ var sortedVerses  =  [],
                 16,
                 61
             ],
+            "topic" : "Works of power",
             "man_says" : "I sincerely doubt healing like in the Bible could happen today."
         },
         {
@@ -59281,6 +59488,7 @@ var sortedVerses  =  [],
                 30,
                 56
             ],
+            "topic" : "Joy",
             "man_says" : "The Bible wouldn't actually promise I could know I was going to heaven."
         },
         {
@@ -59299,6 +59507,7 @@ var sortedVerses  =  [],
                 46,
                 17
             ],
+            "topic" : "Prayer",
             "man_says" : "I tell God once when I have a need. Why keep asking?"
         },
         {
@@ -59318,6 +59527,7 @@ var sortedVerses  =  [],
                 1,
                 42
             ],
+            "topic" : "Judgment",
             "man_says" : "Will some people receive more punishment than others?"
         },
         {
@@ -59336,6 +59546,7 @@ var sortedVerses  =  [],
                 51,
                 36
             ],
+            "topic" : "Repentance",
             "man_says" : "If I refuse to repent, so what?"
         },
         {
@@ -59354,6 +59565,7 @@ var sortedVerses  =  [],
                 33,
                 57
             ],
+            "topic" : "Humility",
             "man_says" : "How can a little bragging hurt?"
         },
         {
@@ -59374,6 +59586,7 @@ var sortedVerses  =  [],
                 37,
                 57
             ],
+            "topic" : "Associations",
             "man_says" : "Look, the guy begging at the light needs to just get a life! Toughen up!"
         },
         {
@@ -59393,6 +59606,7 @@ var sortedVerses  =  [],
                 34,
                 51
             ],
+            "topic" : "Angels",
             "man_says" : "Believing in angels is for kids."
         },
         {
@@ -59413,6 +59627,7 @@ var sortedVerses  =  [],
                 38,
                 51
             ],
+            "topic" : "Forgiveness",
             "man_says" : "You know, I've gone so far off the deep end, there is NO ONE who would take me."
         },
         {
@@ -59432,6 +59647,7 @@ var sortedVerses  =  [],
                 1,
                 42
             ],
+            "topic" : "Diligence",
             "man_says" : "Why should I care that much about little things?"
         },
         {
@@ -59453,6 +59669,7 @@ var sortedVerses  =  [],
                 51,
                 58
             ],
+            "topic" : "Forgiveness",
             "man_says" : "Even though he admits he's wrong, it's hard to forgive."
         },
         {
@@ -59472,6 +59689,7 @@ var sortedVerses  =  [],
                 40,
                 70
             ],
+            "topic" : "Praise",
             "man_says" : "Look, I personally dug myself out of this mess. Plain, hard work!"
         },
         {
@@ -59491,6 +59709,7 @@ var sortedVerses  =  [],
                 9,
                 61
             ],
+            "topic" : "Prayer",
             "man_says" : "I'm discouraged and want to give up praying about it."
         },
         {
@@ -59510,6 +59729,7 @@ var sortedVerses  =  [],
                 12,
                 30
             ],
+            "topic" : "Faith",
             "man_says" : "How much is enough faith to get to heaven?"
         },
         {
@@ -59529,6 +59749,7 @@ var sortedVerses  =  [],
                 31,
                 62
             ],
+            "topic" : "Repentance",
             "man_says" : "What I've done is done. History. Anyone hurt will get over it in time."
         },
         {
@@ -59547,6 +59768,7 @@ var sortedVerses  =  [],
                 52,
                 32
             ],
+            "topic" : "Resurrection",
             "man_says" : "People in the Old Testament didn't believe in the resurrection."
         },
         {
@@ -59565,6 +59787,7 @@ var sortedVerses  =  [],
                 14,
                 11
             ],
+            "topic" : "End times",
             "man_says" : "End of the world? Ha! No worry. Things will go on like this way past when I'm gone."
         },
         {
@@ -59585,6 +59808,7 @@ var sortedVerses  =  [],
                 46,
                 61
             ],
+            "topic" : "Satan",
             "man_says" : "I don't really believe in a devil."
         },
         {
@@ -59602,6 +59826,7 @@ var sortedVerses  =  [],
             "topics" : [
                 21
             ],
+            "topic" : "Forgiveness",
             "man_says" : "How can I forgive someone who doesn't even know what he's doing wrong?"
         },
         {
@@ -59620,6 +59845,7 @@ var sortedVerses  =  [],
                 30,
                 21
             ],
+            "topic" : "Heaven",
             "man_says" : "We die, we're dead. That's it."
         },
         {
@@ -59639,6 +59865,7 @@ var sortedVerses  =  [],
                 11,
                 55
             ],
+            "topic" : "Word",
             "man_says" : "I think Christians think higher of Jesus than He himself did."
         },
         {
@@ -59656,6 +59883,7 @@ var sortedVerses  =  [],
             "topics" : [
                 52
             ],
+            "topic" : "Resurrection",
             "man_says" : "Maybe Christ's resurrection was a vision. Did anyone touch him?"
         },
         {
@@ -59676,6 +59904,7 @@ var sortedVerses  =  [],
                 68,
                 71
             ],
+            "topic" : "Deity",
             "split" : true,
             "man_says" : "The Bible doesn't assert Christ is God. It has his teachings."
         },
@@ -59694,6 +59923,7 @@ var sortedVerses  =  [],
             "topics" : [
                 53
             ],
+            "topic" : "Salvation",
             "man_says" : "Isn't everyone a child of God?"
         },
         {
@@ -59712,6 +59942,7 @@ var sortedVerses  =  [],
                 52,
                 48
             ],
+            "topic" : "Resurrection",
             "man_says" : "It would be impressive if Jesus predicted he would resurrect."
         },
         {
@@ -59730,6 +59961,7 @@ var sortedVerses  =  [],
                 30,
                 53
             ],
+            "topic" : "Heaven",
             "man_says" : "What do I have to do to go to heaven?"
         },
         {
@@ -59750,6 +59982,7 @@ var sortedVerses  =  [],
                 36,
                 38
             ],
+            "topic" : "Salvation",
             "man_says" : "You and I both know God wouldn't send anyone to hell. No such thing anyway."
         },
         {
@@ -59769,6 +60002,7 @@ var sortedVerses  =  [],
                 36,
                 50
             ],
+            "topic" : "Sin",
             "man_says" : "I like my lifestyle. I'm not interested in Jesus."
         },
         {
@@ -59789,6 +60023,7 @@ var sortedVerses  =  [],
                 30,
                 42
             ],
+            "topic" : "Judgment",
             "man_says" : "I believe in God, not Jesus, but I'll go to heaven."
         },
         {
@@ -59806,6 +60041,7 @@ var sortedVerses  =  [],
             "topics" : [
                 11
             ],
+            "topic" : "Deity",
             "man_says" : "Jesus certainly didn't claim he was the Messiah."
         },
         {
@@ -59826,6 +60062,7 @@ var sortedVerses  =  [],
                 36,
                 68
             ],
+            "topic" : "Assurance",
             "man_says" : "How do I get eternal life and not go to hell?"
         },
         {
@@ -59844,6 +60081,7 @@ var sortedVerses  =  [],
                 69,
                 17
             ],
+            "topic" : "Works",
             "man_says" : "If I can't earn heaven, what am I supposed to do?"
         },
         {
@@ -59864,6 +60102,7 @@ var sortedVerses  =  [],
                 30,
                 52
             ],
+            "topic" : "Security",
             "man_says" : "Even if I did go for this Christian thing, I could never keep up the walk"
         },
         {
@@ -59885,6 +60124,7 @@ var sortedVerses  =  [],
                 30,
                 52
             ],
+            "topic" : "Sovereignty",
             "man_says" : "OK, I'm kind of realizing I need to be saved. How could I know it's real?"
         },
         {
@@ -59902,6 +60142,7 @@ var sortedVerses  =  [],
             "topics" : [
                 35
             ],
+            "topic" : "Judging",
             "man_says" : "I don't need to hear your side. I know you're wrong."
         },
         {
@@ -59921,6 +60162,7 @@ var sortedVerses  =  [],
                 40,
                 58
             ],
+            "topic" : "Judging",
             "man_says" : "How perfect do I have to be before I can judge?"
         },
         {
@@ -59943,6 +60185,7 @@ var sortedVerses  =  [],
                 67,
                 68
             ],
+            "topic" : "Bible study",
             "man_says" : "I'm so addicted right now, I see no way out. I've tried so many things."
         },
         {
@@ -59960,6 +60203,7 @@ var sortedVerses  =  [],
             "topics" : [
                 54
             ],
+            "topic" : "Satan",
             "man_says" : "A devil? Nope. Not a reality. Religions that teach that are mistaken or manipulative."
         },
         {
@@ -59978,6 +60222,7 @@ var sortedVerses  =  [],
                 17,
                 36
             ],
+            "topic" : "Faith",
             "man_says" : "Jesus came to be a good example, not to judge mankind."
         },
         {
@@ -59995,6 +60240,7 @@ var sortedVerses  =  [],
             "topics" : [
                 34
             ],
+            "topic" : "Joy",
             "man_says" : "I want to enjoy life to it's fullest!"
         },
         {
@@ -60014,6 +60260,7 @@ var sortedVerses  =  [],
                 11,
                 53
             ],
+            "topic" : "Security",
             "man_says" : "To me, Jesus simply taught good stuff - didn't promise more than others"
         },
         {
@@ -60033,6 +60280,7 @@ var sortedVerses  =  [],
                 11,
                 30
             ],
+            "topic" : "Resurrection",
             "man_says" : "I don't believe anyone lives beyond death."
         },
         {
@@ -60051,6 +60299,7 @@ var sortedVerses  =  [],
                 41,
                 15
             ],
+            "topic" : "Multiplying your ministry",
             "man_says" : "How much sacrifice must I make to produce other leaders?"
         },
         {
@@ -60069,6 +60318,7 @@ var sortedVerses  =  [],
                 57,
                 11
             ],
+            "topic" : "Servant",
             "man_says" : "Why help someone when they can help themselves?"
         },
         {
@@ -60088,6 +60338,7 @@ var sortedVerses  =  [],
                 15,
                 38
             ],
+            "topic" : "Assurance",
             "man_says" : "Show me how your religion's better than others! Whatcha got?"
         },
         {
@@ -60107,6 +60358,7 @@ var sortedVerses  =  [],
                 11,
                 48
             ],
+            "topic" : "Heaven",
             "man_says" : "I'd surely LIKE to believe in heaven. Would be cool if someone came back from there."
         },
         {
@@ -60125,6 +60377,7 @@ var sortedVerses  =  [],
                 53,
                 11
             ],
+            "topic" : "Salvation",
             "man_says" : "There are many ways to get to heaven, not one!"
         },
         {
@@ -60143,6 +60396,7 @@ var sortedVerses  =  [],
                 11,
                 71
             ],
+            "topic" : "Deity",
             "man_says" : "If I could actually meet this Jesus, maybe I'd believe in him."
         },
         {
@@ -60161,6 +60415,7 @@ var sortedVerses  =  [],
                 70,
                 17
             ],
+            "topic" : "Works of power",
             "man_says" : "Have you ever experienced a miracle?"
         },
         {
@@ -60180,6 +60435,7 @@ var sortedVerses  =  [],
                 38,
                 42
             ],
+            "topic" : "Assurance",
             "man_says" : "I think Christians should walk their talk more."
         },
         {
@@ -60200,6 +60456,7 @@ var sortedVerses  =  [],
                 9,
                 61
             ],
+            "topic" : "Peace",
             "man_says" : "I've tried everything in the world to get some peace."
         },
         {
@@ -60218,6 +60475,7 @@ var sortedVerses  =  [],
                 42,
                 69
             ],
+            "topic" : "Obedience",
             "man_says" : "I can't do the right things on my own. What can I do, then?"
         },
         {
@@ -60237,6 +60495,7 @@ var sortedVerses  =  [],
                 46,
                 55
             ],
+            "topic" : "Meditation",
             "man_says" : "I'm not interested in future rewards if I become a Christian - I'm talkin' NOW."
         },
         {
@@ -60255,6 +60514,7 @@ var sortedVerses  =  [],
                 5,
                 69
             ],
+            "topic" : "Assurance",
             "man_says" : "So many call themselves Christians. I'm confused."
         },
         {
@@ -60273,6 +60533,7 @@ var sortedVerses  =  [],
                 38,
                 57
             ],
+            "topic" : "Love",
             "man_says" : "I love you my friend, but don't ask too much of me."
         },
         {
@@ -60291,6 +60552,7 @@ var sortedVerses  =  [],
                 60,
                 61
             ],
+            "topic" : "Spirit",
             "man_says" : "I wish I had a godly full time counselor at my side!"
         },
         {
@@ -60309,6 +60571,7 @@ var sortedVerses  =  [],
                 46,
                 34
             ],
+            "topic" : "Prayer",
             "man_says" : "Why do people always use \"in Jesus' name\" when praying?"
         },
         {
@@ -60327,6 +60590,7 @@ var sortedVerses  =  [],
                 53,
                 30
             ],
+            "topic" : "Salvation",
             "man_says" : "Define eternal life. Doesn't it just mean \"living forever\"?"
         },
         {
@@ -60345,6 +60609,7 @@ var sortedVerses  =  [],
                 30,
                 11
             ],
+            "topic" : "Heaven",
             "man_says" : "Heaven is what you make it in this world."
         },
         {
@@ -60363,6 +60628,7 @@ var sortedVerses  =  [],
                 68,
                 48
             ],
+            "topic" : "Word",
             "man_says" : "If the Bible accurately predicted the future, I'd listen."
         },
         {
@@ -60380,6 +60646,7 @@ var sortedVerses  =  [],
             "topics" : [
                 11
             ],
+            "topic" : "Deity",
             "man_says" : "The followers of Jesus most certainly did NOT believe he was God."
         },
         {
@@ -60399,6 +60666,7 @@ var sortedVerses  =  [],
                 14,
                 42
             ],
+            "topic" : "Sovereignty",
             "man_says" : "I doubt Jesus was too demanding of his disciples. He wanted friends like us all."
         },
         {
@@ -60419,6 +60687,7 @@ var sortedVerses  =  [],
                 60,
                 70
             ],
+            "topic" : "Evangelism / Responsibility",
             "man_says" : "I only concern myself with evangelizing those I meet."
         },
         {
@@ -60439,6 +60708,7 @@ var sortedVerses  =  [],
                 63,
                 70
             ],
+            "topic" : "Resurrection",
             "man_says" : "Once you're dead, you're dead. It's impossible to beat death."
         },
         {
@@ -60458,6 +60728,7 @@ var sortedVerses  =  [],
                 21,
                 58
             ],
+            "topic" : "Repentance",
             "man_says" : "I WOULD actually like to know God. What would you suggest I do?"
         },
         {
@@ -60476,6 +60747,7 @@ var sortedVerses  =  [],
                 53,
                 11
             ],
+            "topic" : "Salvation",
             "man_says" : "There are many great spiritual leaders in history. Who's right?"
         },
         {
@@ -60493,6 +60765,7 @@ var sortedVerses  =  [],
             "topics" : [
                 15
             ],
+            "topic" : "Evangelism / Lifestyle",
             "man_says" : "I have to admit, your stand for God impresses me. How do you do it?"
         },
         {
@@ -60511,6 +60784,7 @@ var sortedVerses  =  [],
                 16,
                 11
             ],
+            "topic" : "Evangelism / Responsibility",
             "man_says" : "To me, the church, not homes is where religion should be shared."
         },
         {
@@ -60529,6 +60803,7 @@ var sortedVerses  =  [],
                 70,
                 26
             ],
+            "topic" : "Works of power",
             "man_says" : "Sure, I think Jesus probably did some amazing stuff. I doubt anyone else did."
         },
         {
@@ -60548,6 +60823,7 @@ var sortedVerses  =  [],
                 12,
                 16
             ],
+            "topic" : "Suffering",
             "man_says" : "I wish God would let me know He is even aware of my pain."
         },
         {
@@ -60566,6 +60842,7 @@ var sortedVerses  =  [],
                 16,
                 55
             ],
+            "topic" : "Evangelism / Responsibility",
             "man_says" : "The Old Testament is out of style. I only care about New Testament verses."
         },
         {
@@ -60585,6 +60862,7 @@ var sortedVerses  =  [],
                 41,
                 60
             ],
+            "topic" : "Peace",
             "man_says" : "The church is on it's way out."
         },
         {
@@ -60603,6 +60881,7 @@ var sortedVerses  =  [],
                 5,
                 21
             ],
+            "topic" : "Assurance",
             "man_says" : "I just wish I was sure all my sins are forgiven."
         },
         {
@@ -60621,6 +60900,7 @@ var sortedVerses  =  [],
                 60,
                 55
             ],
+            "topic" : "Spirit",
             "man_says" : "So, what do you think about baptism?"
         },
         {
@@ -60638,6 +60918,7 @@ var sortedVerses  =  [],
             "topics" : [
                 46
             ],
+            "topic" : "Prayer",
             "man_says" : "Churches are so dis-united."
         },
         {
@@ -60659,6 +60940,7 @@ var sortedVerses  =  [],
                 60,
                 69
             ],
+            "topic" : "Fasting",
             "man_says" : "Fasting can seem to be a little self-centered."
         },
         {
@@ -60677,6 +60959,7 @@ var sortedVerses  =  [],
                 59,
                 30
             ],
+            "topic" : "Sovereignty",
             "man_says" : "Man is the captain of his own ship."
         },
         {
@@ -60695,6 +60978,7 @@ var sortedVerses  =  [],
                 19,
                 46
             ],
+            "topic" : "Fasting",
             "man_says" : "How did the early church organize itself?"
         },
         {
@@ -60713,6 +60997,7 @@ var sortedVerses  =  [],
                 1,
                 16
             ],
+            "topic" : "Accountability",
             "man_says" : "I'm not very good at following up."
         },
         {
@@ -60733,6 +61018,7 @@ var sortedVerses  =  [],
                 46,
                 66
             ],
+            "topic" : "Praise",
             "man_says" : "I admit, your strength in your trial makes me appreciate your faith."
         },
         {
@@ -60751,6 +61037,7 @@ var sortedVerses  =  [],
                 6,
                 68
             ],
+            "topic" : "Bible study",
             "man_says" : "You guys take all that Bible stuff by blind faith."
         },
         {
@@ -60771,6 +61058,7 @@ var sortedVerses  =  [],
                 36,
                 52
             ],
+            "topic" : "Repentance",
             "man_says" : "I can't really believe there is a judgment day. Why repent?"
         },
         {
@@ -60790,6 +61078,7 @@ var sortedVerses  =  [],
                 6,
                 68
             ],
+            "topic" : "Multiplying your ministry",
             "man_says" : "I don't need anyone to explain this to me. I can read my own Bible."
         },
         {
@@ -60807,6 +61096,7 @@ var sortedVerses  =  [],
             "topics" : [
                 60
             ],
+            "topic" : "Spirit",
             "man_says" : "I'd have to really study this a lot more before I decided. There's so much to learn."
         },
         {
@@ -60826,6 +61116,7 @@ var sortedVerses  =  [],
                 41,
                 60
             ],
+            "topic" : "Deity",
             "man_says" : "Jesus was NOT God."
         },
         {
@@ -60846,6 +61137,7 @@ var sortedVerses  =  [],
                 37,
                 57
             ],
+            "topic" : "Diligence",
             "man_says" : "I like to be on the receiving end. Giving is hard."
         },
         {
@@ -60863,6 +61155,7 @@ var sortedVerses  =  [],
             "topics" : [
                 47
             ],
+            "topic" : "Priorities",
             "man_says" : "You seem awfully committed to this religion thing."
         },
         {
@@ -60881,6 +61174,7 @@ var sortedVerses  =  [],
                 16,
                 15
             ],
+            "topic" : "Evangelism / Responsibility",
             "man_says" : "Tell me about how you got into this religion."
         },
         {
@@ -60900,6 +61194,7 @@ var sortedVerses  =  [],
                 16,
                 29
             ],
+            "topic" : "Resurrection",
             "man_says" : "Hey, Jesus did exist. Then he died. End of story."
         },
         {
@@ -60920,6 +61215,7 @@ var sortedVerses  =  [],
                 15,
                 31
             ],
+            "topic" : "Purity",
             "man_says" : "Look, my personal lifestyle is mine. I'm accountable to no one else!"
         },
         {
@@ -60937,6 +61233,7 @@ var sortedVerses  =  [],
             "topics" : [
                 52
             ],
+            "topic" : "Resurrection",
             "man_says" : "What did Saul, the Christian killer, decide about the resurrection?"
         },
         {
@@ -60959,6 +61256,7 @@ var sortedVerses  =  [],
                 54,
                 61
             ],
+            "topic" : "Evangelism / Lifestyle",
             "man_says" : "I do NOT believe in a satan. I doubt Jesus did either."
         },
         {
@@ -60978,6 +61276,7 @@ var sortedVerses  =  [],
                 16,
                 66
             ],
+            "topic" : "Angels",
             "man_says" : "Angels? Yes, some people believe in them. Not me."
         },
         {
@@ -60996,6 +61295,7 @@ var sortedVerses  =  [],
                 70,
                 15
             ],
+            "topic" : "Works of power",
             "man_says" : "OK, maybe Jesus did some healing. But, he was a prophet. They do those things."
         },
         {
@@ -61014,6 +61314,7 @@ var sortedVerses  =  [],
                 15,
                 53
             ],
+            "topic" : "Evangelism / Lifestyle",
             "man_says" : "Why is it some Christians are so zealous?"
         },
         {
@@ -61032,6 +61333,7 @@ var sortedVerses  =  [],
                 35,
                 28
             ],
+            "topic" : "Judging",
             "man_says" : "Funny, when I judge you, I know I'm guilty too."
         },
         {
@@ -61051,6 +61353,7 @@ var sortedVerses  =  [],
                 51,
                 53
             ],
+            "topic" : "Sin",
             "man_says" : "Calling people sinners is out of date and mean."
         },
         {
@@ -61070,6 +61373,7 @@ var sortedVerses  =  [],
                 17,
                 53
             ],
+            "topic" : "Works",
             "man_says" : "If I die just after being saved, I couldn't do good works."
         },
         {
@@ -61088,6 +61392,7 @@ var sortedVerses  =  [],
                 69,
                 33
             ],
+            "topic" : "Works",
             "man_says" : "I'm sure the famous Abraham was good enough for heaven."
         },
         {
@@ -61107,6 +61412,7 @@ var sortedVerses  =  [],
                 21,
                 58
             ],
+            "topic" : "Resurrection",
             "man_says" : "What does the resurrection prove anyway?"
         },
         {
@@ -61125,6 +61431,7 @@ var sortedVerses  =  [],
                 44,
                 17
             ],
+            "topic" : "Peace",
             "man_says" : "How can I make my peace with God?"
         },
         {
@@ -61144,6 +61451,7 @@ var sortedVerses  =  [],
                 53,
                 58
             ],
+            "topic" : "Love",
             "man_says" : "I need proof God loves me!"
         },
         {
@@ -61161,6 +61469,7 @@ var sortedVerses  =  [],
             "topics" : [
                 58
             ],
+            "topic" : "Sin",
             "man_says" : "Don't tell me babies are born sinners."
         },
         {
@@ -61181,6 +61490,7 @@ var sortedVerses  =  [],
                 58,
                 64
             ],
+            "topic" : "Purity",
             "man_says" : "How can I stop using my body impurely?"
         },
         {
@@ -61202,6 +61512,7 @@ var sortedVerses  =  [],
                 36,
                 53
             ],
+            "topic" : "Sin",
             "man_says" : "If I faced a \"payday\" for my sin, I'd be concerned."
         },
         {
@@ -61221,6 +61532,7 @@ var sortedVerses  =  [],
                 27,
                 50
             ],
+            "topic" : "Temptation",
             "man_says" : "Do even famous Christians struggle with temptation?"
         },
         {
@@ -61240,6 +61552,7 @@ var sortedVerses  =  [],
                 8,
                 40
             ],
+            "topic" : "Assurance",
             "man_says" : "If I became a believer, I'd still worry about facing God. My past is very bad!"
         },
         {
@@ -61259,6 +61572,7 @@ var sortedVerses  =  [],
                 56,
                 60
             ],
+            "topic" : "Assurance",
             "man_says" : "How would I know if praying to receive Christ worked?"
         },
         {
@@ -61278,6 +61592,7 @@ var sortedVerses  =  [],
                 32,
                 63
             ],
+            "topic" : "Heaven",
             "man_says" : "This life is hard. I wonder what heaven is like?"
         },
         {
@@ -61296,6 +61611,7 @@ var sortedVerses  =  [],
                 32,
                 53
             ],
+            "topic" : "Hope",
             "man_says" : "Seeing is believing."
         },
         {
@@ -61314,6 +61630,7 @@ var sortedVerses  =  [],
                 60,
                 46
             ],
+            "topic" : "Spirit",
             "man_says" : "I feel helpless because I don't know how to pray."
         },
         {
@@ -61333,6 +61650,7 @@ var sortedVerses  =  [],
                 53,
                 56
             ],
+            "topic" : "Sovereignty",
             "man_says" : "I just KNOW I could never change."
         },
         {
@@ -61351,6 +61669,7 @@ var sortedVerses  =  [],
                 44,
                 40
             ],
+            "topic" : "Peace",
             "man_says" : "Right now, it seems like God isn't on my side!"
         },
         {
@@ -61369,6 +61688,7 @@ var sortedVerses  =  [],
                 59,
                 40
             ],
+            "topic" : "Sovereignty",
             "man_says" : "Whose will is strongest? God's or man's?"
         },
         {
@@ -61386,6 +61706,7 @@ var sortedVerses  =  [],
             "topics" : [
                 69
             ],
+            "topic" : "Works",
             "man_says" : "What about eager, religious, door-to-door people?"
         },
         {
@@ -61407,6 +61728,7 @@ var sortedVerses  =  [],
                 51,
                 52
             ],
+            "topic" : "Salvation",
             "man_says" : "Faith is personal. I can't see myself sharing with anyone about it."
         },
         {
@@ -61425,6 +61747,7 @@ var sortedVerses  =  [],
                 17,
                 68
             ],
+            "topic" : "Faith",
             "man_says" : "How can I get more faith?"
         },
         {
@@ -61444,6 +61767,7 @@ var sortedVerses  =  [],
                 26,
                 53
             ],
+            "topic" : "Works",
             "man_says" : "I must have good works for salvation. It can't be a gift!"
         },
         {
@@ -61463,6 +61787,7 @@ var sortedVerses  =  [],
                 23,
                 59
             ],
+            "topic" : "Assurance",
             "man_says" : "OK, God calls me to Himself... would He change his mind?"
         },
         {
@@ -61480,6 +61805,7 @@ var sortedVerses  =  [],
             "topics" : [
                 50
             ],
+            "topic" : "Purity",
             "man_says" : "How do you see my becoming a Christian affecting my lifestyle?"
         },
         {
@@ -61499,6 +61825,7 @@ var sortedVerses  =  [],
                 24,
                 50
             ],
+            "topic" : "Meditation",
             "man_says" : "How can I break out of my old pattern of thinking?"
         },
         {
@@ -61519,6 +61846,7 @@ var sortedVerses  =  [],
                 15,
                 63
             ],
+            "topic" : "Joy",
             "man_says" : "Sometimes I resent other people's success."
         },
         {
@@ -61538,6 +61866,7 @@ var sortedVerses  =  [],
                 36,
                 59
             ],
+            "topic" : "Anger",
             "man_says" : "If I don't get even, they'll get away with it!"
         },
         {
@@ -61559,6 +61888,7 @@ var sortedVerses  =  [],
                 54,
                 64
             ],
+            "topic" : "Suffering",
             "man_says" : "How should I act toward people who have wounded me so badly?"
         },
         {
@@ -61577,6 +61907,7 @@ var sortedVerses  =  [],
                 42,
                 59
             ],
+            "topic" : "Obedience",
             "man_says" : "I shouldn't have to submit to a bad government."
         },
         {
@@ -61596,6 +61927,7 @@ var sortedVerses  =  [],
                 47,
                 50
             ],
+            "topic" : "Temptation",
             "man_says" : "Sure I think about it, but I won't do it!"
         },
         {
@@ -61614,6 +61946,7 @@ var sortedVerses  =  [],
                 35,
                 1
             ],
+            "topic" : "Judging",
             "man_says" : "Some of my Christian friends do things that seem wrong to me."
         },
         {
@@ -61632,6 +61965,7 @@ var sortedVerses  =  [],
                 64,
                 35
             ],
+            "topic" : "Temptation",
             "man_says" : "It's not sin to me. What's your problem?"
         },
         {
@@ -61652,6 +61986,7 @@ var sortedVerses  =  [],
                 37,
                 65
             ],
+            "topic" : "Peace",
             "man_says" : "I'm not going to try and make up with him!"
         },
         {
@@ -61676,6 +62011,7 @@ var sortedVerses  =  [],
                 40,
                 43
             ],
+            "topic" : "Grumbling",
             "man_says" : "I don't have time to help you! You're so weak!"
         },
         {
@@ -61694,6 +62030,7 @@ var sortedVerses  =  [],
                 32,
                 68
             ],
+            "topic" : "Hope",
             "man_says" : "You seem up. What makes you like that?"
         },
         {
@@ -61712,6 +62049,7 @@ var sortedVerses  =  [],
                 35,
                 26
             ],
+            "topic" : "Judging",
             "man_says" : "I have trouble accepting you the way you are."
         },
         {
@@ -61730,6 +62068,7 @@ var sortedVerses  =  [],
                 4,
                 35
             ],
+            "topic" : "Associations",
             "man_says" : "There's no excuse for there needing to be so many churches. Should be only one."
         },
         {
@@ -61750,6 +62089,7 @@ var sortedVerses  =  [],
                 23,
                 30
             ],
+            "topic" : "Security",
             "man_says" : "I'd not last long as a Christian. I'd mess it up real quick."
         },
         {
@@ -61768,6 +62108,7 @@ var sortedVerses  =  [],
                 68,
                 60
             ],
+            "topic" : "Word",
             "man_says" : "That whole Bible-thing is a bunch of crock to me. Full of inconsistencies."
         },
         {
@@ -61785,6 +62126,7 @@ var sortedVerses  =  [],
             "topics" : [
                 69
             ],
+            "topic" : "Works",
             "man_says" : "God's certainly not wasting his time keeping track of all my actions and thoughts!"
         },
         {
@@ -61804,6 +62146,7 @@ var sortedVerses  =  [],
                 45,
                 50
             ],
+            "topic" : "Judging",
             "man_says" : "No one will ever know my real motive for doing this."
         },
         {
@@ -61824,6 +62167,7 @@ var sortedVerses  =  [],
                 50,
                 64
             ],
+            "topic" : "Associations",
             "man_says" : "I've noticed that Christians seem judgmental of other Christians. They should get along better."
         },
         {
@@ -61841,6 +62185,7 @@ var sortedVerses  =  [],
             "topics" : [
                 50
             ],
+            "topic" : "Purity",
             "man_says" : "Can't a Christian do most anything if his motives are right?"
         },
         {
@@ -61861,6 +62206,7 @@ var sortedVerses  =  [],
                 60,
                 64
             ],
+            "topic" : "Purity",
             "man_says" : "It's my body and I'll do what I want with it thank you!"
         },
         {
@@ -61878,6 +62224,7 @@ var sortedVerses  =  [],
             "topics" : [
                 18
             ],
+            "topic" : "Family relations",
             "man_says" : "Our marriage is unworkable. Divorce is best in our case."
         },
         {
@@ -61896,6 +62243,7 @@ var sortedVerses  =  [],
                 38,
                 33
             ],
+            "topic" : "Love",
             "man_says" : "I've studied the Bible for years. What do you want to know?"
         },
         {
@@ -61913,6 +62261,7 @@ var sortedVerses  =  [],
             "topics" : [
                 62
             ],
+            "topic" : "Stewardship",
             "man_says" : "People in full time ministry should not be paid."
         },
         {
@@ -61930,6 +62279,7 @@ var sortedVerses  =  [],
             "topics" : [
                 15
             ],
+            "topic" : "Evangelism / Lifestyle",
             "man_says" : "I don't feel you can really understand me. You're just not part of my world."
         },
         {
@@ -61948,6 +62298,7 @@ var sortedVerses  =  [],
                 13,
                 69
             ],
+            "topic" : "Diligence",
             "man_says" : "Why do my best? It's not like I'm in a race!"
         },
         {
@@ -61968,6 +62319,7 @@ var sortedVerses  =  [],
                 23,
                 50
             ],
+            "topic" : "Temptation",
             "man_says" : "When this temptation comes, I feel so alone and helpless."
         },
         {
@@ -61987,6 +62339,7 @@ var sortedVerses  =  [],
                 15,
                 24
             ],
+            "topic" : "Multiplying your ministry",
             "man_says" : "What's the best way to set a good example for others?"
         },
         {
@@ -62005,6 +62358,7 @@ var sortedVerses  =  [],
                 60,
                 62
             ],
+            "topic" : "Spirit",
             "man_says" : "I think too much is made of this \"spiritual gifts\" thing."
         },
         {
@@ -62029,6 +62383,7 @@ var sortedVerses  =  [],
                 43,
                 63
             ],
+            "topic" : "Love",
             "man_says" : "So how do you guys define love?"
         },
         {
@@ -62047,6 +62402,7 @@ var sortedVerses  =  [],
                 60,
                 38
             ],
+            "topic" : "Spirit",
             "man_says" : "Why such a focus on listening to sermons?"
         },
         {
@@ -62066,6 +62422,7 @@ var sortedVerses  =  [],
                 17,
                 58
             ],
+            "topic" : "Resurrection",
             "man_says" : "I believe in Christ. I don't however believe he came back from the dead."
         },
         {
@@ -62086,6 +62443,7 @@ var sortedVerses  =  [],
                 50,
                 64
             ],
+            "topic" : "Associations",
             "man_says" : "\"Bad\" friends don't change me."
         },
         {
@@ -62105,6 +62463,7 @@ var sortedVerses  =  [],
                 13,
                 23
             ],
+            "topic" : "Servant",
             "man_says" : "Hard to believe guys spend their entire lives in mission work."
         },
         {
@@ -62124,6 +62483,7 @@ var sortedVerses  =  [],
                 13,
                 47
             ],
+            "topic" : "Stewardship",
             "man_says" : "My pattern of giving is simply \"as I feel led\"."
         },
         {
@@ -62144,6 +62504,7 @@ var sortedVerses  =  [],
                 32,
                 40
             ],
+            "topic" : "Suffering",
             "man_says" : "I need to talk to someone who has been through this before."
         },
         {
@@ -62166,6 +62527,7 @@ var sortedVerses  =  [],
                 44,
                 59
             ],
+            "topic" : "Joy",
             "man_says" : "There is something definitely different I admire about you. Can't put my finger on it."
         },
         {
@@ -62183,6 +62545,7 @@ var sortedVerses  =  [],
             "topics" : [
                 33
             ],
+            "topic" : "Humility",
             "man_says" : "Even if I were religious, I know it couldn't impact my family."
         },
         {
@@ -62200,6 +62563,7 @@ var sortedVerses  =  [],
             "topics" : [
                 60
             ],
+            "topic" : "Spirit",
             "man_says" : "I believe in God. I believe in Jesus. The spirit, I'm not too sure about."
         },
         {
@@ -62219,6 +62583,7 @@ var sortedVerses  =  [],
                 11,
                 61
             ],
+            "topic" : "Satan",
             "man_says" : "OK, I do see there is good and bad in the world, but a satan? I don't think so!"
         },
         {
@@ -62238,6 +62603,7 @@ var sortedVerses  =  [],
                 1,
                 69
             ],
+            "topic" : "Judgment",
             "man_says" : "If I'm saved, what does it matter how I live on earth?"
         },
         {
@@ -62257,6 +62623,7 @@ var sortedVerses  =  [],
                 12,
                 32
             ],
+            "topic" : "Salvation",
             "man_says" : "I'd like to become a new person with all my past forgiven."
         },
         {
@@ -62276,6 +62643,7 @@ var sortedVerses  =  [],
                 16,
                 53
             ],
+            "topic" : "Evangelism / Lifestyle",
             "man_says" : "For the life of me, I just can't understand why you're so persistent about this God-thing."
         },
         {
@@ -62295,6 +62663,7 @@ var sortedVerses  =  [],
                 24,
                 58
             ],
+            "topic" : "Salvation",
             "man_says" : "I'll never be righteous enough to please God."
         },
         {
@@ -62315,6 +62684,7 @@ var sortedVerses  =  [],
                 50,
                 54
             ],
+            "topic" : "Associations",
             "man_says" : "She says she's a Christian and she won't marry me. What's with that? We could work it out."
         },
         {
@@ -62333,6 +62703,7 @@ var sortedVerses  =  [],
                 51,
                 53
             ],
+            "topic" : "Repentance",
             "man_says" : "Look, I am truly sorry for things I've done. I see no need of becoming a Christian."
         },
         {
@@ -62350,6 +62721,7 @@ var sortedVerses  =  [],
             "topics" : [
                 62
             ],
+            "topic" : "Stewardship",
             "man_says" : "I think some people give more than they can really afford."
         },
         {
@@ -62368,6 +62740,7 @@ var sortedVerses  =  [],
                 62,
                 34
             ],
+            "topic" : "Stewardship",
             "man_says" : "I hate it how the church emphasizes money so much!"
         },
         {
@@ -62389,6 +62762,7 @@ var sortedVerses  =  [],
                 54,
                 61
             ],
+            "topic" : "Spirit",
             "man_says" : "I feel I must fight \"fire with fire\" to survive my world."
         },
         {
@@ -62406,6 +62780,7 @@ var sortedVerses  =  [],
             "topics" : [
                 33
             ],
+            "topic" : "Humility",
             "man_says" : "Compared to most people, I'm doing pretty well."
         },
         {
@@ -62427,6 +62802,7 @@ var sortedVerses  =  [],
                 67,
                 69
             ],
+            "topic" : "Satan",
             "man_says" : "These TV preachers are getting away with robbery."
         },
         {
@@ -62447,6 +62823,7 @@ var sortedVerses  =  [],
                 33,
                 41
             ],
+            "topic" : "Satan",
             "man_says" : "Satan wouldn't send one of his demons to bug little ol' me!"
         },
         {
@@ -62465,6 +62842,7 @@ var sortedVerses  =  [],
                 33,
                 26
             ],
+            "topic" : "Humility",
             "man_says" : "I don't like this weakness. I wish I were stronger."
         },
         {
@@ -62484,6 +62862,7 @@ var sortedVerses  =  [],
                 26,
                 60
             ],
+            "topic" : "Peace",
             "man_says" : "I'd be more peaceful if more love or grace came my way!"
         },
         {
@@ -62502,6 +62881,7 @@ var sortedVerses  =  [],
                 45,
                 24
             ],
+            "topic" : "Praise",
             "man_says" : "I've got a pretty good reputation."
         },
         {
@@ -62520,6 +62900,7 @@ var sortedVerses  =  [],
                 17,
                 12
             ],
+            "topic" : "Faith",
             "man_says" : "Living the Christian life is just not something I feel I could ever do."
         },
         {
@@ -62538,6 +62919,7 @@ var sortedVerses  =  [],
                 58,
                 17
             ],
+            "topic" : "Sin",
             "man_says" : "What's the standard to determine who is a sinner?"
         },
         {
@@ -62555,6 +62937,7 @@ var sortedVerses  =  [],
             "topics" : [
                 59
             ],
+            "topic" : "Sovereignty",
             "man_says" : "Why didn't God just send Jesus at creation?"
         },
         {
@@ -62573,6 +62956,7 @@ var sortedVerses  =  [],
                 69,
                 26
             ],
+            "topic" : "Works",
             "man_says" : "Why doesn't my religious life make me feel close to God?"
         },
         {
@@ -62591,6 +62975,7 @@ var sortedVerses  =  [],
                 57,
                 38
             ],
+            "topic" : "Servant",
             "man_says" : "I think if I became a Christian, I should be able to pretty much do my own thing."
         },
         {
@@ -62617,6 +63002,7 @@ var sortedVerses  =  [],
                 38,
                 43
             ],
+            "topic" : "Spirit",
             "man_says" : "How do you know you're a Christian?"
         },
         {
@@ -62637,6 +63023,7 @@ var sortedVerses  =  [],
                 24,
                 64
             ],
+            "topic" : "Judging",
             "man_says" : "A guy caught in sin deserves both barrels!"
         },
         {
@@ -62655,6 +63042,7 @@ var sortedVerses  =  [],
                 63,
                 37
             ],
+            "topic" : "Suffering",
             "man_says" : "Yes, my load is great right now, but I can carry it. I'll be OK."
         },
         {
@@ -62673,6 +63061,7 @@ var sortedVerses  =  [],
                 50,
                 54
             ],
+            "topic" : "Purity",
             "man_says" : "I'm getting away with my impurity. Nothing bad has happened."
         },
         {
@@ -62694,6 +63083,7 @@ var sortedVerses  =  [],
                 50,
                 53
             ],
+            "topic" : "Sovereignty",
             "man_says" : "Free will of man - sovereignty of God. Way beyond me."
         },
         {
@@ -62715,6 +63105,7 @@ var sortedVerses  =  [],
                 33,
                 69
             ],
+            "topic" : "Salvation",
             "man_says" : "I think my life's been good enough that God will forgive me."
         },
         {
@@ -62736,6 +63127,7 @@ var sortedVerses  =  [],
                 70,
                 71
             ],
+            "topic" : "Prayer",
             "man_says" : "I'd like God to answer my prayers beyond my dreams!"
         },
         {
@@ -62756,6 +63148,7 @@ var sortedVerses  =  [],
                 54,
                 58
             ],
+            "topic" : "Anger",
             "man_says" : "People deserve to get \"blasted\" sometimes!"
         },
         {
@@ -62773,6 +63166,7 @@ var sortedVerses  =  [],
             "topics" : [
                 65
             ],
+            "topic" : "Tongue",
             "man_says" : "What's wrong with that word? Everyone uses it!"
         },
         {
@@ -62791,6 +63185,7 @@ var sortedVerses  =  [],
                 60,
                 56
             ],
+            "topic" : "Spirit",
             "man_says" : "The Holy Spirit is a \"force\", not a person with emotions."
         },
         {
@@ -62810,6 +63205,7 @@ var sortedVerses  =  [],
                 26,
                 37
             ],
+            "topic" : "Forgiveness",
             "man_says" : "I really resent them. They have been so mean to me."
         },
         {
@@ -62828,6 +63224,7 @@ var sortedVerses  =  [],
                 60,
                 64
             ],
+            "topic" : "Spirit",
             "man_says" : "Your life is exemplary. How do you do it?"
         },
         {
@@ -62846,6 +63243,7 @@ var sortedVerses  =  [],
                 18,
                 38
             ],
+            "topic" : "Family relations",
             "man_says" : "My wife might walk all over me if I \"love\" her too much!"
         },
         {
@@ -62864,6 +63262,7 @@ var sortedVerses  =  [],
                 54,
                 61
             ],
+            "topic" : "Satan",
             "man_says" : "Honestly, there seems to be darker forces at work here."
         },
         {
@@ -62884,6 +63283,7 @@ var sortedVerses  =  [],
                 23,
                 30
             ],
+            "topic" : "Security",
             "man_says" : "You do seem to be pretty confident about your religion."
         },
         {
@@ -62902,6 +63302,7 @@ var sortedVerses  =  [],
                 33,
                 57
             ],
+            "topic" : "Humility",
             "man_says" : "My attitude is \"Be selfish to protect yourself.\""
         },
         {
@@ -62921,6 +63322,7 @@ var sortedVerses  =  [],
                 33,
                 57
             ],
+            "topic" : "Deity",
             "man_says" : "Where does the Bible say Jesus is equal with God?"
         },
         {
@@ -62939,6 +63341,7 @@ var sortedVerses  =  [],
                 59,
                 24
             ],
+            "topic" : "Sovereignty",
             "man_says" : "I just don't have enough will-power to live the Christian life."
         },
         {
@@ -62959,6 +63362,7 @@ var sortedVerses  =  [],
                 18,
                 24
             ],
+            "topic" : "Grumbling",
             "man_says" : "Sometimes grumbling is OK."
         },
         {
@@ -62980,6 +63384,7 @@ var sortedVerses  =  [],
                 53,
                 70
             ],
+            "topic" : "Heaven",
             "man_says" : "Do you think we have bodies in heaven?"
         },
         {
@@ -62998,6 +63403,7 @@ var sortedVerses  =  [],
                 34,
                 8
             ],
+            "topic" : "Joy",
             "man_says" : "How do you stand up under all that pressure?"
         },
         {
@@ -63018,6 +63424,7 @@ var sortedVerses  =  [],
                 46,
                 66
             ],
+            "topic" : "Peace",
             "man_says" : "I don't understand how you can remain so calm. Your situation is pretty tough."
         },
         {
@@ -63040,6 +63447,7 @@ var sortedVerses  =  [],
                 47,
                 55
             ],
+            "topic" : "Purity",
             "man_says" : "The news stations depress me."
         },
         {
@@ -63061,6 +63469,7 @@ var sortedVerses  =  [],
                 28,
                 64
             ],
+            "topic" : "Peace",
             "man_says" : "Under these circumstances, peace seems impossible."
         },
         {
@@ -63081,6 +63490,7 @@ var sortedVerses  =  [],
                 23,
                 50
             ],
+            "topic" : "Trust",
             "man_says" : "I'm not sure I'll be strong enough to do this."
         },
         {
@@ -63100,6 +63510,7 @@ var sortedVerses  =  [],
                 23,
                 44
             ],
+            "topic" : "Trust",
             "man_says" : "Once I've established my career and home, I'll consider Christianity."
         },
         {
@@ -63118,6 +63529,7 @@ var sortedVerses  =  [],
                 41,
                 67
             ],
+            "topic" : "Multiplying your ministry",
             "man_says" : "Why are you so passionate about your religion?"
         },
         {
@@ -63137,6 +63549,7 @@ var sortedVerses  =  [],
                 34,
                 45
             ],
+            "topic" : "Faith",
             "man_says" : "You have a lot of faith. I don't."
         },
         {
@@ -63154,6 +63567,7 @@ var sortedVerses  =  [],
             "topics" : [
                 11
             ],
+            "topic" : "Deity",
             "man_says" : "Christ was just a spiritual being that appeared to be a man.."
         },
         {
@@ -63173,6 +63587,7 @@ var sortedVerses  =  [],
                 14,
                 30
             ],
+            "topic" : "Security",
             "man_says" : "Do I have to die to find out if I'll be in heaven?"
         },
         {
@@ -63195,6 +63610,7 @@ var sortedVerses  =  [],
                 67,
                 71
             ],
+            "topic" : "Meditation",
             "man_says" : "Why do you waste your time memorizing verses?"
         },
         {
@@ -63216,6 +63632,7 @@ var sortedVerses  =  [],
                 69,
                 71
             ],
+            "topic" : "Grumbling",
             "man_says" : " I'll say this about you, you've got a terrific attitude!"
         },
         {
@@ -63236,6 +63653,7 @@ var sortedVerses  =  [],
                 38,
                 42
             ],
+            "topic" : "Family relations",
             "man_says" : "Christianity preaches husbands boss the wives and wives should obey."
         },
         {
@@ -63255,6 +63673,7 @@ var sortedVerses  =  [],
                 47,
                 57
             ],
+            "topic" : "Diligence",
             "man_says" : "Why should I work hard for someone I don't respect."
         },
         {
@@ -63274,6 +63693,7 @@ var sortedVerses  =  [],
                 26,
                 65
             ],
+            "topic" : "Evangelism / Lifestyle",
             "man_says" : "If you were a little less defensive and not so aggressive about your faith, I might be more open."
         },
         {
@@ -63292,6 +63712,7 @@ var sortedVerses  =  [],
                 70,
                 60
             ],
+            "topic" : "Works of power",
             "man_says" : "I am moved by your deep convictions."
         },
         {
@@ -63310,6 +63731,7 @@ var sortedVerses  =  [],
                 57,
                 22
             ],
+            "topic" : "Servant",
             "man_says" : "I serve others best when I give directions."
         },
         {
@@ -63329,6 +63751,7 @@ var sortedVerses  =  [],
                 6,
                 45
             ],
+            "topic" : "Word",
             "man_says" : "Please don't act like the Bible is the \"Word of God\"."
         },
         {
@@ -63347,6 +63770,7 @@ var sortedVerses  =  [],
                 34,
                 42
             ],
+            "topic" : "Joy",
             "man_says" : "Truthfully, I'd say your buddies really admire your walk with God. I'm impressed."
         },
         {
@@ -63365,6 +63789,7 @@ var sortedVerses  =  [],
                 13,
                 47
             ],
+            "topic" : "Diligence",
             "man_says" : "I could do better, but I've done enough."
         },
         {
@@ -63387,6 +63812,7 @@ var sortedVerses  =  [],
                 32,
                 52
             ],
+            "topic" : "Heaven",
             "man_says" : "I will miss my mate terribly if they die before me."
         },
         {
@@ -63405,6 +63831,7 @@ var sortedVerses  =  [],
                 56,
                 53
             ],
+            "topic" : "Security",
             "man_says" : "It would be great if God destined me for heaven."
         },
         {
@@ -63427,6 +63854,7 @@ var sortedVerses  =  [],
                 45,
                 63
             ],
+            "topic" : "Joy",
             "man_says" : "My circumstances are so bad. What should I do?"
         },
         {
@@ -63446,6 +63874,7 @@ var sortedVerses  =  [],
                 23,
                 59
             ],
+            "topic" : "Security",
             "man_says" : "I know God called me to him. Will he follow through?"
         },
         {
@@ -63467,6 +63896,7 @@ var sortedVerses  =  [],
                 62,
                 66
             ],
+            "topic" : "Grumbling",
             "man_says" : "I gripe because I don't like the way things turned out."
         },
         {
@@ -63489,6 +63919,7 @@ var sortedVerses  =  [],
                 30,
                 42
             ],
+            "topic" : "Judgment",
             "man_says" : "Using Jesus and hell in the same sentence are just contradictory. He's a great prophet. Period."
         },
         {
@@ -63509,6 +63940,7 @@ var sortedVerses  =  [],
                 54,
                 61
             ],
+            "topic" : "End times",
             "man_says" : "I believe someday we WILL find a great leader who will bring peace on this earth!"
         },
         {
@@ -63528,6 +63960,7 @@ var sortedVerses  =  [],
                 8,
                 66
             ],
+            "topic" : "Peace",
             "man_says" : "In my situation, I can think of no way to cope. I'm just overcome."
         },
         {
@@ -63548,6 +63981,7 @@ var sortedVerses  =  [],
                 41,
                 50
             ],
+            "topic" : "Love",
             "man_says" : "Why do you feel so strongly about my believing what you say?"
         },
         {
@@ -63566,6 +64000,7 @@ var sortedVerses  =  [],
                 45,
                 71
             ],
+            "topic" : "Praise",
             "man_says" : "Just look around the world and you'll see there are many gods."
         },
         {
@@ -63584,6 +64019,7 @@ var sortedVerses  =  [],
                 53,
                 21
             ],
+            "topic" : "Salvation",
             "man_says" : "I could never pay the price for all the bad I've done."
         },
         {
@@ -63601,6 +64037,7 @@ var sortedVerses  =  [],
             "topics" : [
                 18
             ],
+            "topic" : "Family relations",
             "man_says" : "It turns me off when I think of a few I know who are leaders in their churches."
         },
         {
@@ -63620,6 +64057,7 @@ var sortedVerses  =  [],
                 13,
                 30
             ],
+            "topic" : "Fasting",
             "man_says" : "Fasting appears to be simply self-denial. Why do it?"
         },
         {
@@ -63639,6 +64077,7 @@ var sortedVerses  =  [],
                 17,
                 62
             ],
+            "topic" : "Family relations",
             "man_says" : "What do you call the Christian who is so lazy he doesn't even provide for his family?"
         },
         {
@@ -63659,6 +64098,7 @@ var sortedVerses  =  [],
                 47,
                 62
             ],
+            "topic" : "Temptation",
             "man_says" : "Once I'm financially settled, I'll have time for ministry."
         },
         {
@@ -63679,6 +64119,7 @@ var sortedVerses  =  [],
                 16,
                 38
             ],
+            "topic" : "Works of power",
             "man_says" : "I do respect your willingness to discuss your faith."
         },
         {
@@ -63699,6 +64140,7 @@ var sortedVerses  =  [],
                 53,
                 59
             ],
+            "topic" : "Works",
             "man_says" : "My life doesn't deserve salvation. God wouldn't want me."
         },
         {
@@ -63716,6 +64158,7 @@ var sortedVerses  =  [],
             "topics" : [
                 56
             ],
+            "topic" : "Security",
             "man_says" : "If only God would stand by and guard me from losing my soul."
         },
         {
@@ -63734,6 +64177,7 @@ var sortedVerses  =  [],
                 41,
                 6
             ],
+            "topic" : "Multiplying your ministry",
             "man_says" : "Those 12 guys seem to have done a pretty good job! Love to copy their business plan."
         },
         {
@@ -63752,6 +64196,7 @@ var sortedVerses  =  [],
                 47,
                 63
             ],
+            "topic" : "Priorities",
             "man_says" : "I've got a lot on my plate right now. I can't commit to something else."
         },
         {
@@ -63772,6 +64217,7 @@ var sortedVerses  =  [],
                 55,
                 68
             ],
+            "topic" : "Bible study",
             "man_says" : "Some guys just seem to be consumed with reading their Bible. I don't get it!"
         },
         {
@@ -63791,6 +64237,7 @@ var sortedVerses  =  [],
                 3,
                 43
             ],
+            "topic" : "Servant",
             "man_says" : "Perhaps I argue too much, but I still want to be a servant."
         },
         {
@@ -63810,6 +64257,7 @@ var sortedVerses  =  [],
                 6,
                 69
             ],
+            "topic" : "Word",
             "man_says" : "Why do you read your Bible so much?"
         },
         {
@@ -63829,6 +64277,7 @@ var sortedVerses  =  [],
                 8,
                 17
             ],
+            "topic" : "Diligence",
             "man_says" : "I tend to quit what I start. I want to finish well."
         },
         {
@@ -63852,6 +64301,7 @@ var sortedVerses  =  [],
                 31,
                 57
             ],
+            "topic" : "Multiplying your ministry",
             "man_says" : "Where's a list I can use as a guideline to lead others?"
         },
         {
@@ -63874,6 +64324,7 @@ var sortedVerses  =  [],
                 32,
                 53
             ],
+            "topic" : "Purity",
             "man_says" : "You don't seem to go for some of the movies I like. Same for my books. Why?"
         },
         {
@@ -63894,6 +64345,7 @@ var sortedVerses  =  [],
                 53,
                 60
             ],
+            "topic" : "Works",
             "man_says" : "I plan on heaven because I've led a good clean life."
         },
         {
@@ -63913,6 +64365,7 @@ var sortedVerses  =  [],
                 35,
                 43
             ],
+            "topic" : "Associations",
             "man_says" : "What do I do when a person always gets everyone mad at each other?"
         },
         {
@@ -63932,6 +64385,7 @@ var sortedVerses  =  [],
                 7,
                 34
             ],
+            "topic" : "Love",
             "man_says" : "I'd like to be known as an encourager."
         },
         {
@@ -63952,6 +64406,7 @@ var sortedVerses  =  [],
                 21,
                 70
             ],
+            "topic" : "Deity",
             "man_says" : "Jesus is no more important than Buddha and all the other spiritual leaders."
         },
         {
@@ -63972,6 +64427,7 @@ var sortedVerses  =  [],
                 56,
                 57
             ],
+            "topic" : "Angels",
             "man_says" : "Angels are good spirits, helping out all the people of the world."
         },
         {
@@ -63990,6 +64446,7 @@ var sortedVerses  =  [],
                 42,
                 6
             ],
+            "topic" : "Obedience",
             "man_says" : "I don't always do what you say, but it won't become a habit."
         },
         {
@@ -64008,6 +64465,7 @@ var sortedVerses  =  [],
                 1,
                 58
             ],
+            "topic" : "Accountability",
             "man_says" : "What can protect me from being tricked into sin?"
         },
         {
@@ -64028,6 +64486,7 @@ var sortedVerses  =  [],
                 55,
                 68
             ],
+            "topic" : "Meditation",
             "man_says" : "there is no way to determine the motives of another person."
         },
         {
@@ -64048,6 +64507,7 @@ var sortedVerses  =  [],
                 40,
                 46
             ],
+            "topic" : "Temptation",
             "man_says" : "I wish God could understand and help me in my temptation."
         },
         {
@@ -64065,6 +64525,7 @@ var sortedVerses  =  [],
             "topics" : [
                 6
             ],
+            "topic" : "Bible study",
             "man_says" : "Why, my father-in-law has been a believer forever, but he's no different than me."
         },
         {
@@ -64084,6 +64545,7 @@ var sortedVerses  =  [],
                 38,
                 69
             ],
+            "topic" : "Servant",
             "man_says" : "Sometimes I wonder if my efforts are appreciated."
         },
         {
@@ -64103,6 +64565,7 @@ var sortedVerses  =  [],
                 5,
                 13
             ],
+            "topic" : "Hope",
             "man_says" : "Do you ever doubt?"
         },
         {
@@ -64124,6 +64587,7 @@ var sortedVerses  =  [],
                 46,
                 53
             ],
+            "topic" : "Security",
             "man_says" : "How can I be sure I'll be saved \"forever\", completely!"
         },
         {
@@ -64141,6 +64605,7 @@ var sortedVerses  =  [],
             "topics" : [
                 46
             ],
+            "topic" : "Prayer",
             "man_says" : "If only I had my own personal priest..."
         },
         {
@@ -64158,6 +64623,7 @@ var sortedVerses  =  [],
             "topics" : [
                 36
             ],
+            "topic" : "Judgment",
             "man_says" : "I plan on dying and reincarnating in a better form."
         },
         {
@@ -64176,6 +64642,7 @@ var sortedVerses  =  [],
                 56,
                 11
             ],
+            "topic" : "Security",
             "man_says" : "What actually qualifies me for heaven?"
         },
         {
@@ -64195,6 +64662,7 @@ var sortedVerses  =  [],
                 14,
                 38
             ],
+            "topic" : "Accountability",
             "man_says" : "I'd rather not meet for worship or in small groups."
         },
         {
@@ -64212,6 +64680,7 @@ var sortedVerses  =  [],
             "topics" : [
                 17
             ],
+            "topic" : "Faith",
             "man_says" : "What is a short definition of faith?"
         },
         {
@@ -64230,6 +64699,7 @@ var sortedVerses  =  [],
                 17,
                 46
             ],
+            "topic" : "Faith",
             "man_says" : "When I doubt, how is God feeling?"
         },
         {
@@ -64248,6 +64718,7 @@ var sortedVerses  =  [],
                 13,
                 58
             ],
+            "topic" : "Diligence",
             "man_says" : "How have you been able to walk as a Christian all these years?"
         },
         {
@@ -64268,6 +64739,7 @@ var sortedVerses  =  [],
                 26,
                 35
             ],
+            "topic" : "Forgiveness",
             "man_says" : "Yes, I'm bitter. And I plan on staying that way. It wasn't fair!"
         },
         {
@@ -64286,6 +64758,7 @@ var sortedVerses  =  [],
                 2,
                 57
             ],
+            "topic" : "Angels",
             "man_says" : "Angels? I'm sure I'd know it if I met one!"
         },
         {
@@ -64307,6 +64780,7 @@ var sortedVerses  =  [],
                 56,
                 66
             ],
+            "topic" : "Assurance",
             "man_says" : "Once I'm saved, will God give up on me and leave me?"
         },
         {
@@ -64327,6 +64801,7 @@ var sortedVerses  =  [],
                 24,
                 29
             ],
+            "topic" : "Faith",
             "man_says" : "I'd like a good Christian role model."
         },
         {
@@ -64344,6 +64819,7 @@ var sortedVerses  =  [],
             "topics" : [
                 45
             ],
+            "topic" : "Praise",
             "man_says" : "Some people are always praising God. How do they do it?"
         },
         {
@@ -64364,6 +64840,7 @@ var sortedVerses  =  [],
                 18,
                 34
             ],
+            "topic" : "Obedience",
             "man_says" : "I obey, but I make sure they know I don't like it!"
         },
         {
@@ -64383,6 +64860,7 @@ var sortedVerses  =  [],
                 17,
                 63
             ],
+            "topic" : "Joy",
             "man_says" : "What good can this trial bring me?"
         },
         {
@@ -64400,6 +64878,7 @@ var sortedVerses  =  [],
             "topics" : [
                 64
             ],
+            "topic" : "Temptation",
             "man_says" : "I feel God temped me with that, so I went for it!"
         },
         {
@@ -64418,6 +64897,7 @@ var sortedVerses  =  [],
                 3,
                 43
             ],
+            "topic" : "Anger",
             "man_says" : "My temper lets her know where she stands. Best way to solve the problem."
         },
         {
@@ -64438,6 +64918,7 @@ var sortedVerses  =  [],
                 55,
                 69
             ],
+            "topic" : "Word",
             "man_says" : "The Bible has a lot of good suggestions."
         },
         {
@@ -64456,6 +64937,7 @@ var sortedVerses  =  [],
                 65,
                 37
             ],
+            "topic" : "Tongue",
             "man_says" : "I did let her have it, but someone needs to!"
         },
         {
@@ -64473,6 +64955,7 @@ var sortedVerses  =  [],
             "topics" : [
                 69
             ],
+            "topic" : "Works",
             "man_says" : "I'm trying to keep the ten commandments to save me."
         },
         {
@@ -64492,6 +64975,7 @@ var sortedVerses  =  [],
                 13,
                 69
             ],
+            "topic" : "Faith",
             "man_says" : "I have faith...I go to church."
         },
         {
@@ -64510,6 +64994,7 @@ var sortedVerses  =  [],
                 17,
                 54
             ],
+            "topic" : "Faith",
             "man_says" : "I've believed in God since I was born!"
         },
         {
@@ -64528,6 +65013,7 @@ var sortedVerses  =  [],
                 65,
                 24
             ],
+            "topic" : "Tongue",
             "man_says" : "I hardly said a word and everything blew up in my face."
         },
         {
@@ -64548,6 +65034,7 @@ var sortedVerses  =  [],
                 27,
                 64
             ],
+            "topic" : "Prayer",
             "man_says" : "I guess my prayers are a little selfish sometimes."
         },
         {
@@ -64567,6 +65054,7 @@ var sortedVerses  =  [],
                 42,
                 61
             ],
+            "topic" : "Satan",
             "man_says" : "How can I make the devil leave me alone?"
         },
         {
@@ -64586,6 +65074,7 @@ var sortedVerses  =  [],
                 23,
                 46
             ],
+            "topic" : "Hope",
             "man_says" : "God doesn't really have time for me on his schedule."
         },
         {
@@ -64605,6 +65094,7 @@ var sortedVerses  =  [],
                 58,
                 64
             ],
+            "topic" : "Obedience",
             "man_says" : "I knew I should have done something and didn't. Is that sin?"
         },
         {
@@ -64624,6 +65114,7 @@ var sortedVerses  =  [],
                 18,
                 35
             ],
+            "topic" : "Grumbling",
             "man_says" : "Why does complaining seem to cause me more problems?"
         },
         {
@@ -64644,6 +65135,7 @@ var sortedVerses  =  [],
                 46,
                 58
             ],
+            "topic" : "Accountability",
             "man_says" : "Why should I tell others my problems?"
         },
         {
@@ -64662,6 +65154,7 @@ var sortedVerses  =  [],
                 68,
                 53
             ],
+            "topic" : "Word",
             "man_says" : "The Bible is just dead words on paper. What can it do?"
         },
         {
@@ -64681,6 +65174,7 @@ var sortedVerses  =  [],
                 37,
                 53
             ],
+            "topic" : "Bible study",
             "man_says" : "Seems like the people I know who become Christians suddenly are consumed with the Bible?"
         },
         {
@@ -64699,6 +65193,7 @@ var sortedVerses  =  [],
                 57,
                 42
             ],
+            "topic" : "Servant",
             "man_says" : "It's difficult to respect or serve a mean person."
         },
         {
@@ -64719,6 +65214,7 @@ var sortedVerses  =  [],
                 26,
                 46
             ],
+            "topic" : "Family relations",
             "man_says" : "Husbands are meant to lead. Wives should follow!"
         },
         {
@@ -64740,6 +65236,7 @@ var sortedVerses  =  [],
                 32,
                 55
             ],
+            "topic" : "Evangelism / Responsibility",
             "man_says" : "A few have tried telling me about their faith. Frankly, it was pushy."
         },
         {
@@ -64759,6 +65256,7 @@ var sortedVerses  =  [],
                 42,
                 63
             ],
+            "topic" : "Repentance",
             "man_says" : "If it causes me to hurt, it can't be good - God wants me to always be happy."
         },
         {
@@ -64778,6 +65276,7 @@ var sortedVerses  =  [],
                 21,
                 53
             ],
+            "topic" : "Sin",
             "man_says" : "What does Christ's death have to do with me?"
         },
         {
@@ -64796,6 +65295,7 @@ var sortedVerses  =  [],
                 38,
                 28
             ],
+            "topic" : "Love",
             "man_says" : "How can I forget so many wrongs my friend has done?"
         },
         {
@@ -64815,6 +65315,7 @@ var sortedVerses  =  [],
                 60,
                 62
             ],
+            "topic" : "Servant",
             "man_says" : "I want to help out. What can I do?"
         },
         {
@@ -64835,6 +65336,7 @@ var sortedVerses  =  [],
                 59,
                 66
             ],
+            "topic" : "Suffering",
             "man_says" : "It would never be God's will I should suffer."
         },
         {
@@ -64854,6 +65356,7 @@ var sortedVerses  =  [],
                 54,
                 66
             ],
+            "topic" : "Humility",
             "man_says" : "God wouldn't do anything if I'm too proud, would he?"
         },
         {
@@ -64874,6 +65377,7 @@ var sortedVerses  =  [],
                 61,
                 63
             ],
+            "topic" : "Satan",
             "man_says" : "Do you believe in a devil?"
         },
         {
@@ -64893,6 +65397,7 @@ var sortedVerses  =  [],
                 48,
                 68
             ],
+            "topic" : "Spirit",
             "man_says" : "I don't trust the Bible since men made it up."
         },
         {
@@ -64911,6 +65416,7 @@ var sortedVerses  =  [],
                 36,
                 48
             ],
+            "topic" : "Judgment",
             "man_says" : "How can I tell which preachers are ones to trust?"
         },
         {
@@ -64931,6 +65437,7 @@ var sortedVerses  =  [],
                 48,
                 51
             ],
+            "topic" : "Judgment",
             "man_says" : "There's plenty of time."
         },
         {
@@ -64949,6 +65456,7 @@ var sortedVerses  =  [],
                 6,
                 26
             ],
+            "topic" : "Bible study",
             "man_says" : "Yeah, I prayed to receive Christ one time."
         },
         {
@@ -64968,6 +65476,7 @@ var sortedVerses  =  [],
                 23,
                 46
             ],
+            "topic" : "Forgiveness",
             "man_says" : "How can God forgive me? I feel so dirty."
         },
         {
@@ -64989,6 +65498,7 @@ var sortedVerses  =  [],
                 50,
                 64
             ],
+            "topic" : "Associations",
             "man_says" : "At this time of my life, all I'm concerned about is establishing myself financially."
         },
         {
@@ -65007,6 +65517,7 @@ var sortedVerses  =  [],
                 5,
                 38
             ],
+            "topic" : "Assurance",
             "man_says" : "How can I know I've come to life spiritually?"
         },
         {
@@ -65027,6 +65538,7 @@ var sortedVerses  =  [],
                 37,
                 62
             ],
+            "topic" : "Love",
             "man_says" : "I won't help the down and out! I worked hard for what I have."
         },
         {
@@ -65044,6 +65556,7 @@ var sortedVerses  =  [],
             "topics" : [
                 38
             ],
+            "topic" : "Love",
             "man_says" : "Gotta admit, I do see love in your life. Me, I stay to myself."
         },
         {
@@ -65063,6 +65576,7 @@ var sortedVerses  =  [],
                 3,
                 31
             ],
+            "topic" : "Forgiveness",
             "man_says" : "I hate you!"
         },
         {
@@ -65081,6 +65595,7 @@ var sortedVerses  =  [],
                 17,
                 61
             ],
+            "topic" : "Faith",
             "man_says" : "This world gets me down. I wonder if I'll make it."
         },
         {
@@ -65100,6 +65615,7 @@ var sortedVerses  =  [],
                 30,
                 53
             ],
+            "topic" : "Assurance",
             "man_says" : "I'm not 100% sure I'm saved, but I think so."
         },
         {
@@ -65119,6 +65635,7 @@ var sortedVerses  =  [],
                 23,
                 25
             ],
+            "topic" : "Prayer",
             "man_says" : "How can I be sure God is really hearing what I pray?"
         },
         {
@@ -65138,6 +65655,7 @@ var sortedVerses  =  [],
                 12,
                 61
             ],
+            "topic" : "Satan",
             "man_says" : "You think people are either saved or under Satan's power!?"
         },
         {
@@ -65156,6 +65674,7 @@ var sortedVerses  =  [],
                 38,
                 42
             ],
+            "topic" : "Love",
             "man_says" : "I love God, but I think his commands are behind the times."
         },
         {
@@ -65174,6 +65693,7 @@ var sortedVerses  =  [],
                 34,
                 18
             ],
+            "topic" : "Joy",
             "man_says" : "I would love for my kids to turn out OK."
         },
         {
@@ -65192,6 +65712,7 @@ var sortedVerses  =  [],
                 2,
                 36
             ],
+            "topic" : "Angels",
             "man_says" : "What do you believe about angels?"
         },
         {
@@ -65210,6 +65731,7 @@ var sortedVerses  =  [],
                 2,
                 54
             ],
+            "topic" : "Angels",
             "man_says" : "I think of angels as kind of behind the scene blessers of nice people."
         },
         {
@@ -65229,6 +65751,7 @@ var sortedVerses  =  [],
                 21,
                 53
             ],
+            "topic" : "Security",
             "man_says" : "I'm in trouble if my future depends on how perfectly I live."
         },
         {
@@ -65247,6 +65770,7 @@ var sortedVerses  =  [],
                 52,
                 11
             ],
+            "topic" : "Resurrection",
             "man_says" : "I'm a Christian, but death and hell still scare me."
         },
         {
@@ -65266,6 +65790,7 @@ var sortedVerses  =  [],
                 24,
                 50
             ],
+            "topic" : "Repentance",
             "man_says" : "I recall going forward when I was a kid."
         },
         {
@@ -65285,6 +65810,7 @@ var sortedVerses  =  [],
                 23,
                 26
             ],
+            "topic" : "Salvation",
             "man_says" : "OK, how would I get started in this Christian thing?"
         },
         {
@@ -65304,6 +65830,7 @@ var sortedVerses  =  [],
                 48,
                 71
             ],
+            "topic" : "Heaven",
             "man_says" : "I plan on sharing with God all I have done, and I figure it will be enough."
         },
         {
@@ -65322,6 +65849,7 @@ var sortedVerses  =  [],
                 11,
                 45
             ],
+            "topic" : "Deity",
             "man_says" : "Jesus was a good man. But, like the rest of us, he had his faults."
         },
         {
@@ -65341,6 +65869,7 @@ var sortedVerses  =  [],
                 11,
                 36
             ],
+            "topic" : "End times",
             "man_says" : "My kind of God doesn't judge. He loves."
         },
         {
@@ -65358,6 +65887,7 @@ var sortedVerses  =  [],
             "topics" : [
                 30
             ],
+            "topic" : "Heaven",
             "man_says" : "Will I be hungry, thirsty, hot or sad in heaven?"
         },
         {
@@ -65375,6 +65905,7 @@ var sortedVerses  =  [],
             "topics" : [
                 14
             ],
+            "topic" : "End times",
             "man_says" : "Someone once told me women would be quiet for about 1/2 an hour in heaven. True?"
         },
         {
@@ -65393,6 +65924,7 @@ var sortedVerses  =  [],
                 2,
                 14
             ],
+            "topic" : "Angels",
             "man_says" : "Things are getting better on earth. In time there will be peace."
         },
         {
@@ -65413,6 +65945,7 @@ var sortedVerses  =  [],
                 48,
                 57
             ],
+            "topic" : "Angels",
             "man_says" : "The Old Testament is for then. The New Testament is for now. No connection."
         },
         {
@@ -65431,6 +65964,7 @@ var sortedVerses  =  [],
                 14,
                 48
             ],
+            "topic" : "End times",
             "man_says" : "What is the tribulation I've heard about?"
         },
         {
@@ -65452,6 +65986,7 @@ var sortedVerses  =  [],
                 53,
                 70
             ],
+            "topic" : "Satan",
             "man_says" : "What do Christians believe about a Satan?"
         },
         {
@@ -65471,6 +66006,7 @@ var sortedVerses  =  [],
                 48,
                 54
             ],
+            "topic" : "End times",
             "man_says" : "Over time, we'll see some terrific world leadership that will bring cooperation worldwide."
         },
         {
@@ -65490,6 +66026,7 @@ var sortedVerses  =  [],
                 36,
                 48
             ],
+            "topic" : "Angels",
             "man_says" : "Seriously, no way is there a real Judgment Day. Heard that for years."
         },
         {
@@ -65509,6 +66046,7 @@ var sortedVerses  =  [],
                 36,
                 48
             ],
+            "topic" : "Angels",
             "man_says" : "I believe in angels. I pray to them all the time."
         },
         {
@@ -65528,6 +66066,7 @@ var sortedVerses  =  [],
                 2,
                 48
             ],
+            "topic" : "End times",
             "man_says" : "What a joke to believe in that Armageddon stuff. Never happen."
         },
         {
@@ -65548,6 +66087,7 @@ var sortedVerses  =  [],
                 48,
                 54
             ],
+            "topic" : "Sovereignty",
             "man_says" : "God has no power over all the mean governments around the world."
         },
         {
@@ -65567,6 +66107,7 @@ var sortedVerses  =  [],
                 36,
                 48
             ],
+            "topic" : "End times",
             "man_says" : "I wish God WOULD judge all the wicked despots over the centuries!"
         },
         {
@@ -65587,6 +66128,7 @@ var sortedVerses  =  [],
                 48,
                 54
             ],
+            "topic" : "End times",
             "man_says" : "666. What's that all about?"
         },
         {
@@ -65606,6 +66148,7 @@ var sortedVerses  =  [],
                 14,
                 48
             ],
+            "topic" : "Satan",
             "man_says" : "The devil story in the Bible is an illustration to teach a point."
         },
         {
@@ -65626,6 +66169,7 @@ var sortedVerses  =  [],
                 48,
                 69
             ],
+            "topic" : "Judgment",
             "split" : true,
             "man_says" : "God wouldn't condemn anyone to hell."
         },
@@ -65647,6 +66191,7 @@ var sortedVerses  =  [],
                 14,
                 48
             ],
+            "topic" : "Heaven",
             "man_says" : "Will heaven be an improved life on this earth?"
         },
         {
@@ -65667,6 +66212,7 @@ var sortedVerses  =  [],
                 36,
                 69
             ],
+            "topic" : "End times",
             "man_says" : "My God will be my judge, not Jesus."
         },
         {
@@ -65686,6 +66232,7 @@ var sortedVerses  =  [],
                 55,
                 68
             ],
+            "topic" : "Meditation",
             "man_says" : "What do you like to read?"
         },
         {
@@ -65706,6 +66253,7 @@ var sortedVerses  =  [],
                 29,
                 68
             ],
+            "topic" : "Meditation",
             "man_says" : "I'm deciding which direction to go. Any advice?"
         },
         {
@@ -65723,6 +66271,7 @@ var sortedVerses  =  [],
             "topics" : [
                 42
             ],
+            "topic" : "Obedience",
             "man_says" : "Look, trust me, I believe Jesus is Lord."
         },
         {
@@ -65741,6 +66290,7 @@ var sortedVerses  =  [],
                 28,
                 69
             ],
+            "topic" : "Grumbling",
             "man_says" : "It's not convenient to have guests."
         }
         ]
