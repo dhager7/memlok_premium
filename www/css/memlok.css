@@ -4328,3 +4328,11 @@ body [data-role="page"].ui-page-active {
 .verse-select-header:not([style*="height"]) + .word-select-list {
     margin-top: 0;
 }
+
+/* Sign In: email and password fields fill their block, which is 75% of the page. */
+#profileLogin #userid,
+#profileLogin #password {
+    width: 100%;
+    border: 1px solid #EE7D31;
+    border-radius: 5px;
+}
