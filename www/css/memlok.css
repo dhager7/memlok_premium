@@ -4323,3 +4323,8 @@ body [data-role="page"].ui-page-active {
 .verse-select-header-6:not(.ml-nav-header-b6) {
     min-height: 75px;
 }
+/* Word Search results: the full-height (260px) spacer already clears the search form, so
+   drop the list's extra top margin. Devices where index.js shortens the spacer keep it. */
+.verse-select-header:not([style*="height"]) + .word-select-list {
+    margin-top: 0;
+}
