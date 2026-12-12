@@ -4094,8 +4094,10 @@ body.modal-open div.modal-backdrop {
     padding-top: .1rem;
 }
 
+/* Clears the fixed header on every device; !important overrides the smaller per-model
+   value set in iosDeviceFixes(). */
 .add-edit-user {
-    padding-top: 1rem;
+    padding-top: 4rem !important;
 }
 
 .add-new-verse-reference {
@@ -4285,11 +4287,12 @@ body [data-role="page"].ui-page-active {
     padding-left: calc(env(safe-area-inset-left) + 15px) !important;
     padding-right: calc(env(safe-area-inset-right) + 15px) !important;
 }
-/* Version buttons: spread evenly so the row fits the width instead of overflowing. */
+/* Version buttons: spread evenly so the row fits the width instead of overflowing.
+   "> div" covers the word search row too, whose buttons have no versionSelect class. */
 #selectVersion {
     justify-content: space-evenly !important;
 }
-#selectVersion .versionSelect {
+#selectVersion > div {
     margin-left: 2px !important;
     margin-right: 2px !important;
 }
@@ -4301,4 +4304,22 @@ body [data-role="page"].ui-page-active {
     padding-right: env(safe-area-inset-right) !important;
     padding-bottom: env(safe-area-inset-bottom) !important;
     padding-left: env(safe-area-inset-left) !important;
+}
+
+/* Fixed bars and the Assign A Topic panel are placed against the screen, not the page,
+   so keep them between the side safe areas too. */
+.header-sticky-two,
+.stickyFooterI,
+.stickyFooterS,
+.stickyFooter,
+.stickyFooterX,
+.stickyFooter-normal {
+    left: env(safe-area-inset-left);
+    right: env(safe-area-inset-right);
+    width: auto;
+}
+/* Verse page: the empty spacer below the fixed header must clear the version buttons.
+   Devices where index.js sets a taller spacer are not affected. */
+.verse-select-header-6:not(.ml-nav-header-b6) {
+    min-height: 75px;
 }
