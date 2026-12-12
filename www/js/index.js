@@ -468,6 +468,8 @@ var notchiPhones = 'iPhone10,3\n' +
     'iPhone18,2\n' +
     'iPhone18,3\n' +
     'iPhone18,4\n' +
+    'iPhone19,2\n' +
+    'iPhone19,3\n' +
     'iPhone17,2\n' +
     'iPhone17,1\n' +
     'iPhone16,2';
@@ -579,6 +581,8 @@ function iphone15fix() {
         app.device.model.search('iPhone15') >= 0 ||
         app.device.model.search('iPhone17') >= 0 ||
         app.device.model.search('iPhone18') >= 0 ||
+        app.device.model.search('iPhone19,2') >= 0 ||
+        app.device.model.search('iPhone19,3') >= 0 ||
         app.device.model.search('iPhone12') >= 0 ||
         app.device.model.search('iPhone16') >= 0)) {
         $('.ml-nav-header-b6').css('padding-top', 'env(safe-area-inset-top');
