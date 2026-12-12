@@ -4358,3 +4358,11 @@ html.ml-android .modal {
     padding-top: 0 !important;
     padding-bottom: 0 !important;
 }
+
+/* Preferences: an <input> inside a .btn-pref box keeps the browser's default
+   width (about 20 characters), which ran past the screen and made the page
+   scroll sideways. Fit it to the box. */
+.btn-pref > input {
+    width: 100%;
+    min-width: 0;
+}
