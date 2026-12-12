@@ -3156,6 +3156,12 @@ app = {
     },
 // Update DOM on a Received Event
     receivedEvent: function () {
+        // Android draws the app between the status bar and the navigation bar,
+        // but its WebView still reports those bars as safe-area insets, which
+        // doubles the space above the headers. memlok.css drops them for .ml-android.
+        if (window.cordova && cordova.platformId === 'android') {
+            document.documentElement.classList.add('ml-android');
+        }
         // The Android sharing plugin (community-cordova-plugin-social-sharing)
         // registers itself as window.SocialSharingPlugin; the app calls
         // window.plugins.socialsharing, as the iOS plugin provides.

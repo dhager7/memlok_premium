@@ -4336,3 +4336,25 @@ body [data-role="page"].ui-page-active {
     border: 1px solid #EE7D31;
     border-radius: 5px;
 }
+
+/* Android: the app is already drawn between the status bar and the navigation
+   bar, but the WebView still reports them as safe-area insets, so the
+   env(safe-area-inset-*) padding above would add a second gap. index.js adds
+   .ml-android on Android. */
+html.ml-android body {
+    padding-top: 0;
+    padding-bottom: 0;
+}
+html.ml-android .header-sticky-two {
+    padding-top: 0;
+}
+html.ml-android .sticky-top {
+    margin-top: 0;
+}
+html.ml-android .ml-nav-header-b6.header-sticky {
+    padding-top: 5px !important;
+}
+html.ml-android .modal {
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+}
