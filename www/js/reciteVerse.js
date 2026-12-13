@@ -345,10 +345,47 @@ function reciteScore(reference, scripture, heardText) {
     };
 }
 
+/**
+ * Score what was said when the phone offers several guesses for each stretch of
+ * speech. A guess is used whole, and only when it fits better than the phone's
+ * first one; words from different guesses are not mixed.
+ * @param segments [[first guess, second guess, ...], ...] in the order spoken
+ */
+function reciteBestScore(reference, scripture, segments) {
+    var chosen = segments.map(function (guesses) {
+        return guesses[0];
+    });
+    var best = reciteScore(reference, scripture, chosen.join(' '));
+    var referenceOk = best.referenceOk;
+    segments.forEach(function (guesses, index) {
+        _.uniq(guesses).slice(1).forEach(function (guess) {
+            if (best.missedCount === 0 && referenceOk) {
+                return;
+            }
+            var attempt = chosen.slice();
+            attempt[index] = guess;
+            var score = reciteScore(reference, scripture, attempt.join(' '));
+            referenceOk = referenceOk || score.referenceOk;
+            if (score.missedCount < best.missedCount ||
+                (score.missedCount === best.missedCount && score.referenceOk && !best.referenceOk)) {
+                best = score;
+                chosen = attempt;
+            }
+        });
+    });
+    // The reference may be right in one guess and the verse in another.
+    if (referenceOk && !best.referenceOk) {
+        best.referenceOk = true;
+        best.referenceHeard = '';
+    }
+    return best;
+}
+
 /* ---------- Listening ---------- */
 
 var reciteConst = {
     language: 'en-US',
+    guesses: 5,              // how many versions of what it heard to ask the phone for
     restartDelay: 300,       // ms; a session that just ended needs a moment before the next one
     idleCheck: 2000,         // ms without a new word before checking that iOS still listens
     settleTime: 900,         // ms without a new word after Done before scoring
@@ -403,7 +440,9 @@ function reciteCheckPermission(done) {
  */
 function reciteCreateListener(onText, onDone, onError) {
     var kept = [];            // text of the sessions that ended
+    var keptGuesses = [];     // all guesses for those sessions, the text above first
     var current = '';         // text of the session in progress
+    var currentGuesses = [];
     var lastSession = 0;      // newest session asked for
     var session = 0;          // newest session that delivered words
     var failures = 0;
@@ -421,7 +460,9 @@ function reciteCreateListener(onText, onDone, onError) {
     function keepCurrent() {
         if (current) {
             kept.push(current);
+            keptGuesses.push(currentGuesses);
             current = '';
+            currentGuesses = [];
         }
     }
 
@@ -455,7 +496,10 @@ function reciteCreateListener(onText, onDone, onError) {
             return;
         }
         failures = 0;
+        var guesses = _.compact(_.map(matches, $.trim));
         if (words === current) {
+            // The last result often has the same text but more guesses.
+            currentGuesses = _.union(currentGuesses, guesses);
             // iOS repeats the text when it ends the session.
             if (app.os === 'ios') {
                 restartSoon();
@@ -468,6 +512,7 @@ function reciteCreateListener(onText, onDone, onError) {
             keepCurrent();
         }
         current = words;
+        currentGuesses = guesses;
         lastChange = Date.now();
         onText(text());
     }
@@ -512,7 +557,7 @@ function reciteCreateListener(onText, onDone, onError) {
             }
         }, function (error) {
             failed(id, error);
-        }, {language: reciteConst.language, matches: 1, showPartial: true, showPopup: false});
+        }, {language: reciteConst.language, matches: reciteConst.guesses, showPartial: true, showPopup: false});
     }
 
     function tick() {
@@ -522,7 +567,7 @@ function reciteCreateListener(onText, onDone, onError) {
             if (quiet >= reciteConst.settleTime && (!running || now - finishing >= reciteConst.settleLimit) ||
                 now - finishing >= reciteConst.settleLimit) {
                 close();
-                onDone(text());
+                onDone(keptGuesses.concat(current ? [currentGuesses] : []));
             }
             return;
         }
@@ -597,9 +642,9 @@ function showReciteVerse(id) {
             dialog.getButton('recite-done').prop('disabled', false).text(reciteProperties.done);
             reciteListener = reciteCreateListener(function (text) {
                 live.text(text).scrollTop(live[0].scrollHeight);
-            }, function (text) {
-                if (text) {
-                    body.empty().append(reciteResultHtml(reciteScore(generateReference(verse), verse.scripture, text),
+            }, function (segments) {
+                if (segments.length > 0) {
+                    body.empty().append(reciteResultHtml(reciteBestScore(generateReference(verse), verse.scripture, segments),
                         generateReference(verse)));
                     buttons(dialog, ['recite-again', 'recite-close']);
                 } else {
