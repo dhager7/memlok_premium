@@ -4365,6 +4365,8 @@ html.ml-android .modal {
 .btn-pref > input {
     width: 100%;
     min-width: 0;
+}
+
 /* Recite a verse (microphone on the review card) */
 .recite-listening .icon-mic {
     color: #EE7D31;
