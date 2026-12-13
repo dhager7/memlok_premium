@@ -805,6 +805,28 @@ var printCardProperties = {
 	failed: 'The PDF could not be created. Please try again.'
 };
 
+var reciteProperties = {
+	title: 'RECITE THE VERSE',
+	starting: 'Getting ready to listen…',
+	instructions: 'Say the reference, then the verse. Tap Done when you are finished.',
+	cancel: 'Cancel',
+	done: 'Done',
+	checking: 'Checking…',
+	tryAgain: 'Try again',
+	close: 'Close',
+	perfect: 'Well done! You said every word.',
+	missed: 'You missed {missed} of {total} words.',
+	missedOne: 'You missed 1 of {total} words.',
+	referenceOk: 'you said the reference correctly.',
+	referenceWrong: 'for the reference, we heard “{heard}”.',
+	referenceMissing: 'we did not hear the reference.',
+	extras: 'Words we heard that are not in the verse:',
+	nothingHeard: 'We did not hear anything. Please try again.',
+	noPermission: 'MemLok needs the microphone and speech recognition to hear you recite. Please allow them for MemLok in your phone’s settings.',
+	notAvailable: 'Speech recognition is not available on this device.',
+	failed: 'Speech recognition stopped working. Check your internet connection and try again.'
+};
+
 var cardProperties = {
 	HTMLCopyVerse: 'Edit',
 	HTMLSendVerse: 'Send',

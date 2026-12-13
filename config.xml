@@ -20,6 +20,7 @@ MemLok Bible Scripture Memory
     </platform>
     <platform name="ios">
         <hook src="hooks/after_prepare/ios-prefix-header.js" type="after_prepare" />
+        <hook src="hooks/after_prepare/ios-speech-plugin.js" type="after_prepare" />
         <icon src="res/icon/icon-1024.png" />
         <splash src="res/screen/ios/Default@2x~universal~anyany.png" />
         <plugin name="cordova-plugin-camera">
@@ -37,6 +38,12 @@ MemLok Bible Scripture Memory
         <config-file mode="merge" parent="NSPhotoLibraryUsageDescription" target="*-Info.plist">
             <string>MemLok accesses your photo library so you can select a photo to use as a visual memory prompt on a custom Bible verse card. For example, you can choose a family or nature photo to help you remember a verse.</string>
         </config-file>
+        <edit-config file="*-Info.plist" mode="overwrite" target="NSMicrophoneUsageDescription">
+            <string>MemLok uses the microphone when you recite a Bible verse, so it can tell you how many words you missed.</string>
+        </edit-config>
+        <edit-config file="*-Info.plist" mode="overwrite" target="NSSpeechRecognitionUsageDescription">
+            <string>MemLok turns the verse you recite into text to compare it with the card. Your speech may be sent to Apple to do this.</string>
+        </edit-config>
         <splash src="www/res/screen/ios/Default@2x~universal~anyany.png" />
         <icon height="1024" src="www/res/icon/icon-1024.png" width="1024" />
     </platform>
@@ -53,6 +60,14 @@ MemLok Bible Scripture Memory
             <variable name="BILLING_TYPE" value="inapp" />
             <variable name="PRODUCTS" value="forever_edition" />
         </plugin>
+        <!-- Android 11+ hides the speech recognition service from apps that do not ask for it. -->
+        <config-file parent="/manifest" target="AndroidManifest.xml">
+            <queries>
+                <intent>
+                    <action android:name="android.speech.RecognitionService" />
+                </intent>
+            </queries>
+        </config-file>
         <uses-permission android:name="android.permission.INTERNET" />
         <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
         <preference name="AndroidWindowSplashScreenAnimatedIcon" value="www/res/screen/android/memlok-premium.png" />

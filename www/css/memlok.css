@@ -4336,3 +4336,26 @@ body [data-role="page"].ui-page-active {
     border: 1px solid #EE7D31;
     border-radius: 5px;
 }
+
+/* Recite a verse (microphone on the review card) */
+.recite-listening .icon-mic {
+    color: #EE7D31;
+}
+.recite-heard {
+    min-height: 4.5em;
+    max-height: 35vh;
+    overflow-y: auto;
+}
+.recite-summary {
+    font-size: 1.2em;
+    font-weight: bold;
+}
+.recite-result-verse {
+    max-height: 40vh;
+    overflow-y: auto;
+}
+.recite-missed {
+    color: #b00020;
+    font-weight: bold;
+    text-decoration: underline;
+}
