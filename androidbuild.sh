@@ -15,6 +15,7 @@ cordova plugin add cordova-open-native-settings
 cordova plugin add cordova-plugin-file
 cordova plugin add cordova-plugin-camera
 cordova plugin add cordova-plugin-tts-advanced
+cordova plugin add https://github.com/simplifier-ag/cordova-plugin-speechrecognition.git#22753e5be47e63d9a0a1d917e3c0111bfa980d9d
 #cordova plugin add cordova-plugin-printer
 #cordova plugin add cordova-pdf-generator 
 #cordova plugin add cordova-plugin-x-socialsharing-android12

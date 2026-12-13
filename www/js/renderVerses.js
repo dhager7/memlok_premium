@@ -492,7 +492,7 @@ function slideForward() {
         setReviewCardPos( 0);
         app.showSeldom = false;
         bucket.seldomRandom = bucket.seldomRandom || [];
-        bucket.seldomRandom = _.uniq(bucket.seldomRandom.concat(app.seldomReview));
+        bucket.seldomRandom = _.uniq(bucket.seldomRandom.concat(app.seldomReview || []));
         app.seldomReview = [];
         app.userPreferences.verseBucket.seldomRandom = _.clone(bucket.seldomRandom);
         let percentile = (1.0 - bucket.seldomRandom.length / bucket.seldom.length) * 100;
