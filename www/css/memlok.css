@@ -413,6 +413,12 @@ body {
     background-color: #EE7D31;
  }
 
+/* Pages are white unless a class below says otherwise (jQuery Mobile used to
+   do this); without it the orange body shows through. */
+[data-role="page"] {
+    background-color: #fff;
+}
+
 #main{
     background: url(../images/blue-bible-port.jpg);
     background-size: 100% 100%;
@@ -4329,9 +4335,10 @@ body [data-role="page"].ui-page-active {
     margin-top: 0;
 }
 
-/* Sign In: email and password fields fill their block, which is 75% of the page. */
+/* Sign In and Create Account: the fields fill their block (75% of the page on Sign In). */
 #profileLogin #userid,
-#profileLogin #password {
+#profileLogin #password,
+#create-account input.input-onboard {
     width: 100%;
     border: 1px solid #EE7D31;
     border-radius: 5px;
