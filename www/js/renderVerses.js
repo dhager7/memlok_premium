@@ -657,8 +657,8 @@ function redisplayCardPage() {
     if (mldisplay.reviewVerseFlow.length > 0) {
         app.verse = memlokDB.getVerse(mldisplay.reviewVerseFlow[mldisplay.reviewVerseFlowPos]);
         if (mldisplay.reviewVerseFlowPos % 2 === 0) {
-            renderImageCardDisplay(app.verse);
             renderTextCard(app.verse);
+            renderImageCardDisplay(app.verse); // last: it attaches the swipes to both sides
             displayVersePicture();
         } else {
             //renderTextCard(app.verse);
