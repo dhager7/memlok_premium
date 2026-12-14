@@ -304,7 +304,11 @@ function displayVersesToSelect(verses, version, heading, organization) {
 
     if (app.os === 'android') {
         $('.ml-nav-header-b6').css('height', '80px');
-        $('.verse-select-header-6').css('height', '100px');
+        // The spacer clears the fixed header. The intro header is not fixed and already
+        // takes up its own room, so it only needs a small gap.
+        // minHeight: memlok.css keeps the spacer at least 75px tall for the fixed header.
+        $('.verse-select-header-6').css(app.intro === true ?
+            {height: '10px', minHeight: '0'} : {height: '100px', minHeight: ''});
 
     }
 
