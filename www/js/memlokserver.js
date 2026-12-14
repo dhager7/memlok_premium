@@ -1252,7 +1252,7 @@ var memlokServer = {
         }
     },
 
-    editVerse: function (editVerse) {
+    editVerse: function (editVerse, successCB) {
         editVerse.userId = app.userPreferences.userId;
         editVerse.share = 1;
         if (app.online === true) {
@@ -1294,6 +1294,9 @@ var memlokServer = {
 //					app.verse = memlokDB.getVerse(mldisplay.reviewVerseFlow[mldisplay.reviewVerseFlowPos]);
                     renderEditUserVerses();
                     mlLoading('hide');
+                    if (successCB) {
+                        successCB(returnObject);
+                    }
                 }
 
             });

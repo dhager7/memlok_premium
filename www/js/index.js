@@ -2379,6 +2379,7 @@ app = {
     showSeldom: false,
     licenseIsExpired: false,
     customCardSort: false,
+    editFromReview: false,  // Custom Cards was opened from the review page
     sortBibleVerse: false,
     isBucketChoice: true,
     uiReferenceModified: false,
@@ -3930,6 +3931,16 @@ app = {
         });
 
         $('.jsSaveVerseEdit').unbind().bind('click', function () {
+            if (app.editFromReview === true) {
+                // Custom Cards was opened from a review (daily or seldom): go back to the
+                // same verse, after the save so the card shows the change.
+                memlokServer.editVerse(app.editVerse, function () {
+                    app.editFromReview = false;
+                    mlShowPage('review');
+                });
+                memlokServer.verseAction(app.editVerse, 'update');
+                return;
+            }
             mlShowPage(browserHistoryBack());
             memlokServer.editVerse(app.editVerse);
             memlokServer.verseAction(app.editVerse, 'update');
@@ -4429,6 +4440,7 @@ app = {
                     return;
                 }
                 app.verseEdit = true;
+                app.editFromReview = app.currentPage === 'review';
                 $('.jsElSaveVerseEdit').show();
                 $('.jsElSaveVerseNew').hide();
                 $('.jsElShowCoreEdit').hide();
