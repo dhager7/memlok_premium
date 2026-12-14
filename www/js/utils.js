@@ -1225,6 +1225,7 @@ function showVerse(message, title) {
         buttons: [{
             label: 'Close',
             action: function (dialogItself) {
+                app.verse.scripture = app.verse.scriptureOrig;
                 dialogItself.close();
             },
             cssClass: ' ui-btn-dialog-small btn-outline-memlok'
