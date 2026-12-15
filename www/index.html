@@ -4611,27 +4611,19 @@
 
                     <div class="verseActionBlock userFontSize">
                         {{#if this.isNotInReview }}
-
                             <a id="select{{this.id}}Waiting" onclick="{{myActionWaiting}}"
-                               class="mb-2 btn userBtnFontSize btn-outline-select HTMLAddButton"
-                               style="font-size: {{this.btnSize}}rem">
-                            </a>
-
+                               class="btn btn-outline-select verse-icon-btn"
+                               aria-label="Add" title="Add"><svg class="verse-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></a>
                         {{/if}}
-
-
                         <a id="buttonDeleteWaiting{{this.id}}" onclick="{{myActionDeleteWaiting}}"
-                           class="mb-2 btn btn-outline-select userBtnFontSize HTMLDeleteButton"
-                           style="font-size: {{this.btnSize}}rem">
-                        </a>
+                           class="btn btn-outline-select verse-icon-btn"
+                           aria-label="Remove" title="Remove"><svg class="verse-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 3h4M6 7l1 13h10l1-13M10 11v6M14 11v6"/></svg></a>
                         <a id="select{{this.id}}" onclick="shareWithFriends({{this.id}});"
-                           class="mb-2 btn btn-outline-select userBtnFontSize " style="font-size: {{this.btnSize}}rem">Share
-                        </a>
+                           class="btn btn-outline-select verse-icon-btn" aria-label="Share" title="Share"><span class="verse-icon-font moonfont icon-share2" aria-hidden="true"></span></a>
                         {{#if this.unassigned }}
-                        <a id="select{{this.id}}" onclick="removeAssignedVerse({{this.id}});"
-                           class="mb-2 btn btn-outline-select userBtnFontSize " style="font-size1: {{this.btnSize}}rem">Unassign
-                        </a>
-                    {{/if}}
+                            <a id="select{{this.id}}" onclick="removeAssignedVerse({{this.id}});"
+                               class="btn btn-outline-select verse-icon-btn" aria-label="Unassign" title="Unassign"><svg class="verse-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M16 11h6"/></svg></a>
+                        {{/if}}
                     </div>
 
                 </div>
