@@ -4252,6 +4252,27 @@ header {
     stroke-linejoin: round;
 }
 
+/* "Reviewing" status on the verse lists: filled orange so it reads as a status, not a button.
+   d-none (shown after Add) must still hide it. */
+.verse-status-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 44px;
+    margin: 0 6px 6px 0;
+    border-radius: 5px;
+    background-color: #ed7d31;
+    color: #ffffff;
+    vertical-align: top;
+}
+.verse-status-icon.d-none {
+    display: none !important;
+}
+.verse-status-icon .verse-status-front {
+    fill: #ed7d31;
+}
+
 /* The same share icon as on the review card. */
 .verse-icon-font {
     font-size: 24px;
