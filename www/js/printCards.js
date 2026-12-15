@@ -805,9 +805,12 @@ function printCardsDeliver(pdfBytes, fileName, done) {
 
 /* ---------- Screen ---------- */
 
-// The picture a verse list is showing for a verse: tapping it swaps between img1 and img2.
-function printCardsShownImage(cardId) {
-    var src = $('#' + cardId + 'img1, #' + cardId + 'img2').not('.d-none').first().attr('src');
+// The picture on screen for a verse. Verse lists: tapping it swaps between img1 and img2.
+// Image review (review is true): the hints swap between verseImage1 and verseImage2.
+function printCardsShownImage(cardId, review) {
+    var src = review ?
+        $('#verseImage1, #verseImage2').not('.ml-hidden').first().attr('src') :
+        $('#' + cardId + 'img1, #' + cardId + 'img2').not('.d-none').first().attr('src');
     return src ? {id: parseInt(cardId), src: src} : null;
 }
 
