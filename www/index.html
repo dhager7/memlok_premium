@@ -44,7 +44,7 @@
     {{/links}}
 </script>
 
-<section id="sendUserVerse">
+<section id="sendUserVerse" data-role="page" class="ui-page-theme-b">
 
     <div id="template-send-verse-content">
 
@@ -4933,15 +4933,13 @@
                         {{#if this.custom}}
                             <a id="select{{this.id}}add"
                                onclick="addCardToMemoryList({{this.id}}, '{{reference}}', {{this.bible_id}});"
-                               class="custom-card-reference-text font-weight-bold btn btn-outline-select HTMLAddButton userBtnFontSize"
-                               style="font-size: {{this.btnSize}}rem">
-                            </a>
+                               class="custom-card-reference-text font-weight-bold btn btn-outline-select verse-icon-btn"
+                               aria-label="Add" title="Add"><svg class="verse-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></a>
                         {{else}}
                             <a id="select{{this.id}}add"
                                onclick="addCardToMemoryList({{this.id}}, '{{reference}}', {{this.bible_id}});"
-                               class="btn btn-outline-select HTMLAddButton userBtnFontSize"
-                               style="font-size: {{this.btnSize}}rem">
-                            </a>
+                               class="btn btn-outline-select verse-icon-btn"
+                               aria-label="Add" title="Add"><svg class="verse-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></a>
                         {{/if}}
                     {{/if}}
 
@@ -4961,37 +4959,34 @@
                     <span class="fix-text-filler userBtnFontSize HTMLInReview "></span>
                 {{/if}}
                 <a id="select{{this.id}}" onclick="shareWithFriends({{this.id}});"
-                   class="btn btn-outline-select  userBtnFontSize" style="font-size: {{this.btnSize}}rem">Share
-                </a>
+                   class="btn btn-outline-select verse-icon-btn" aria-label="Share" title="Share"><span class="verse-icon-font moonfont icon-share2" aria-hidden="true"></span></a>
 
-                <a id="note{{this.id}}" onclick="viewNote({{this.id}});" class="btn btn-outline-select  userBtnFontSize"
-                   style="font-size: {{this.btnSize}}rem">Note
-                </a>
+                <a id="print{{this.id}}" onclick="showPrintCards({{this.id}});" class="btn btn-outline-select verse-icon-btn"
+                   aria-label="Print" title="Print"><span class="verse-icon-font moonfont icon-printer" aria-hidden="true"></span></a>
+
+                <a id="note{{this.id}}" onclick="viewNote({{this.id}});" class="btn btn-outline-select verse-icon-btn"
+                   aria-label="Note" title="Note"><svg class="verse-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h10l4 4v14H5zM15 3v4h4M8 11h8M8 15h8"/></svg></a>
 
 
                 {{#if this.isNotFree }}
 
 
                     <a id="_{{this.ID}}"
-                       class="btn btn-outline-select userBtnFontSize jsElEditMode jsElNoVerses jsEditThisVerseCore  HTMLEditCore"
-                       style="font-size: {{this.btnSize}}rem">
-                    </a>
+                       class="btn btn-outline-select verse-icon-btn jsElEditMode jsElNoVerses jsEditThisVerseCore"
+                       aria-label="Edit" title="Edit"><svg class="verse-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/></svg></a>
                     {{#if this.revert }}
                         <a id="__{{this.ID}}"
-                           class="btn btn-outline-select userBtnFontSize jsElEditMode jsElNoVerses jsRevertThisVerseCore  HTMLRevertCore"
-                           style="font-size: {{this.btnSize}}rem">
-                        </a>
+                           class="btn btn-outline-select verse-icon-btn jsElEditMode jsElNoVerses jsRevertThisVerseCore"
+                           aria-label="Revert" title="Revert"><svg class="verse-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3"/></svg></a>
                     {{/if}}
                 {{/if}}
                 {{#if this.unassigned }}
 
                     <a id="select{{this.id}}" onclick="removeAssignedVerse({{this.id}});"
-                       class="btn btn-outline-select userBtnFontSize " style="font-size1: {{this.btnSize}}rem">Unassign
-                    </a>
+                       class="btn btn-outline-select verse-icon-btn" aria-label="Unassign" title="Unassign"><svg class="verse-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M16 11h6"/></svg></a>
                 {{else}}
                     <a id="select{{this.id}}" onclick="sendFromSelectedVerse({{this.id}});"
-                       class="btn btn-outline-select  userBtnFontSize" style="font-size: {{this.btnSize}}rem">Assign
-                    </a>
+                       class="btn btn-outline-select verse-icon-btn" aria-label="Assign" title="Assign"><svg class="verse-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M19 8v6M16 11h6"/></svg></a>
                 {{/if}}
 
 

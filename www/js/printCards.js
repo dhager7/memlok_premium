@@ -127,6 +127,12 @@ function printCardsVerse(id) {
             return parseInt(topicVerse.id) === id;
         });
     }
+    // A verse printed from a topic or word search list may only be in that list.
+    if (!verse && app.chooseVerseList) {
+        verse = _.find(app.chooseVerseList, function (listVerse) {
+            return parseInt(listVerse.id) === id;
+        });
+    }
     return verse;
 }
 

@@ -4232,6 +4232,32 @@ header {
 /* The print page header stays at the top while scrolling. It doesn't use .sticky-top,
    whose device margins (index.js) leave a gap above it. The orange padding covers
    the status bar area, so scrolled content never shows behind the status bar. */
+/* Icon buttons (Add, Share, Note, Edit, Revert, Assign) on the topic and book verse lists. */
+.verse-icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 48px;
+    height: 44px;
+    padding: 0 10px;
+    margin: 0 6px 6px 0;
+}
+.verse-icon {
+    width: 26px;
+    height: 26px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* The same share icon as on the review card. */
+.verse-icon-font {
+    font-size: 24px;
+    line-height: 1;
+}
+
 .print-cards-header {
     position: sticky;
     top: 0;
