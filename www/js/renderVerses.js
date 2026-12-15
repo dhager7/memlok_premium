@@ -311,6 +311,9 @@ function addToWaiting(id, bible_id) {
         addToWaitingListSync(id);
     }
     $(queueIdSelector).html(property.inQueue);
+    // Verse lists: swap the Add button for the Waiting icon, as confirmAddVerse does for Reviewing.
+    $('#select' + id.toString() + 'add').remove();
+    $('#select1' + id.toString() + 'WaitingIcon').removeClass('d-none');
 }
 
 function addToWaitList(id) {
