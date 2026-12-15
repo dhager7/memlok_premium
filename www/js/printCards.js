@@ -39,6 +39,7 @@ var printCardState = {
     source: 'all',
     cardId: null,
     topic: null,           // {name, verses} when opened from a topic's verse list
+    cardImage: null,       // {id, src}: the picture on screen when one card is printed from a verse list
     selected: {}
 };
 
@@ -164,6 +165,10 @@ function printCardsVerseVersion(verse) {
 }
 
 function printCardsImageSrc(verse) {
+    var shown = printCardState.cardImage;
+    if (printCardState.source === 'card' && shown && shown.id === parseInt(verse.id)) {
+        return shown.src;
+    }
     var pictureId = parseInt(verse.picture_id);
     if (verse.secondImage && verse.secondImage !== '0') {
         pictureId = parseInt(verse.secondImage);
@@ -800,8 +805,15 @@ function printCardsDeliver(pdfBytes, fileName, done) {
 
 /* ---------- Screen ---------- */
 
-function showPrintCards(cardId) {
+// The picture a verse list is showing for a verse: tapping it swaps between img1 and img2.
+function printCardsShownImage(cardId) {
+    var src = $('#' + cardId + 'img1, #' + cardId + 'img2').not('.d-none').first().attr('src');
+    return src ? {id: parseInt(cardId), src: src} : null;
+}
+
+function showPrintCards(cardId, cardImage) {
     printCardState.cardId = cardId ? parseInt(cardId) : null;
+    printCardState.cardImage = printCardState.cardId && cardImage ? cardImage : null;
     printCardState.topic = null;
     printCardState.source = printCardState.cardId ? 'card' : 'all';
     printCardState.selected = {};
@@ -816,6 +828,7 @@ function showPrintTopic() {
         setSecondImage(verse);
     });
     printCardState.cardId = null;
+    printCardState.cardImage = null;
     printCardState.topic = {
         name: (app.currentSelection && app.currentSelection.list) || '',
         verses: verses
