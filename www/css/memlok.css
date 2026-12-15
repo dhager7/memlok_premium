@@ -4272,6 +4272,10 @@ header {
 .verse-status-icon .verse-status-front {
     fill: #ed7d31;
 }
+.verse-status-icon .verse-status-sand {
+    fill: currentColor;
+    stroke: none;
+}
 
 /* The same share icon as on the review card. */
 .verse-icon-font {
