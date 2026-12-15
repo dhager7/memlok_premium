@@ -4229,6 +4229,18 @@ header {
 .mainContent {
     padding-bottom: 70px;
 }
+/* The print page header stays at the top while scrolling. It doesn't use .sticky-top,
+   whose device margins (index.js) leave a gap above it. The orange padding covers
+   the status bar area, so scrolled content never shows behind the status bar. */
+.print-cards-header {
+    position: sticky;
+    top: 0;
+    z-index: 1020;
+    margin-top: calc(-1 * env(safe-area-inset-top));
+    padding-top: env(safe-area-inset-top);
+    background-color: #EE7D31;
+}
+
 .print-cards-list {
     max-height: 14rem;
     overflow-y: auto;

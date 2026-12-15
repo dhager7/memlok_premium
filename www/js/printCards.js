@@ -30,6 +30,8 @@ var printCardConst = {
     contentInset: 0.15,    // inches kept clear inside each card (printer drift)
     tiledInset: 0.3,       // inset when cards tile the sheet edge to edge
     minFontPt: 7,
+    coloringMargin: 0.5,   // inches kept clear at the edge of a coloring page
+    coloringPicture: 0.72, // share of a coloring page's height used by the picture
     settingsKey: 'printCardSettings'
 };
 
@@ -50,7 +52,8 @@ function printCardsSettings() {
     return {
         size: _.find(printCardSizes, {key: settings.size}) ? settings.size : 'business',
         paper: printCardPapers[settings.paper] ? settings.paper : 'letter',
-        cropMarks: settings.cropMarks !== false
+        cropMarks: settings.cropMarks !== false,
+        kind: settings.kind === 'coloring' ? 'coloring' : 'cards'
     };
 }
 
@@ -224,8 +227,8 @@ function printCardsWrapLines(ctx, text, maxWidth) {
 }
 
 // Draws the verse side in a box of w x h px with its top-left at (0, 0).
-// Returns false when the verse had to be cut short.
-function printCardsDrawText(ctx, verse, w, h, inset) {
+// Returns false when the verse had to be cut short. maxFontPt (optional) is the size to start shrinking from.
+function printCardsDrawText(ctx, verse, w, h, inset, maxFontPt) {
     var pxPerPt = printCardConst.dpi / 72;
     var reference = generateReference(verse);
     var version = printCardsVerseVersion(verse);
@@ -234,7 +237,7 @@ function printCardsDrawText(ctx, verse, w, h, inset) {
     var topic = _.trim(verse.topic || '');
     var boxW = w - 2 * inset;
     var boxH = h - 2 * inset;
-    var fontPt = Math.min(16, Math.max(9, h / printCardConst.dpi * 5));
+    var fontPt = maxFontPt || Math.min(16, Math.max(9, h / printCardConst.dpi * 5));
     var fits = false;
     var lines, lineH, headH, topicH, total;
     var family = 'Georgia, "Times New Roman", serif';
@@ -544,6 +547,119 @@ function printCardsCreatePdf(verseIds, settings) {
     });
 }
 
+/* ---------- Coloring pages ---------- */
+
+/**
+ * Turns a color picture into black outlines on white, drawWPx x drawHPx.
+ * The picture is enlarged and softened first so the lines come out smooth,
+ * then edges (Sobel) and very dark areas become black.
+ */
+function printCardsColoringOutline(image, drawWPx, drawHPx) {
+    var w = Math.max(1, Math.round(drawWPx));
+    var h = Math.max(1, Math.round(drawHPx));
+    var scale = Math.max(1, w / image.naturalWidth);
+    var canvas = document.createElement('canvas');
+    canvas.width = w;
+    canvas.height = h;
+    var ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, w, h);
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
+    ctx.filter = 'blur(' + (scale * 0.6).toFixed(1) + 'px)';
+    ctx.drawImage(image, 0, 0, w, h);
+    ctx.filter = 'none';
+
+    var imageData = ctx.getImageData(0, 0, w, h);
+    var px = imageData.data;
+    var gray = new Float32Array(w * h);
+    var i, x, y;
+    for (i = 0; i < w * h; i++) {
+        gray[i] = 0.299 * px[i * 4] + 0.587 * px[i * 4 + 1] + 0.114 * px[i * 4 + 2];
+    }
+    for (y = 0; y < h; y++) {
+        for (x = 0; x < w; x++) {
+            var k = y * w + x;
+            var value = 255;
+            if (x > 0 && y > 0 && x < w - 1 && y < h - 1) {
+                var gx = -gray[k - w - 1] - 2 * gray[k - 1] - gray[k + w - 1] +
+                    gray[k - w + 1] + 2 * gray[k + 1] + gray[k + w + 1];
+                var gy = -gray[k - w - 1] - 2 * gray[k - w] - gray[k - w + 1] +
+                    gray[k + w - 1] + 2 * gray[k + w] + gray[k + w + 1];
+                if (Math.sqrt(gx * gx + gy * gy) / scale > 70 || gray[k] < 60) {
+                    value = 0;
+                }
+            }
+            px[k * 4] = px[k * 4 + 1] = px[k * 4 + 2] = value;
+            px[k * 4 + 3] = 255;
+        }
+    }
+    ctx.putImageData(imageData, 0, 0);
+    return canvas;
+}
+
+/**
+ * Builds one landscape page per verse: the picture as an outline to color,
+ * with the verse and reference below. Resolves like printCardsCreatePdf.
+ */
+function printCardsCreateColoringPdf(verseIds, settings) {
+    var paper = printCardPapers[settings.paper];
+    var pageW = paper.h;
+    var pageH = paper.w;
+    var dpi = printCardConst.dpi;
+    var margin = printCardConst.coloringMargin;
+    var verses = verseIds.map(printCardsVerse).filter(function (verse) {
+        return !!verse;
+    });
+    var canvas = document.createElement('canvas');
+    canvas.width = Math.round(pageW * dpi);
+    canvas.height = Math.round(pageH * dpi);
+    var ctx = canvas.getContext('2d');
+    var pages = [];
+    var overflow = [];
+    var boxW = (pageW - 2 * margin) * dpi;
+    var boxH = (pageH - 2 * margin) * dpi;
+    var pictureH = boxH * printCardConst.coloringPicture;
+
+    return verses.reduce(function (previous, verse) {
+        return previous.then(function () {
+            return printCardsLoadImage(printCardsImageSrc(verse));
+        }).then(function (image) {
+            ctx.setTransform(1, 0, 0, 1, 0, 0);
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.translate(margin * dpi, margin * dpi);
+
+            if (image) {
+                var scale = Math.min(boxW / image.naturalWidth, pictureH / image.naturalHeight);
+                var drawW = image.naturalWidth * scale;
+                var drawH = image.naturalHeight * scale;
+                ctx.drawImage(printCardsColoringOutline(image, drawW, drawH),
+                    (boxW - drawW) / 2, (pictureH - drawH) / 2);
+            } else {
+                printCardsDrawPicture(ctx, null, boxW, pictureH, 0);
+            }
+
+            ctx.translate(0, pictureH);
+            if (printCardsDrawText(ctx, verse, boxW, boxH - pictureH, 0, 24) === false) {
+                overflow.push(generateReference(verse));
+            }
+            pages.push({
+                jpeg: printCardsDataUrlToBytes(canvas.toDataURL('image/jpeg', 0.9)),
+                pxW: canvas.width,
+                pxH: canvas.height
+            });
+        });
+    }, Promise.resolve()).then(function () {
+        return {
+            pdf: printCardsBuildPdf(pages, pageW, pageH),
+            sheets: pages.length,
+            pages: pages.length,
+            overflow: overflow
+        };
+    });
+}
+
 function printCardsIsDesktop() {
     return (typeof buildConfig !== 'undefined' && buildConfig.desktop === true) || app.desktop === true;
 }
@@ -632,7 +748,8 @@ function printCardsDeliver(pdfBytes, fileName, done) {
             var share = function () {
                 window.plugins.socialsharing.shareWithOptions({
                     files: [fileUrl],
-                    chooserTitle: printCardProperties.shareTitle
+                    chooserTitle: printCardsSettings().kind === 'coloring' ?
+                        printCardProperties.coloringShareTitle : printCardProperties.shareTitle
                 }, function () {
                     done(null, fileUrl);
                 }, function (shareErr) {
@@ -728,6 +845,7 @@ function renderPrintCards() {
         letter: settings.paper === 'letter',
         a4: settings.paper === 'a4',
         cropMarks: settings.cropMarks,
+        coloring: settings.kind === 'coloring',
         cards: cards,
         noCards: cards.length === 0
     };
@@ -749,17 +867,21 @@ function printCardsUpdateSummary() {
     var layout = printCardsLayout(settings.size, settings.paper);
     var count = printCardsSelectedIds().length;
     var sheets = Math.ceil(count / layout.count);
-    $('.jsElPrintCardsSummary').text(printCardProperties.summary
+    var summary = settings.kind === 'coloring' ? printCardProperties.coloringSummary : printCardProperties.summary;
+    $('.jsElPrintCardsSummary').text(summary
         .replace('{cards}', count)
         .replace('{sheets}', sheets));
     $('.jsPrintCardsCreate').prop('disabled', count === 0);
 }
 
 function printCardsReadSettings() {
+    // Size and crop marks are hidden for coloring pages: keep their saved values then.
+    var saved = printCardsSettings();
     var settings = {
-        size: $('.jsPrintCardsSize').val(),
+        size: $('.jsPrintCardsSize').length ? $('.jsPrintCardsSize').val() : saved.size,
         paper: $('.jsPrintCardsPaper').val(),
-        cropMarks: $('.jsPrintCardsCropMarks').is(':checked')
+        cropMarks: $('.jsPrintCardsCropMarks').length ? $('.jsPrintCardsCropMarks').is(':checked') : saved.cropMarks,
+        kind: $('.jsPrintCardsKind').val()
     };
     printCardsSaveSettings(settings);
     return printCardsSettings();
@@ -770,7 +892,7 @@ function printCardsBindEvents() {
         printCardState.source = $(this).val();
         renderPrintCards();
     });
-    $('.jsPrintCardsPaper').unbind().bind('change', function () {
+    $('.jsPrintCardsPaper, .jsPrintCardsKind').unbind().bind('change', function () {
         printCardsReadSettings();
         renderPrintCards();
     });
@@ -832,8 +954,11 @@ function printCardsRun() {
     printCardsFetchUserImages(verses, function () {
         // Let the spinner paint before the canvas work blocks the thread.
         setTimeout(function () {
-            printCardsCreatePdf(ids, settings).then(function (result) {
-                var fileName = 'memlok-cards-' + settings.size + '-' + moment().format('YYYYMMDD-HHmmss') + '.pdf';
+            var coloring = settings.kind === 'coloring';
+            var create = coloring ? printCardsCreateColoringPdf : printCardsCreatePdf;
+            create(ids, settings).then(function (result) {
+                var fileName = 'memlok-' + (coloring ? 'coloring' : 'cards-' + settings.size) + '-' +
+                    moment().format('YYYYMMDD-HHmmss') + '.pdf';
                 printCardsDeliver(result.pdf, fileName, function (err) {
                     printCardsBusy(false);
                     if (err) {

@@ -802,7 +802,14 @@ var printCardProperties = {
 	shareTitle: 'Print MemLok cards',
 	pictureMissing: 'Picture not available offline',
 	overflow: 'These verses were too long for this card size and were shortened. Choose a larger card size to print them in full:',
-	failed: 'The PDF could not be created. Please try again.'
+	failed: 'The PDF could not be created. Please try again.',
+	kindLabel: 'Print as',
+	kindCards: 'Cards (picture and verse sides)',
+	kindColoring: 'Coloring pages',
+	coloringIntro: 'Print each card’s picture as a black-and-white outline to color, with the verse below it. One landscape page per card.',
+	coloringSummary: '{cards} coloring pages',
+	coloringTip: 'Print at 100% (actual size), landscape, single-sided.',
+	coloringShareTitle: 'Print MemLok coloring pages'
 };
 
 var reciteProperties = {
