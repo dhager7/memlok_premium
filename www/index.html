@@ -734,50 +734,32 @@
                             {{#if this.custom}}
                                 <a id="select{{this.id}}add"
                                    onclick="addCardToMemoryList({{this.id}}, '{{reference}}', {{this.bible_id}});"
-                                   class="custom-card-reference-text font-weight-bold btn btn-outline-select  userBtnFontSize HTMLNewAddButton"
-                                   style="font-size1: {{this.btnSize}}rem">
-                                </a>
+                                   class="custom-card-reference-text font-weight-bold btn btn-outline-select verse-icon-btn"
+                                   aria-label="Add" title="Add"><svg class="verse-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></a>
                             {{else}}
-                                <a id="select1{{this.id}}Waiting"
+                                <a id="select{{this.id}}add"
                                    onclick="addCardToMemoryList({{this.id}}, '{{reference}}', {{this.bible_id}});"
-                                   class="btn btn-outline-select  userBtnFontSize HTMLNewAddButton"
-                                   style="font-size1: {{this.btnSize}}rem">
-                                </a>
-
+                                   class="btn btn-outline-select verse-icon-btn"
+                                   aria-label="Add" title="Add"><svg class="verse-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></a>
                             {{/if}}
+                            <span id="select1{{this.id}}WaitingIcon" class="d-none verse-status-icon" role="img" aria-label="Waiting" title="Waiting"><svg class="verse-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12M6 21h12"/><path d="M7.5 3v2.5c0 2.3 1.7 3.8 4.5 6.5 2.8-2.7 4.5-4.2 4.5-6.5V3"/><path d="M7.5 21v-2.5c0-2.3 1.7-3.8 4.5-6.5 2.8 2.7 4.5 4.2 4.5 6.5V21"/><path class="verse-status-sand" d="M9 20.5h6l-3-3.5z"/></svg></span>
                         {{else}}
-                            <span class="fix-text-filler HTMLOnWaitingList ">Waiting</span>
+                            <span class="verse-status-icon" role="img" aria-label="Waiting" title="Waiting"><svg class="verse-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12M6 21h12"/><path d="M7.5 3v2.5c0 2.3 1.7 3.8 4.5 6.5 2.8-2.7 4.5-4.2 4.5-6.5V3"/><path d="M7.5 21v-2.5c0-2.3 1.7-3.8 4.5-6.5 2.8 2.7 4.5 4.2 4.5 6.5V21"/><path class="verse-status-sand" d="M9 20.5h6l-3-3.5z"/></svg></span>
                         {{/if}}
-                        <span id='select1{{this.id}}Review' class="d-none userBtnFontSize fix-text-filler ">Reviewing</span>
-
+                        <span id='select1{{this.id}}Review' class="d-none verse-status-icon" role="img" aria-label="Reviewing" title="Reviewing"><svg class="verse-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="2.5" width="12" height="15" rx="2"/><rect class="verse-status-front" x="4" y="6.5" width="12" height="15" rx="2"/><path d="M7 14.5l2.5 2.5 4.5-5"/></svg></span>
                     {{else}}
-                        <span id='select1{{this.id}}Review' class="userBtnFontSize fix-text-filler HTMLInReview "></span>
+                        <span id='select1{{this.id}}Review' class="verse-status-icon" role="img" aria-label="Reviewing" title="Reviewing"><svg class="verse-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="2.5" width="12" height="15" rx="2"/><rect class="verse-status-front" x="4" y="6.5" width="12" height="15" rx="2"/><path d="M7 14.5l2.5 2.5 4.5-5"/></svg></span>
                     {{/if}}
                     <a id="select{{this.id}}" onclick="shareWithFriends({{this.id}});"
-                       class="btn btn-outline-select userBtnFontSize " style="font-size1: {{this.btnSize}}rem">Share
-                    </a>
-
-
+                       class="btn btn-outline-select verse-icon-btn" aria-label="Share" title="Share"><span class="verse-icon-font moonfont icon-share2" aria-hidden="true"></span></a>
                     <a id="note{{this.id}}" onclick="viewNote({{this.id}});"
-                       class="btn btn-outline-select  userBtnFontSize"
-                       style="font-size: {{this.btnSize}}rem">Note
-                    </a>
-
-
-                    <a id="{{this.ID}}" class=" jsEditThisVerse btn btn-outline-select userBtnFontSize HTMLEdit"
-                           style="font-size1: {{this.btnSize}}rem">
-                        </a>
-
-                        <a id="{{this.ID}}delete"
-                           class="deleteThisVerse btn btn-outline-select  userBtnFontSize HTMLDelete"
-                           style="font-size1: {{this.btnSize}}rem">
-                        </a>
-
-
-
+                       class="btn btn-outline-select verse-icon-btn" aria-label="Note" title="Note"><svg class="verse-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h10l4 4v14H5zM15 3v4h4M8 11h8M8 15h8"/></svg></a>
+                    <a id="{{this.ID}}" class="jsEditThisVerse btn btn-outline-select verse-icon-btn"
+                       aria-label="Edit" title="Edit"><svg class="verse-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/></svg></a>
+                    <a id="{{this.ID}}delete" class="deleteThisVerse btn btn-outline-select verse-icon-btn"
+                       aria-label="Delete" title="Delete"><svg class="verse-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 3h4M6 7l1 13h10l1-13M10 11v6M14 11v6"/></svg></a>
                     <a id="select{{this.id}}" onclick="sendFromSelectedVerse({{this.id}});"
-                       class="btn btn-outline-select  userBtnFontSize" style="font-size: {{this.btnSize}}rem">Assign
-                    </a>
+                       class="btn btn-outline-select verse-icon-btn" aria-label="Assign" title="Assign"><svg class="verse-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M19 8v6M16 11h6"/></svg></a>
 
 
                 </p>
