@@ -781,6 +781,7 @@ var printCardProperties = {
 	sourceLabel: 'Cards',
 	sourceCard: 'This card',
 	sourceAll: 'All my cards',
+	sourceTopic: 'Topic: {topic}',
 	selectAll: 'Select all',
 	selectNone: 'Select none',
 	noCards: 'There are no cards in this list.',

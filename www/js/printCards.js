@@ -38,6 +38,7 @@ var printCardConst = {
 var printCardState = {
     source: 'all',
     cardId: null,
+    topic: null,           // {name, verses} when opened from a topic's verse list
     selected: {}
 };
 
@@ -119,7 +120,14 @@ function printCardsMirrorSlot(slot, layout) {
 
 // getVerseById rebuilds the whole verse array on every call; build it once and index into it.
 function printCardsVerse(id) {
-    return allVerses[sortedVerses[parseInt(id)]];
+    id = parseInt(id);
+    var verse = allVerses[sortedVerses[id]];
+    if (!verse && printCardState.topic) {
+        verse = _.find(printCardState.topic.verses, function (topicVerse) {
+            return parseInt(topicVerse.id) === id;
+        });
+    }
+    return verse;
 }
 
 function printCardsBucketIds(source) {
@@ -129,6 +137,8 @@ function printCardsBucketIds(source) {
         ids = [].concat(bucket.daily || [], bucket.frequent || [], bucket.occasional || [], bucket.seldom || []);
     } else if (source === 'card') {
         ids = printCardState.cardId ? [printCardState.cardId] : [];
+    } else if (source === 'topic') {
+        ids = printCardState.topic ? _.map(printCardState.topic.verses, 'id') : [];
     } else {
         ids = bucket[source] || [];
     }
@@ -786,7 +796,25 @@ function printCardsDeliver(pdfBytes, fileName, done) {
 
 function showPrintCards(cardId) {
     printCardState.cardId = cardId ? parseInt(cardId) : null;
+    printCardState.topic = null;
     printCardState.source = printCardState.cardId ? 'card' : 'all';
+    printCardState.selected = {};
+    renderPrintCards();
+    mlShowPage('printCards');
+}
+
+// Opens the print page for every verse in the topic list on screen, in the version shown.
+function showPrintTopic() {
+    var verses = _.cloneDeep(app.chooseVerseList || []);
+    _.forEach(verses, function (verse) {
+        setSecondImage(verse);
+    });
+    printCardState.cardId = null;
+    printCardState.topic = {
+        name: (app.currentSelection && app.currentSelection.list) || '',
+        verses: verses
+    };
+    printCardState.source = 'topic';
     printCardState.selected = {};
     renderPrintCards();
     mlShowPage('printCards');
@@ -794,6 +822,9 @@ function showPrintCards(cardId) {
 
 function printCardsSourceList() {
     var sources = [];
+    if (printCardState.topic) {
+        sources.push({key: 'topic', label: printCardProperties.sourceTopic.replace('{topic}', printCardState.topic.name)});
+    }
     if (printCardState.cardId) {
         sources.push({key: 'card', label: printCardProperties.sourceCard});
     }
