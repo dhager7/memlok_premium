@@ -13,7 +13,7 @@ function latestBuild(features) {
     var lastBuild, currentBuild;
     currentBuild = buildConfig.version;
     lastBuild = _.result(_.find(features, function (feature) {
-        return feature.name === app.os
+        return feature.name === app.os+"-premium"
     }), 'build');
 
     if (lastBuild !== currentBuild && currentBuild !== '10.0.test' ) {
