@@ -809,6 +809,7 @@ function setupChooseTopicPage() {
         var topicList = makeTopicList(inTopics);
         var data = {topics: topicList};
         $('#topic_input').empty().html(template(data));
+        fillSuggestedTopic(inTopics);
     });
     /*	$('#topic_input li > a').click(function () {
 			setTopicTextValue(this);
@@ -867,6 +868,19 @@ function enableReferenceButtons() {
         $('#verse_end_btn').removeAttr('disabled');
         $('#refSaveBtn').removeAttr('disabled');
         $('#title_verse_end_text').removeAttr('disabled');
+    }
+}
+
+// Fills in a topic for a new card, unless the user has already picked or typed another one.
+// app.suggestedTopic is null while an existing card is being edited, so its topic is kept.
+function fillSuggestedTopic(topics) {
+    var topic;
+    if ($('#topicText').val() === app.suggestedTopic) {
+        topic = suggestTopic(app.editVerse, topics);
+        if (topic) {
+            app.suggestedTopic = topic;
+            setTopicTextValue(topic);
+        }
     }
 }
 

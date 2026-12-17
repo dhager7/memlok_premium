@@ -222,7 +222,9 @@ function resetVerseEditForm() {
 
 	$("#verseInput").val('');
 //	$("#manSaysInput").val('');
-	$('#topicText').val(app.userPreferences.lastTopic || "");
+	// The last topic used stands in until one is suggested for the new verse
+	app.suggestedTopic = app.userPreferences.lastTopic || "";
+	$('#topicText').val(app.suggestedTopic);
 	app.selectedImage = 0;
 	$('#previewVerse').empty();
 	resetImagePage();

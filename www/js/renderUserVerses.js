@@ -351,6 +351,7 @@ function setupVerseEditForm(verse) {
 	$("#verseInput").val(verse.scripture);
 	//$("#manSaysInput").val(verse.man_says);
 	$('#topicText').val(verse.topic);
+	app.suggestedTopic = null;
 	app.selectedImage = verse.picture_id;
 
 	$('.jsElCreateCardHeader').hide();
