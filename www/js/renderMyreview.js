@@ -79,10 +79,10 @@ function replaceVerseInBucket(oldIdIn, newIdIn) {
     var bucket = app.userPreferences.verseBucket;
     var oldId = oldIdIn.toString();
     var newId = newIdIn.toString();
-    if (bucket.daily.indexOf(oldId) >= 0 ) {
+    if (bucket.daily && bucket.daily.indexOf(oldId) >= 0 ) {
         let index = bucket.daily.indexOf(oldId);
         bucket.daily[index] = newId;
-    } else if (bucket.frequent && bucket.frequent.indexOf(oldId) >= 0) {
+    } else if (bucket.frequent && bucket.frequent && bucket.frequent.indexOf(oldId) >= 0) {
         let index = bucket.frequent.indexOf(oldId);
         bucket.frequent[index] = newId;
         if (bucket.frequentRandom && bucket.frequentRandom.indexOf(oldId) >= 0) {
@@ -90,14 +90,14 @@ function replaceVerseInBucket(oldIdIn, newIdIn) {
             bucket.frequentRandom[index] = newId;
         }
     } else if (bucket.occasional && bucket.occasional.indexOf(oldId) >= 0) {
-        let index = bucket.occasional.indexOf(newId);
+        let index = bucket.occasional.indexOf(oldId);
         bucket.occasional[index] = newId;
         if (bucket.occasionalRandom && bucket.occasionalRandom.indexOf(oldId) >= 0) {
             let index = bucket.occasionalRandom.indexOf(newId);
             bucket.occasionalRandom[index] = newId;
         }
     }else if (bucket.seldom && bucket.seldom.indexOf(oldId) >= 0) {
-        let index = bucket.seldom.indexOf(newId);
+        let index = bucket.seldom.indexOf(oldId);
         bucket.seldom[index] = newId;
         if (bucket.seldomRandom && bucket.seldomRandom.indexOf(oldId) >= 0) {
             let index = bucket.occasionalRandom.indexOf(newId);
