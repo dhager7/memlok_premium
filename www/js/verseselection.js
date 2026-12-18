@@ -406,6 +406,21 @@ function removeFromTodayRotation(cardId) {
     });
 }
 
+// A review card that is not on this device is skipped for this review only.
+// It stays in the user's buckets, so it comes back once the device has it again.
+function skipMissingReviewCard(cardId) {
+    var cards = [parseInt(cardId), parseInt(cardId).toString()];
+    _.forEach(cards, function (card) {
+        _.remove(mldisplay.reviewVerseFlow, function (n) {
+            return n.id === card;
+        });
+    });
+    memlokServer.action({
+        action: 'missingCard',
+        cardId: parseInt(cardId)
+    });
+}
+
 function removeFromBucket(cardId, bucket) {
     //   bucket = fillOutVerseBucket(app.userPreferences)
     var myArray = ['daily', 'frequent', 'occasional', 'seldom', 'seldomRandom', 'occasionalRandom', 'frequentRandom'];

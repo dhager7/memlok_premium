@@ -79,7 +79,7 @@ var memlokDB = {
             memlokDB.setVerseInfo(verse);
 ///			app.verse = verse;
         } else {
-            memlokServer.removeVerseFromUserLists(parseInt(verseInfo.id))
+            skipMissingReviewCard(parseInt(verseInfo.id));
             mlConsoleLog('verse not available' + JSON.stringify(verseInfo));
             verse = null;
         }

@@ -966,7 +966,7 @@ function getReviewVerses(prefs) {
                 let verseId = parseInt(mldisplay.reviewVerseFlow[versePos].id);
                 app.verse = getVerseById(verseId);
                 while (versePos < mldisplay.reviewVerseFlow.length && !app.verse) {
-                    deleteVerseFromMemory(verseId)
+                    // skip a card that is not on this device; it stays in the review buckets
                     versePos = versePos + 2;
                     verseId = parseInt(mldisplay.reviewVerseFlow[versePos].id);
                     app.verse = getVerseById(parseInt(mldisplay.reviewVerseFlow[versePos].id));
