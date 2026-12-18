@@ -205,7 +205,7 @@ function showReviewVerse(id) {
     var reference = generateReference(verse);
     var version = bibleVersionParen(verse.bible_id);
 
-    if (parseInt(id) < mlConstants.userVersesStartingIndex && !(app.license === null)) {
+    if (parseInt(id) < mlConstants.userVersesStartingIndex && !(app.license === null) && app.online === true) {
         BootstrapDialog.show({
 
                 title: function () {
@@ -251,7 +251,7 @@ function showReviewVerse(id) {
                 draggable: true
             }
         )
-    } else {
+    } else if (app.online === true) {
         BootstrapDialog.show({
 
                 title: function () {
@@ -288,6 +288,34 @@ function showReviewVerse(id) {
             }
         )
     }
+else {
+    BootstrapDialog.show({
+
+            title: function () {
+                var title = $('<div class="container"><div class="row"><div class="col-10">' + "VERSE" + '</div>' +
+                    '<div class="aright moonfont userFontSize icon-cross ui-btn-dialog-medium-size-btn-message" onclick="BootstrapDialog.closeAll();" style=""></div></div></div>');
+                return title;
+            },
+            closable: false,
+            message: reference + version + '\n' + verse.scripture + '\n ', // + id,
+            buttons: [
+
+                {
+                    label: 'CLOSE',
+                    cssClass: ' ui-btn-dialog-small btn-outline-memlok aleft',
+                    action: function (dialogItself) {
+//                    app.verse.id = id;
+
+                        dialogItself.close();
+                    }
+                }
+            ],
+
+
+            draggable: true
+        }
+    )
+}
 
 }
 
