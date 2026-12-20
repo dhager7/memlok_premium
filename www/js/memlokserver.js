@@ -455,13 +455,23 @@ function featureNotAvailable(message) {
         }
     );
 }
+function showGenerateImageWorking(working) {
+    $('#generateImageWorking').toggle(working);
+    $('#generateImageBtn').prop('disabled', working);
+}
+
 function generateImage(){
     let versePrompt = $("#versePrompt").val().trim();
     let reference = generateReference(app.editVerse);
+    if (app.online === true) {
+        showGenerateImageWorking(true);
+    }
     memlokServer.generateImageFromPrompt (reference, versePrompt, function (dataURL) {
-            memlokServer.writeImage(dataURL, 0, generateImageFinish)
+            showGenerateImageWorking(false);
+            confirmSaveGeneratedImage(dataURL);
           },
         () => {
+            showGenerateImageWorking(false);
             alert('error generating image');
         })
 
@@ -488,23 +498,42 @@ function importImageFinish(imageId) {
     });
 }
 
-function generateImageFinish(imageId) {
-    $('#generateImage').collapse("hide");
+// Show the generated image and only import it if the user wants to keep it
+function confirmSaveGeneratedImage(imageData) {
+    var imageSrc = imageData.indexOf('data:') === 0 ? imageData : 'data:image/webp;base64,' + imageData;
+    var message = $('<div class="text-center"></div>');
+    message.append($('<img style="max-width: 100%; max-height: 50vh;">').attr('src', imageSrc));
+    message.append($('<p class="userFontSize mt-2 mb-0"></p>').text(property.saveGeneratedImage));
     BootstrapDialog.show({
         title: 'IMAGE GENERATED',
         closable: false,
-        message: property.imageSaved,
+        message: message,
         buttons: [{
-            label: 'OK',
+            label: 'SAVE',
             cssClass: 'ui-btn-dialog-small btn-outline-memlok aleft',
             action: function (dialogRef) {
                 dialogRef.close();
-                userChooseImage(imageId);
-                viewUserImages(true); //Update the imported images display
+                showGenerateImageWorking(true);
+                memlokServer.writeImage(imageData, 0, generateImageFinish, function () {
+                    showGenerateImageWorking(false);
+                    alert('error saving image');
+                });
+            }
+        }, {
+            label: 'CANCEL',
+            cssClass: 'ui-btn-dialog-small btn-outline-memlok aleft',
+            action: function (dialogRef) {
+                dialogRef.close();
             }
         }],
         draggable: true
     });
+}
+
+function generateImageFinish(imageId) {
+    showGenerateImageWorking(false);
+    userChooseImage(imageId);
+    viewUserImages(true); //Update the imported images display
 }
 
 var memlokServer = {
@@ -552,6 +581,9 @@ var memlokServer = {
                 cache: false,
                 error: function (xhr, ajaxOptions, thrownError) {
                     mlLoading('hide');
+                    if (errorCB) {
+                        errorCB(thrownError);
+                    }
                 },
                 success: function (returnJSON) {
                     mlLoading('hide');
@@ -2931,7 +2963,7 @@ var memlokServer = {
         }
     },
 
-    writeImage: function (dataURL, share, successCB) {
+    writeImage: function (dataURL, share, successCB, errCB) {
         var newImage = {
             share: share,
             image: dataURL,
@@ -2944,7 +2976,9 @@ var memlokServer = {
                 url: this.serverPort + '/image', dataType: "JSON", type: "post", data: newImage, cache: false,
                 error: function (xhr, ajaxOptions, thrownError) {
                     mlLoading('hide');
-                    errCB(xhr);
+                    if (errCB) {
+                        errCB(xhr);
+                    }
                 }, success: function (returnObject) {
 
                     mlLoading('hide');
