@@ -8,8 +8,8 @@ echo $myDate
 cp www/config-template.js config1.js
 sed "s/VERSION/$version/g" config1.js | sed "s/DATE/$myDate/g" > ./www/config.js
 cat www/config.js
-sed "s/memlokp/memlokp/" ./config.xml > ./config.xmll
-cp ./config.xmll ./config.xml
+#sed "s/memlokp/memlokp/" ./config.xml > ./config.xmll
+#cp ./config.xmll ./config.xml
 cordova plugin add cordova-plugin-inappbrowser
 cordova plugin add cordova-plugin-device
 cordova plugin add cordova-plugin-keyboard

@@ -16,11 +16,6 @@ MemLok Bible Scripture Memory
 </author>
     <feature name="http://api.phonegap.com/1.0/device" />
     <platform name="ios">
-        <config-file mode="merge" parent="NSPhotoLibraryUsageDescription" target="*-Info.plist">
-            <string>MemLok accesses your photo library so you can select a photo to use as a visual memory prompt on a custom Bible verse card. For example, you can choose a family or nature photo to help you remember a verse.</string>
-        </config-file>
-    </platform>
-    <platform name="ios">
         <hook src="hooks/after_prepare/ios-prefix-header.js" type="after_prepare" />
         <hook src="hooks/after_prepare/ios-speech-plugin.js" type="after_prepare" />
         <icon src="res/icon/icon-1024.png" />
@@ -37,9 +32,9 @@ MemLok Bible Scripture Memory
         <feature name="StatusBar">
             <param name="ios-package" onload="true" value="CDVStatusBar" />
         </feature>
-        <config-file mode="merge" parent="NSPhotoLibraryUsageDescription" target="*-Info.plist">
+        <edit-config file="*-Info.plist" mode="overwrite" target="NSPhotoLibraryUsageDescription">
             <string>MemLok accesses your photo library so you can select a photo to use as a visual memory prompt on a custom Bible verse card. For example, you can choose a family or nature photo to help you remember a verse.</string>
-        </config-file>
+        </edit-config>
         <edit-config file="*-Info.plist" mode="overwrite" target="NSMicrophoneUsageDescription">
             <string>MemLok uses the microphone when you recite a Bible verse, so it can tell you how many words you missed.</string>
         </edit-config>
