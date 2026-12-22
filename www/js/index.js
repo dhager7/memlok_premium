@@ -4502,6 +4502,10 @@ app = {
             showVerseReview();
         });
 
+        $('#memlok-images').off('shown.bs.collapse').on('shown.bs.collapse', function () {
+            scrollBelowHeader('#showMemLokImages');
+        });
+
         $('.jsViewUserImages').unbind().bind('click', function () {
             app.online = true;
             app.loadUserImages = true;

@@ -4215,6 +4215,11 @@ header {
     top: 20%;
 }
 
+/* Room below VERSE IMAGES so it can scroll up, clear of the fixed CANCEL/NEXT footer */
+#addNewVerseImageContent {
+    padding-bottom: 50vh;
+}
+
 #generateImageBtn {
     font-size: 12px;
     width: 50%;

@@ -77,6 +77,29 @@ function getMemLokImages() {
     } else {
         searchImageFirstWord();
     }
+    showMemLokImagesTop();
+}
+
+// Scrolls the page so the element sits just below the fixed header of the add image page
+function scrollBelowHeader(selector) {
+    var header = $('#addNewVerseImageHeader .ml-nav-header-b6')[0];
+    var headerBottom = header ? Math.max(header.getBoundingClientRect().bottom, 0) : 0;
+    var top = $(selector)[0].getBoundingClientRect().top + window.pageYOffset - headerBottom - 8;
+    $('html, body').stop().animate({scrollTop: top}, 300);
+}
+
+// After a search, brings the first images into view
+function showMemLokImagesTop() {
+    if ($('#memLokImages').children().length === 0) {
+        return;
+    }
+    $('#startWithWord, #containsWord').blur();
+    // Wait for the phone's keyboard to close, or it moves the page again
+    setTimeout(function () {
+        var list = $('#memlok-images')[0];
+        list.scrollTop += $('#memLokImages')[0].getBoundingClientRect().top - list.getBoundingClientRect().top;
+        scrollBelowHeader('#memlok-images');
+    }, 300);
 }
 
 function createImageData(start, end, images, suppliedImages) {
@@ -261,6 +284,14 @@ function chooseOrDeleteImage(id) {
                 label: 'DELETE',
                 action: function (dialogItself) {
                     deleteUserImage(id);
+                    dialogItself.close();
+                },
+                cssClass: 'ui-btn-dialog-small btn-outline-memlok aleft'
+            },
+            {
+                label: 'CANCEL',
+                action: function (dialogItself) {
+                    app.importImage = false;
                     dialogItself.close();
                 },
                 cssClass: 'ui-btn-dialog-small btn-outline-memlok aleft'
