@@ -1,4 +1,5 @@
 #bash
+git pull
 cordova platform remove ios 
 rm -rf plugins
 version=$(grep 'com.agilebuilders.memlokp' config.xml | cut -d '"' -f 6)
