@@ -276,10 +276,10 @@
 
         </div>
 
-            <div class="d-flex justify-content-between w-100">
-                <button class=" btn btn-primary  userFontSize jsCancelNewcard ">CANCEL</button>
-                <button class=" btn btn-primary jsCheckTopic  userFontSize ">NEXT</button>
-            </div>
+        <div class="d-flex justify-content-between w-100">
+            <button class=" btn btn-primary  userFontSize jsCancelNewcard ">CANCEL</button>
+            <button class=" btn btn-primary jsCheckTopic  userFontSize ">NEXT</button>
+        </div>
 
     </div>
 
@@ -490,43 +490,44 @@
     <div class=" userFontSize text-center mb-3 mt-2" style="clear: both; display: block;">
         Verse Hint <span class="userFontSize text-danger font-weight-bold">(only one hint per verse)</span>
     </div>
-     <div class=" ml-2 d-flex flex-row text-center userFontSize">
-              <textarea id="hintInput" style="width: 100%; height: 100%;" class="mr-2 userFontSize form-control form-control-hint "
+    <div class=" ml-2 d-flex flex-row text-center userFontSize">
+              <textarea id="hintInput" style="width: 100%; height: 100%;"
+                        class="mr-2 userFontSize form-control form-control-hint "
                         name="hintInput"
                         placeholder="Enter a hint for this verse (only one hint per verse)..."
               ></textarea>
     </div>
-    <div id="addNewVerseImageContent" class="userEditFontSize   container  " data-role="content">
+    <div>
+        <div id="generateImage" class="px-1  text-center ui-btn-dialog-medium btn-outline-memlok userFontSize  "
+             data-toggle="collapse" data-target="#generateImageCollapse">
+            GENERATE IMAGE
+        </div>
+        <div id="generateImageCollapse" class=" panel-collapse collapse  text-center userFontSize ">
+            <p class="userFontSize centerText mb-2  ">You can modify the words for the prompt.</p>
+            <textarea id="versePrompt" style="width: 100%;" class="mr-2 mt-3 mb-3 form-control form-control-hint"
+                      name="versePrompt"
+                      placeholder="Enter first 5 to 10 words of the verse..."
+            ></textarea>
+
+            <button type="button"
+                    id="generateImageBtn"
+                    class="btn btn-primary userFontSize mb-3"
+                    onclick="generateImage()">
+                Generate Image
+            </button>
+            <div id="generateImageWorking" class="mb-3" style="display: none; clear: both;">
+                <div class="spinner-border" role="status" style="color: #ed7d31;"></div>
+                <div class="userFontSize HTMLGeneratingImage"></div>
+            </div>
+        </div>
+    </div>
+    <div id="addNewVerseImageContent" class="userEditFontSize   container  " style="clear: both; width: 100%;" data-role="content">
         <div class=" h2 text-center">Choose an Image</div>
         <p class="userFontSize centerText mb-2 ">Select an image from your preferred image library.</p>
         <p class="userFontSize centerText mb-2 blue-underlined jsTipsCreatingPics ">Tips for creating great images</p>
 
-        <div id="generateImage" class="px-1  text-center ui-btn-dialog-medium btn-outline-memlok userFontSize  "
-             data-toggle="collapse" data-target="#generateImageCollapse">
-            GENERATE IMAGE
-            </div>
 
-            <div id="generateImageCollapse" class=" panel-collapse collapse  text-center userFontSize ">
-              <textarea id="versePrompt"  style="width: 100%;" class="mr-2 mt-3 mb-3 form-control form-control-hint"
-                        name="versePrompt"
-                        placeholder="Enter first 5 to 10 words of the verse..."
-              ></textarea>
-
-                <button type="button"
-                        id="generateImageBtn"
-                        class="btn btn-primary userFontSize mb-3"
-                        onclick="generateImage()">
-                    Generate Image
-                </button>
-                <div id="generateImageWorking" class="mb-3" style="display: none; clear: both;">
-                    <div class="spinner-border" role="status" style="color: #ed7d31;"></div>
-                    <div class="userFontSize HTMLGeneratingImage"></div>
-                </div>
-            </div>
-
-
-
-          <div id="showUserImages" class="px-1  text-center ui-btn-dialog-medium btn-outline-memlok   jsViewUserImages  "
+        <div id="showUserImages" class="px-1  text-center ui-btn-dialog-medium btn-outline-memlok   jsViewUserImages  "
              data-toggle="collapse" data-target="#userImages">
 
             <span class="HTMLShowUserImages userFontSize "></span><span
@@ -698,12 +699,13 @@
                       onclick="showPictureAssistReview ({{this.id}},{{this.picture_id}},'4')"><span
                               class="moonfont icon-question-circle"></span></span>
 
-                          <span id="{{this.id}}verseAssist4" class="{{this.id}}verseAssist4 d-none  pt-3 pr-2 pl-md-5 pl-lg-5 ml-md-5 ml-lg-5  topicFont "
+                          <span id="{{this.id}}verseAssist4"
+                                class="{{this.id}}verseAssist4 d-none  pt-3 pr-2 pl-md-5 pl-lg-5 ml-md-5 ml-lg-5  topicFont "
                                "><span id="{{this.id}}assistShow4"></span></span>
         {{else}}
-                <span id="{{this.id}}verseAssist4" class=" pt-3 pr-2 pl-md-5 pl-lg-5 ml-md-5 ml-lg-5 ml-3 topicFont "
-                ><span
-                        class=" "></span><span id="{{this.id}}assistShow4"></span></span>
+            <span id="{{this.id}}verseAssist4" class=" pt-3 pr-2 pl-md-5 pl-lg-5 ml-md-5 ml-lg-5 ml-3 topicFont "
+            ><span
+                    class=" "></span><span id="{{this.id}}assistShow4"></span></span>
 
         {{/if}}
         <div class="ml-3">
@@ -739,31 +741,80 @@
                                 <a id="select{{this.id}}add"
                                    onclick="addCardToMemoryList({{this.id}}, '{{reference}}', {{this.bible_id}});"
                                    class="custom-card-reference-text font-weight-bold btn btn-outline-select verse-icon-btn"
-                                   aria-label="Add" title="Add"><svg class="verse-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></a>
+                                   aria-label="Add" title="Add">
+                                    <svg class="verse-icon" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path d="M12 5v14M5 12h14"/>
+                                    </svg>
+                                </a>
                             {{else}}
                                 <a id="select{{this.id}}add"
                                    onclick="addCardToMemoryList({{this.id}}, '{{reference}}', {{this.bible_id}});"
                                    class="btn btn-outline-select verse-icon-btn"
-                                   aria-label="Add" title="Add"><svg class="verse-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></a>
+                                   aria-label="Add" title="Add">
+                                    <svg class="verse-icon" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path d="M12 5v14M5 12h14"/>
+                                    </svg>
+                                </a>
                             {{/if}}
-                            <span id="select1{{this.id}}WaitingIcon" class="d-none verse-status-icon" role="img" aria-label="Waiting" title="Waiting"><svg class="verse-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12M6 21h12"/><path d="M7.5 3v2.5c0 2.3 1.7 3.8 4.5 6.5 2.8-2.7 4.5-4.2 4.5-6.5V3"/><path d="M7.5 21v-2.5c0-2.3 1.7-3.8 4.5-6.5 2.8 2.7 4.5 4.2 4.5 6.5V21"/><path class="verse-status-sand" d="M9 20.5h6l-3-3.5z"/></svg></span>
+                            <span id="select1{{this.id}}WaitingIcon" class="d-none verse-status-icon" role="img"
+                                  aria-label="Waiting" title="Waiting"><svg class="verse-icon" viewBox="0 0 24 24"
+                                                                            aria-hidden="true"><path
+                                    d="M6 3h12M6 21h12"/><path
+                                    d="M7.5 3v2.5c0 2.3 1.7 3.8 4.5 6.5 2.8-2.7 4.5-4.2 4.5-6.5V3"/><path
+                                    d="M7.5 21v-2.5c0-2.3 1.7-3.8 4.5-6.5 2.8 2.7 4.5 4.2 4.5 6.5V21"/><path
+                                    class="verse-status-sand" d="M9 20.5h6l-3-3.5z"/></svg></span>
                         {{else}}
-                            <span class="verse-status-icon" role="img" aria-label="Waiting" title="Waiting"><svg class="verse-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12M6 21h12"/><path d="M7.5 3v2.5c0 2.3 1.7 3.8 4.5 6.5 2.8-2.7 4.5-4.2 4.5-6.5V3"/><path d="M7.5 21v-2.5c0-2.3 1.7-3.8 4.5-6.5 2.8 2.7 4.5 4.2 4.5 6.5V21"/><path class="verse-status-sand" d="M9 20.5h6l-3-3.5z"/></svg></span>
+                            <span class="verse-status-icon" role="img" aria-label="Waiting" title="Waiting"><svg
+                                    class="verse-icon" viewBox="0 0 24 24" aria-hidden="true"><path
+                                    d="M6 3h12M6 21h12"/><path
+                                    d="M7.5 3v2.5c0 2.3 1.7 3.8 4.5 6.5 2.8-2.7 4.5-4.2 4.5-6.5V3"/><path
+                                    d="M7.5 21v-2.5c0-2.3 1.7-3.8 4.5-6.5 2.8 2.7 4.5 4.2 4.5 6.5V21"/><path
+                                    class="verse-status-sand" d="M9 20.5h6l-3-3.5z"/></svg></span>
                         {{/if}}
-                        <span id='select1{{this.id}}Review' class="d-none verse-status-icon" role="img" aria-label="Reviewing" title="Reviewing"><svg class="verse-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="2.5" width="12" height="15" rx="2"/><rect class="verse-status-front" x="4" y="6.5" width="12" height="15" rx="2"/><path d="M7 14.5l2.5 2.5 4.5-5"/></svg></span>
+                        <span id='select1{{this.id}}Review' class="d-none verse-status-icon" role="img"
+                              aria-label="Reviewing" title="Reviewing"><svg class="verse-icon" viewBox="0 0 24 24"
+                                                                            aria-hidden="true"><rect x="8" y="2.5"
+                                                                                                     width="12"
+                                                                                                     height="15"
+                                                                                                     rx="2"/><rect
+                                class="verse-status-front" x="4" y="6.5" width="12" height="15" rx="2"/><path
+                                d="M7 14.5l2.5 2.5 4.5-5"/></svg></span>
                     {{else}}
-                        <span id='select1{{this.id}}Review' class="verse-status-icon" role="img" aria-label="Reviewing" title="Reviewing"><svg class="verse-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="2.5" width="12" height="15" rx="2"/><rect class="verse-status-front" x="4" y="6.5" width="12" height="15" rx="2"/><path d="M7 14.5l2.5 2.5 4.5-5"/></svg></span>
+                        <span id='select1{{this.id}}Review' class="verse-status-icon" role="img" aria-label="Reviewing"
+                              title="Reviewing"><svg class="verse-icon" viewBox="0 0 24 24" aria-hidden="true"><rect
+                                x="8" y="2.5" width="12" height="15" rx="2"/><rect class="verse-status-front" x="4"
+                                                                                   y="6.5" width="12" height="15"
+                                                                                   rx="2"/><path
+                                d="M7 14.5l2.5 2.5 4.5-5"/></svg></span>
                     {{/if}}
                     <a id="select{{this.id}}" onclick="shareWithFriends({{this.id}});"
-                       class="btn btn-outline-select verse-icon-btn" aria-label="Share" title="Share"><span class="verse-icon-font moonfont icon-share2" aria-hidden="true"></span></a>
+                       class="btn btn-outline-select verse-icon-btn" aria-label="Share" title="Share"><span
+                            class="verse-icon-font moonfont icon-share2" aria-hidden="true"></span></a>
                     <a id="note{{this.id}}" onclick="viewNote({{this.id}});"
-                       class="btn btn-outline-select verse-icon-btn" aria-label="Note" title="Note"><svg class="verse-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h10l4 4v14H5zM15 3v4h4M8 11h8M8 15h8"/></svg></a>
+                       class="btn btn-outline-select verse-icon-btn" aria-label="Note" title="Note">
+                        <svg class="verse-icon" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M5 3h10l4 4v14H5zM15 3v4h4M8 11h8M8 15h8"/>
+                        </svg>
+                    </a>
                     <a id="{{this.ID}}" class="jsEditThisVerse btn btn-outline-select verse-icon-btn"
-                       aria-label="Edit" title="Edit"><svg class="verse-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/></svg></a>
+                       aria-label="Edit" title="Edit">
+                        <svg class="verse-icon" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/>
+                        </svg>
+                    </a>
                     <a id="{{this.ID}}delete" class="deleteThisVerse btn btn-outline-select verse-icon-btn"
-                       aria-label="Delete" title="Delete"><svg class="verse-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 3h4M6 7l1 13h10l1-13M10 11v6M14 11v6"/></svg></a>
+                       aria-label="Delete" title="Delete">
+                        <svg class="verse-icon" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M4 7h16M10 3h4M6 7l1 13h10l1-13M10 11v6M14 11v6"/>
+                        </svg>
+                    </a>
                     <a id="select{{this.id}}" onclick="sendFromSelectedVerse({{this.id}});"
-                       class="btn btn-outline-select verse-icon-btn" aria-label="Assign" title="Assign"><svg class="verse-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M19 8v6M16 11h6"/></svg></a>
+                       class="btn btn-outline-select verse-icon-btn" aria-label="Assign" title="Assign">
+                        <svg class="verse-icon" viewBox="0 0 24 24" aria-hidden="true">
+                            <circle cx="9" cy="8" r="4"/>
+                            <path d="M2 21c0-4 3-6 7-6s7 2 7 6M19 8v6M16 11h6"/>
+                        </svg>
+                    </a>
 
 
                 </p>
@@ -771,7 +822,7 @@
 
             </div>
         </div>
-            </div>
+        </div>
     {{/verses}}
 </script>
 <section id="sendMemlokVersePage" data-role="page" class="userFontSize ui-page-theme-b">
@@ -1190,14 +1241,14 @@
         {{/if}}
 
         {{#unless coloring}}
-        <div class="form-group">
-            <label for="printCardsSize" class="font-weight-bold">{{text.sizeLabel}}</label>
-            <select id="printCardsSize" class="form-control jsPrintCardsSize">
-                {{#each sizes}}
-                    <option value="{{key}}" {{#if selected}}selected{{/if}}>{{label}}</option>
-                {{/each}}
-            </select>
-        </div>
+            <div class="form-group">
+                <label for="printCardsSize" class="font-weight-bold">{{text.sizeLabel}}</label>
+                <select id="printCardsSize" class="form-control jsPrintCardsSize">
+                    {{#each sizes}}
+                        <option value="{{key}}" {{#if selected}}selected{{/if}}>{{label}}</option>
+                    {{/each}}
+                </select>
+            </div>
         {{/unless}}
 
         <div class="form-group">
@@ -1209,16 +1260,17 @@
         </div>
 
         {{#unless coloring}}
-        <div class="form-check mb-3">
-            <input class="form-check-input jsPrintCardsCropMarks" type="checkbox" id="printCardsCropMarks"
-                   {{#if cropMarks}}checked{{/if}}>
-            <label class="form-check-label" for="printCardsCropMarks">{{text.cropMarks}}</label>
-        </div>
+            <div class="form-check mb-3">
+                <input class="form-check-input jsPrintCardsCropMarks" type="checkbox" id="printCardsCropMarks"
+                       {{#if cropMarks}}checked{{/if}}>
+                <label class="form-check-label" for="printCardsCropMarks">{{text.cropMarks}}</label>
+            </div>
         {{/unless}}
 
         <p class="jsElPrintCardsSummary font-weight-bold"></p>
         <div class="text-center mb-3">
-            <button type="button" class="btn btn-outline-memlok ui-btn-border px-4 jsPrintCardsCreate">{{text.create}}</button>
+            <button type="button"
+                    class="btn btn-outline-memlok ui-btn-border px-4 jsPrintCardsCreate">{{text.create}}</button>
         </div>
         <p class="small font-italic">{{#if coloring}}{{text.coloringTip}}{{else}}{{text.duplexTip}}{{/if}}</p>
     </div>
@@ -1859,11 +1911,13 @@
              onclick="appDisplayHints(event, 1); showPictureAssistReview ({{this.id}},{{this.picture_id}},'1')"><span
                      class="  moonfont icon-question-circle"></span></div>
 
-                 <div id="{{this.id}}verseAssist1" class="{{this.id}}verseAssist1 d-none pt-3 pr-2 pl-md-5 pl-lg-5 ml-md-5 ml-lg-5 ml-3 topicFont "
+                 <div id="{{this.id}}verseAssist1"
+                      class="{{this.id}}verseAssist1 d-none pt-3 pr-2 pl-md-5 pl-lg-5 ml-md-5 ml-lg-5 ml-3 topicFont "
                       onclick=" hidePictureAssistReview ({{this.id}},'1')"><span class=" moonfont icon-circle-minus"
-                         ></span><span id="{{this.id}}assistShow1"></span></div>
+                 ></span><span id="{{this.id}}assistShow1"></span></div>
             {{else}}
-                <div id="{{this.id}}verseAssist1" class=" {{this.id}}verseAssist1 pt-3 pr-2 pl-md-5 pl-lg-5 ml-md-5 ml-lg-5 ml-3 topicFont "
+                <div id="{{this.id}}verseAssist1"
+                     class=" {{this.id}}verseAssist1 pt-3 pr-2 pl-md-5 pl-lg-5 ml-md-5 ml-lg-5 ml-3 topicFont "
                 ><span
                         class=" "></span><span id="{{this.id}}assistShow1"></span></div>
 
@@ -1934,7 +1988,8 @@
 
                 <div class="d-flex">
                     <div class="pr-3">
-                        <span class="card-display-font moonfont icon-printer" onClick="showPrintCards({{this.id}}, printCardsShownImage({{this.id}}, true))"></span>
+                        <span class="card-display-font moonfont icon-printer"
+                              onClick="showPrintCards({{this.id}}, printCardsShownImage({{this.id}}, true))"></span>
                     </div>
                     <div class="   jsShareWithFriends">
                         <span class="card-display-font moonfont icon-share2" onClick="shareWithFriends()"></span>
@@ -1948,63 +2003,65 @@
 <script id="card-image-preview-template" type="text/x-handlebars-template">
     <!--<div class="text-center">{{verseId}}</div>-->
     <div id="previewCard" class=" card-background">
-        <div class="d-flex flex-row justify-content-between review-actions">
-            {{#if this.hint }}
-            <div id="verseAssistIcon" class=" {{this.id}}exp1a pt-3 pr-2 pl-md-5 pl-lg-5 ml-md-5 ml-lg-5 ml-3 topicFont "
+    <div class="d-flex flex-row justify-content-between review-actions">
+        {{#if this.hint }}
+            <div id="verseAssistIcon"
+                 class=" {{this.id}}exp1a pt-3 pr-2 pl-md-5 pl-lg-5 ml-md-5 ml-lg-5 ml-3 topicFont "
                  onclick="appDisplayHints(event, 1); showPictureAssistReview ({{this.id}},{{this.picture_id}},'1a')"><span
                     class=" moonfont icon-question-circle"></span></div>
-            <div id="{{this.id}}verseAssist1a" class=" {{this.id}}verseAssist1a d-none pt-3 pr-2 pl-md-5 pl-lg-5 ml-md-5 ml-lg-5 ml-3 topicFont "
+            <div id="{{this.id}}verseAssist1a"
+                 class=" {{this.id}}verseAssist1a d-none pt-3 pr-2 pl-md-5 pl-lg-5 ml-md-5 ml-lg-5 ml-3 topicFont "
                  onclick=" hidePictureAssistPreview ({{this.id}}, '1a')"><span
                     class=" moonfont icon-circle-minus"></span><span id="{{this.id}}assistShow1a"></span></div>
-            {{else}}
-                <div id="{{this.id}}verseAssist1a" class="  pt-3 pr-2 pl-md-5 pl-lg-5 ml-md-5 ml-lg-5 ml-3 topicFont "
-                    <span></span>
-                </div>
-            {{/if}}
-            <div class="col-2  d-flex ">
-                <div id="verseSpeak" class=" pt-3  topicFont ">
+        {{else}}
+            <div id="{{this.id}}verseAssist1a" class="  pt-3 pr-2 pl-md-5 pl-lg-5 ml-md-5 ml-lg-5 ml-3 topicFont "
+            <span></span>
+        </div>
+        {{/if}}
+        <div class="col-2  d-flex ">
+            <div id="verseSpeak" class=" pt-3  topicFont ">
                         <span id="startSpeaking" class="floatTop moonfont icon-volume-high"
                               onclick="speakVerse ('{{this.id}}');"></span>
-                    <span id="stopSpeaking" class="floatTop moonfont icon-stop" onclick="stopSpeaking ();"></span>
-                </div>
+                <span id="stopSpeaking" class="floatTop moonfont icon-stop" onclick="stopSpeaking ();"></span>
             </div>
         </div>
-        <div class="container">
-            <div class="topicFont image-container">
-                <div>
-                    <img class=" elImage1 verseImageLayout " src="{{imageSrc}}"/>
-                </div>
-                <div>
-                    <img class=" elImage2 ml-hidden verseImageLayout " src="{{imageSrc2}}"/>
-                </div>
+    </div>
+    <div class="container">
+        <div class="topicFont image-container">
+            <div>
+                <img class=" elImage1 verseImageLayout " src="{{imageSrc}}"/>
             </div>
-            <div class="hint-center  ">
-                <p class=" elManSays w-75 manSaysGroup  userFontSize  text-center reviewText pr-5 ">
-                </p>
+            <div>
+                <img class=" elImage2 ml-hidden verseImageLayout " src="{{imageSrc2}}"/>
             </div>
+        </div>
+        <div class="hint-center  ">
+            <p class=" elManSays w-75 manSaysGroup  userFontSize  text-center reviewText pr-5 ">
+            </p>
+        </div>
 
-        </div>
-        <div class="container card-icon-position-review">
+    </div>
+    <div class="container card-icon-position-review">
 
 			<span class="w-25 d-flex hint-margin justify-content-center ui-btn-text-page ui-btn-border"
                   onclick="jsDisplayPreviewHints(event, app.hints);">
 				HINT
 			</span>
 
-            <div class="d-flex flex-row justify-content-between review-actions">
-                <div>
-                    <span class="card-display-font  moonfont icon-game"></span>
-                </div>
+        <div class="d-flex flex-row justify-content-between review-actions">
+            <div>
+                <span class="card-display-font  moonfont icon-game"></span>
+            </div>
 
-                <div>
-                    <div class=" card-number   ">1</div>
-                </div>
+            <div>
+                <div class=" card-number   ">1</div>
+            </div>
 
-                <div>
-                    <span class="card-display-font moonfont icon-share2"></span>
-                </div>
+            <div>
+                <span class="card-display-font moonfont icon-share2"></span>
             </div>
         </div>
+    </div>
     </div>
 
 </script>
@@ -2532,7 +2589,8 @@
 
     <div class="container pt-3">
         <div class="px-5 text-center font-weight-bold">
-            If this is your first time opening MemLok, you must press the button "Create Account" not "Sign in". (Even if you just purchased.)
+            If this is your first time opening MemLok, you must press the button "Create Account" not "Sign in". (Even
+            if you just purchased.)
 
         </div>
 
@@ -2543,7 +2601,7 @@
     </div>
     <div class="container pt-3">
         <div class="px-5 text-center font-weight-bold">
-           Tap the button below to Sign In to your account.
+            Tap the button below to Sign In to your account.
         </div>
         <div class="w-50 hint-margin  text-center ui-btn-normal ui-btn-border" onclick="jsLogin();">
             SIGN IN
@@ -2963,7 +3021,7 @@
             <div>
                 <div class="pl-1  ">
                     <span class=" nav-header-img pr-2"><img class=" nav-header-img " src="assets/print.png"
-                                                           onclick="showPrintTopic();"></span>
+                                                            onclick="showPrintTopic();"></span>
                     <span class=" nav-header-img "><img class=" jsQuestion nav-header-img " src="assets/question2.png"></span>
                 </div>
             </div>
@@ -3072,7 +3130,8 @@
 
         <a class="menu-level-0 userFontSize jsShowSidebar" onclick="stopEvent();">My Memory Cards</a>
         <a class="menu-level-1 userFontSize  jsMyReviewVerses" tabindex="0">Card Deck</a>
-        <a class="menu-level-1 userFontSize HTMLPrintCardsMenu" onclick="closeNav(); showPrintCards();" tabindex="0"></a>
+        <a class="menu-level-1 userFontSize HTMLPrintCardsMenu" onclick="closeNav(); showPrintCards();"
+           tabindex="0"></a>
         <a class="menu-level-1 userFontSize  " onclick="showSeldomVerses(); $('#flipcard').removeClass();
 	$('#flipcard').addClass('btn-header');" tabindex="0">Review Seldom Verses</a>
         <a class="menu-level-1 userFontSize jsElLicensed jsElOffline jsElOnline waitingListMenu  "
@@ -3116,7 +3175,8 @@
 
         <a class="menu-level-0 userFontSize jsShowSidebar" onclick="stopEvent();">My Memory Cards</a>
         <a class="menu-level-1 userFontSize  jsMyReviewVerses" tabindex="0">Card Deck</a>
-        <a class="menu-level-1 userFontSize HTMLPrintCardsMenu" onclick="closeNav(); showPrintCards();" tabindex="0"></a>
+        <a class="menu-level-1 userFontSize HTMLPrintCardsMenu" onclick="closeNav(); showPrintCards();"
+           tabindex="0"></a>
         <a class="menu-level-1 userFontSize " onclick="showSeldomVerses(); $('#flipcard').removeClass();
 	$('#flipcard').addClass('btn-header');" tabindex="0">Review Seldom Verses</a>
         <a class="menu-level-1 userFontSize jsElLicensed waitingListMenu jsElOffline jsElOnline jsWaitingList "
@@ -4009,7 +4069,7 @@
                          onclick="renderContext(event, {{this.id}});">
                         <img src="assets/bible.png" height="35" width="35">
                     </div>
-                   <div class="jsElAndroidContext col-4 text-center flex-fill " style="z-index: 400"
+                    <div class="jsElAndroidContext col-4 text-center flex-fill " style="z-index: 400"
                          onclick="sendFromSelectedVerse({{this.id}});">
                         <img src="assets/assignicon.png" height="35" width="35">
                     </div>
@@ -4025,53 +4085,54 @@
                 {{else}}
                     <div class="bold-line textVerseAlignment">{{reference}} ({{version}})</div>
                 {{/if}}
-                <div class="userFontSize    topicFont" </div>
-                    <div class="textVerseAlignment" onclick="setupFirstLetter();renderCardFirstLetter();">{{this.scripture}}
+                <div class="userFontSize    topicFont"
+            </div>
+            <div class="textVerseAlignment" onclick="setupFirstLetter();renderCardFirstLetter();">{{this.scripture}}
 
-                    </div>
-                    {{#if this.custom}}
-                        <div class="centerText custom-card-reference-text font-weight-bold"> {{reference}}</div>
+            </div>
+            {{#if this.custom}}
+                <div class="centerText custom-card-reference-text font-weight-bold"> {{reference}}</div>
 
-                    {{else}}
+            {{else}}
 
-                        <div class="centerText">{{reference}}</div>
-
-
-                    {{/if}}
+                <div class="centerText">{{reference}}</div>
 
 
-                    <div class="userFontSize pt-2 centerText bold-line">
-                        Topic Collection
-                    </div>
-                    <div class="userFontSize centerText currentTopic medium-line" id="topic">
-                        {{this.topic}}
-                    </div>
-                    <div class="ml-center-all pt-2">
-                        <div class="userFontSize centerText bold-line">
-                            My Notes
-                        </div>
-                        <form id="personalNoteForm">
+            {{/if}}
+
+
+            <div class="userFontSize pt-2 centerText bold-line">
+                Topic Collection
+            </div>
+            <div class="userFontSize centerText currentTopic medium-line" id="topic">
+                {{this.topic}}
+            </div>
+            <div class="ml-center-all pt-2">
+                <div class="userFontSize centerText bold-line">
+                    My Notes
+                </div>
+                <form id="personalNoteForm">
                         <textarea id="personalNote" onfocus="noteFocus();" onblur="noteBlur();"
                                   placeholder="Tap here to create a note." class="jsElOnline jsUserNote user-text-box">
                             {{this.note}}
                         </textarea>
 
-                        </form>
-                    </div>
-                </div>
-
+                </form>
             </div>
-
         </div>
-        <div class="  card-icon-position-verse">
+
+    </div>
+
+    </div>
+    <div class="  card-icon-position-verse">
 
 
-            <div class="text-center pb-2">
-                <span class=" jsElCardNumber card-number "></span>
-            </div>
-
-
+        <div class="text-center pb-2">
+            <span class=" jsElCardNumber card-number "></span>
         </div>
+
+
+    </div>
     </div>
 
 
@@ -4217,7 +4278,7 @@
 
     <div id="showPhrases-header"></div>
     <div class="game-margin">
-        <div id="sound1"  >
+        <div id="sound1">
             <span class="jsElSoundOff icomoonfont float-right pr-4 jsSoundOn">&#xea27;</span>
             <span class="jsElSoundOn icomoonfont float-right pr-4 jsSoundOff">&#xea2a;</span>
             <span class="jsElSoundOff icomoonfont float-right pr-4 jsSoundOn">&#xee74;</span>
@@ -4260,12 +4321,12 @@
     <div id="fillInBlanks-header"></div>
 
     <div class=" userFontSize jsGameDiv container game-margin ">
-        <div id="sound2"  >
+        <div id="sound2">
             <span class="jsElSoundOff icomoonfont float-right pr-4 jsSoundOn">&#xea27;</span>
             <span class="jsElSoundOn icomoonfont float-right pr-4 jsSoundOff">&#xea2a;</span>
             <span class="jsElSoundOff icomoonfont float-right pr-4 jsSoundOn">&#xee74;</span>
             <span class="jsElSoundOn icomoonfont float-right pr-4 jsSoundOFF">&#xee75;</span>
-         </div>
+        </div>
         <div>
             <div id="gameImage1" class="pt-5">
             </div>
@@ -4297,7 +4358,7 @@
 <section id="games" data-role="page" class="userFontSize ui-page-theme-b">
     <div id="games-header"></div>
     <div class="game-margin">
-        <div id="sound3"  >
+        <div id="sound3">
             <span class="jsElSoundOff icomoonfont float-right pr-4 jsSoundOn">&#xea27;</span>
             <span class="jsElSoundOn icomoonfont float-right pr-4 jsSoundOff">&#xea2a;</span>
             <span class="jsElSoundOff icomoonfont float-right pr-4 jsSoundOn">&#xee74;</span>
@@ -4562,8 +4623,9 @@
                     onclick="showPictureAssistReview ({{this.id}},{{this.picture_id}},'2')"><span
                             class="{{this.id}}verseAssist2 moonfont icon-question-circle"></span></div>
                 {{/if}}
-                <div id="{{this.id}}verseAssist2" class=" {{this.id}}verseAssist2 d-none pt-3 pr-2 pl-md-5 pl-lg-5 ml-md-5 ml-lg-5 ml-3 topicFont "
-                     ></span><span id="{{this.id}}assistShow2"></span></div>
+                <div id="{{this.id}}verseAssist2"
+                     class=" {{this.id}}verseAssist2 d-none pt-3 pr-2 pl-md-5 pl-lg-5 ml-md-5 ml-lg-5 ml-3 topicFont "
+                ></span><span id="{{this.id}}assistShow2"></span></div>
 
             {{else}}
                 <span class="moonfont"></span>
@@ -4599,16 +4661,30 @@
                         {{#if this.isNotInReview }}
                             <a id="select{{this.id}}Waiting" onclick="{{myActionWaiting}}"
                                class="btn btn-outline-select verse-icon-btn"
-                               aria-label="Add" title="Add"><svg class="verse-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></a>
+                               aria-label="Add" title="Add">
+                                <svg class="verse-icon" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M12 5v14M5 12h14"/>
+                                </svg>
+                            </a>
                         {{/if}}
                         <a id="buttonDeleteWaiting{{this.id}}" onclick="{{myActionDeleteWaiting}}"
                            class="btn btn-outline-select verse-icon-btn"
-                           aria-label="Remove" title="Remove"><svg class="verse-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 3h4M6 7l1 13h10l1-13M10 11v6M14 11v6"/></svg></a>
+                           aria-label="Remove" title="Remove">
+                            <svg class="verse-icon" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M4 7h16M10 3h4M6 7l1 13h10l1-13M10 11v6M14 11v6"/>
+                            </svg>
+                        </a>
                         <a id="select{{this.id}}" onclick="shareWithFriends({{this.id}});"
-                           class="btn btn-outline-select verse-icon-btn" aria-label="Share" title="Share"><span class="verse-icon-font moonfont icon-share2" aria-hidden="true"></span></a>
+                           class="btn btn-outline-select verse-icon-btn" aria-label="Share" title="Share"><span
+                                class="verse-icon-font moonfont icon-share2" aria-hidden="true"></span></a>
                         {{#if this.unassigned }}
                             <a id="select{{this.id}}" onclick="removeAssignedVerse({{this.id}});"
-                               class="btn btn-outline-select verse-icon-btn" aria-label="Unassign" title="Unassign"><svg class="verse-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M16 11h6"/></svg></a>
+                               class="btn btn-outline-select verse-icon-btn" aria-label="Unassign" title="Unassign">
+                                <svg class="verse-icon" viewBox="0 0 24 24" aria-hidden="true">
+                                    <circle cx="9" cy="8" r="4"/>
+                                    <path d="M2 21c0-4 3-6 7-6s7 2 7 6M16 11h6"/>
+                                </svg>
+                            </a>
                         {{/if}}
                     </div>
 
@@ -4822,7 +4898,7 @@
              onclick="hideImage1({{this.id}});showPictureAssistReview ({{this.id}},{{this.picture_id}}, '3')"><span
                      class="{{this.id}}verseAssist3 moonfont icon-question-circle"></span></div>
              <div id="{{this.id}}verseAssist3" class="{{this.id}}verseAssist3 d-none  ml-3 topicFont "
-                   "><span id="{{this.id}}assistShow3"></span></div>
+             "><span id="{{this.id}}assistShow3"></span></div>
             {{else}}
                 onclick="showPictureAssistReview ({{this.id}},{{this.picture_id}},'3')"><span
                         class="{{this.id}}verseAssist3 moonfont icon-question-circle"></span></div>
@@ -4835,9 +4911,9 @@
 
         <div class="userFontSize verseBox">
 
-            <img id= {{this.id}}img1 class="selectImageChoose selectImageChooseHeight" style="height: {{this.height}}; "
+            <img id={{this.id}}img1 class="selectImageChoose selectImageChooseHeight" style="height: {{this.height}}; "
                  onclick="hideImage1({{this.id}})" src="{{reviewImageSrc}}"/>
-            <img id= {{this.id}}img2 class="d-none selectImageChoose selectImageChooseHeight"
+            <img id={{this.id}}img2 class="d-none selectImageChoose selectImageChooseHeight"
                  onclick="hideImage2({{this.id}})" src="{{reviewImageSrc2}}"/>
 
             <p data-verse-select class=" verse userFontSize ">{{this.scripture}} </p>
@@ -4912,14 +4988,27 @@
                             <a id="select{{this.id}}add"
                                onclick="addCardToMemoryList({{this.id}}, '{{reference}}', {{this.bible_id}});"
                                class="custom-card-reference-text font-weight-bold btn btn-outline-select verse-icon-btn"
-                               aria-label="Add" title="Add"><svg class="verse-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></a>
+                               aria-label="Add" title="Add">
+                                <svg class="verse-icon" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M12 5v14M5 12h14"/>
+                                </svg>
+                            </a>
                         {{else}}
                             <a id="select{{this.id}}add"
                                onclick="addCardToMemoryList({{this.id}}, '{{reference}}', {{this.bible_id}});"
                                class="btn btn-outline-select verse-icon-btn"
-                               aria-label="Add" title="Add"><svg class="verse-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></a>
+                               aria-label="Add" title="Add">
+                                <svg class="verse-icon" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M12 5v14M5 12h14"/>
+                                </svg>
+                            </a>
                         {{/if}}
-                        <span id="select1{{this.id}}WaitingIcon" class="d-none verse-status-icon" role="img" aria-label="Waiting" title="Waiting"><svg class="verse-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12M6 21h12"/><path d="M7.5 3v2.5c0 2.3 1.7 3.8 4.5 6.5 2.8-2.7 4.5-4.2 4.5-6.5V3"/><path d="M7.5 21v-2.5c0-2.3 1.7-3.8 4.5-6.5 2.8 2.7 4.5 4.2 4.5 6.5V21"/><path class="verse-status-sand" d="M9 20.5h6l-3-3.5z"/></svg></span>
+                        <span id="select1{{this.id}}WaitingIcon" class="d-none verse-status-icon" role="img"
+                              aria-label="Waiting" title="Waiting"><svg class="verse-icon" viewBox="0 0 24 24"
+                                                                        aria-hidden="true"><path d="M6 3h12M6 21h12"/><path
+                                d="M7.5 3v2.5c0 2.3 1.7 3.8 4.5 6.5 2.8-2.7 4.5-4.2 4.5-6.5V3"/><path
+                                d="M7.5 21v-2.5c0-2.3 1.7-3.8 4.5-6.5 2.8 2.7 4.5 4.2 4.5 6.5V21"/><path
+                                class="verse-status-sand" d="M9 20.5h6l-3-3.5z"/></svg></span>
                     {{/if}}
 
                     {{#if this.isNotFree }}
@@ -4927,24 +5016,46 @@
 
                             {{#if this.isNotInWaiting}}
                             {{else}}
-                                <span class="verse-status-icon" role="img" aria-label="Waiting" title="Waiting"><svg class="verse-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12M6 21h12"/><path d="M7.5 3v2.5c0 2.3 1.7 3.8 4.5 6.5 2.8-2.7 4.5-4.2 4.5-6.5V3"/><path d="M7.5 21v-2.5c0-2.3 1.7-3.8 4.5-6.5 2.8 2.7 4.5 4.2 4.5 6.5V21"/><path class="verse-status-sand" d="M9 20.5h6l-3-3.5z"/></svg></span>
+                                <span class="verse-status-icon" role="img" aria-label="Waiting" title="Waiting"><svg
+                                        class="verse-icon" viewBox="0 0 24 24" aria-hidden="true"><path
+                                        d="M6 3h12M6 21h12"/><path
+                                        d="M7.5 3v2.5c0 2.3 1.7 3.8 4.5 6.5 2.8-2.7 4.5-4.2 4.5-6.5V3"/><path
+                                        d="M7.5 21v-2.5c0-2.3 1.7-3.8 4.5-6.5 2.8 2.7 4.5 4.2 4.5 6.5V21"/><path
+                                        class="verse-status-sand" d="M9 20.5h6l-3-3.5z"/></svg></span>
                             {{/if}}
 
                         {{/if}}
                     {{/if}}
-                    <span id='select1{{this.id}}Review' class="d-none verse-status-icon" role="img" aria-label="Reviewing" title="Reviewing"><svg class="verse-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="2.5" width="12" height="15" rx="2"/><rect class="verse-status-front" x="4" y="6.5" width="12" height="15" rx="2"/><path d="M7 14.5l2.5 2.5 4.5-5"/></svg></span>
+                    <span id='select1{{this.id}}Review' class="d-none verse-status-icon" role="img"
+                          aria-label="Reviewing" title="Reviewing"><svg class="verse-icon" viewBox="0 0 24 24"
+                                                                        aria-hidden="true"><rect x="8" y="2.5"
+                                                                                                 width="12" height="15"
+                                                                                                 rx="2"/><rect
+                            class="verse-status-front" x="4" y="6.5" width="12" height="15" rx="2"/><path
+                            d="M7 14.5l2.5 2.5 4.5-5"/></svg></span>
 
                 {{else}}
-                    <span class="verse-status-icon" role="img" aria-label="Reviewing" title="Reviewing"><svg class="verse-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="2.5" width="12" height="15" rx="2"/><rect class="verse-status-front" x="4" y="6.5" width="12" height="15" rx="2"/><path d="M7 14.5l2.5 2.5 4.5-5"/></svg></span>
+                    <span class="verse-status-icon" role="img" aria-label="Reviewing" title="Reviewing"><svg
+                            class="verse-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="2.5" width="12"
+                                                                                            height="15" rx="2"/><rect
+                            class="verse-status-front" x="4" y="6.5" width="12" height="15" rx="2"/><path
+                            d="M7 14.5l2.5 2.5 4.5-5"/></svg></span>
                 {{/if}}
                 <a id="select{{this.id}}" onclick="shareWithFriends({{this.id}});"
-                   class="btn btn-outline-select verse-icon-btn" aria-label="Share" title="Share"><span class="verse-icon-font moonfont icon-share2" aria-hidden="true"></span></a>
+                   class="btn btn-outline-select verse-icon-btn" aria-label="Share" title="Share"><span
+                        class="verse-icon-font moonfont icon-share2" aria-hidden="true"></span></a>
 
-                <a id="print{{this.id}}" onclick="showPrintCards({{this.id}}, printCardsShownImage({{this.id}}));" class="btn btn-outline-select verse-icon-btn"
-                   aria-label="Print" title="Print"><span class="verse-icon-font moonfont icon-printer" aria-hidden="true"></span></a>
+                <a id="print{{this.id}}" onclick="showPrintCards({{this.id}}, printCardsShownImage({{this.id}}));"
+                   class="btn btn-outline-select verse-icon-btn"
+                   aria-label="Print" title="Print"><span class="verse-icon-font moonfont icon-printer"
+                                                          aria-hidden="true"></span></a>
 
                 <a id="note{{this.id}}" onclick="viewNote({{this.id}});" class="btn btn-outline-select verse-icon-btn"
-                   aria-label="Note" title="Note"><svg class="verse-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h10l4 4v14H5zM15 3v4h4M8 11h8M8 15h8"/></svg></a>
+                   aria-label="Note" title="Note">
+                    <svg class="verse-icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M5 3h10l4 4v14H5zM15 3v4h4M8 11h8M8 15h8"/>
+                    </svg>
+                </a>
 
 
                 {{#if this.isNotFree }}
@@ -4952,20 +5063,38 @@
 
                     <a id="_{{this.ID}}"
                        class="btn btn-outline-select verse-icon-btn jsElEditMode jsElNoVerses jsEditThisVerseCore"
-                       aria-label="Edit" title="Edit"><svg class="verse-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/></svg></a>
+                       aria-label="Edit" title="Edit">
+                        <svg class="verse-icon" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/>
+                        </svg>
+                    </a>
                     {{#if this.revert }}
                         <a id="__{{this.ID}}"
                            class="btn btn-outline-select verse-icon-btn jsElEditMode jsElNoVerses jsRevertThisVerseCore"
-                           aria-label="Revert" title="Revert"><svg class="verse-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3"/></svg></a>
+                           aria-label="Revert" title="Revert">
+                            <svg class="verse-icon" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M9 14L4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3"/>
+                            </svg>
+                        </a>
                     {{/if}}
                 {{/if}}
                 {{#if this.unassigned }}
 
                     <a id="select{{this.id}}" onclick="removeAssignedVerse({{this.id}});"
-                       class="btn btn-outline-select verse-icon-btn" aria-label="Unassign" title="Unassign"><svg class="verse-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M16 11h6"/></svg></a>
+                       class="btn btn-outline-select verse-icon-btn" aria-label="Unassign" title="Unassign">
+                        <svg class="verse-icon" viewBox="0 0 24 24" aria-hidden="true">
+                            <circle cx="9" cy="8" r="4"/>
+                            <path d="M2 21c0-4 3-6 7-6s7 2 7 6M16 11h6"/>
+                        </svg>
+                    </a>
                 {{else}}
                     <a id="select{{this.id}}" onclick="sendFromSelectedVerse({{this.id}});"
-                       class="btn btn-outline-select verse-icon-btn" aria-label="Assign" title="Assign"><svg class="verse-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M19 8v6M16 11h6"/></svg></a>
+                       class="btn btn-outline-select verse-icon-btn" aria-label="Assign" title="Assign">
+                        <svg class="verse-icon" viewBox="0 0 24 24" aria-hidden="true">
+                            <circle cx="9" cy="8" r="4"/>
+                            <path d="M2 21c0-4 3-6 7-6s7 2 7 6M19 8v6M16 11h6"/>
+                        </svg>
+                    </a>
                 {{/if}}
 
 
@@ -5626,9 +5755,6 @@ current work
 <!-- please note thi is really an older version -->
 
 <script type="text/javascript" charset="utf-8" src="lib/jquery.3.8.0.js"></script>
-
-
-
 
 
 <script src="lib/popper.min.js"></script>
