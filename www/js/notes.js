@@ -173,6 +173,7 @@ function getVerseNoteCB(note, hasNote) {
 //	element.setSelectionRange(app.verse.noteLength, app.verse.noteLength);
     BootstrapDialog.show({
         title: reference + " NOTE",
+        cssClass: 'verse-note-dialog',
         message: personalNote,
         buttons: [{
             label: 'Update',

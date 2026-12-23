@@ -4464,3 +4464,20 @@ html.ml-android .modal {
     font-weight: bold;
     text-decoration: underline;
 }
+
+/* Verse note window, opened from the Note button in Browse Topics and Browse Verses.
+   30vh leaves room for the Update and Cancel buttons above the phone's keyboard. */
+.verse-note-dialog #pNote {
+    height: 30vh;
+    min-height: 120px;
+    font-size: 20px;
+    line-height: 1.4;
+}
+@media (min-width: 768px) and (min-height: 600px) {
+    .verse-note-dialog .modal-dialog {
+        max-width: 700px;
+    }
+    .verse-note-dialog #pNote {
+        font-size: 26px;
+    }
+}
