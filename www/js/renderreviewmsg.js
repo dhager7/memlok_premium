@@ -13,10 +13,11 @@ function renderReviewMsg() {
 //todo remove
 //	day = 20;
 	var displayString = 'It is time to add a card';
-	if (day  > parseInt (app.userPreferences.numberOfReviewDays) && app.online === true) {
+//	if (day  > parseInt (app.userPreferences.numberOfReviewDays) && app.online === true) {
+{
 		BootstrapDialog.show({
 			type: BootstrapDialog.TYPE_INFO,
-			title: 'Add a Card',
+			title: 'ADD A CARD',
 			message: displayString,
 			closable: false,
 			buttons: [
