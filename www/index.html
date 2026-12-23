@@ -2863,8 +2863,8 @@
 
 <script id="nav-header-waiting-simple-template" type="text/x-handlebars-template">
 
-    <div class="ml-nav-header-b6   ipad-nav container-fluid header-sticky">
-        <div class=" d-flex justify-content-between text-center">
+    <div class="ml-nav-header-b6   container-fluid header-sticky">
+        <div class="d-flex ipad-nav no-notch-header justify-content-between text-center">
 
             <div class=" mt-1 jsHistoryBack " onclick={{this.backFunc}}>
                 <a><span class=" nav-header-menu-img nav-back-img  header-arrow icomoonFont icon-arrow-left"></span>
@@ -2890,8 +2890,8 @@
 </script>
 <script id="nav-header-topic-template" type="text/x-handlebars-template">
 
-    <div class="ml-nav-header-b6  ipad-nav container-fluid header-sticky">
-        <div class=" d-flex justify-content-between text-center">
+    <div class="ml-nav-header-b6  container-fluid header-sticky">
+        <div class="d-flex ipad-nav no-notch-header justify-content-between text-center">
 
             <div class=" mt-1 jsHistoryBack " onclick={{this.backFunc}}>
                 <a><span class=" nav-header-menu-img nav-back-img  header-arrow icomoonFont icon-arrow-left"></span>
@@ -2930,8 +2930,8 @@
 </script>
 <script id="nav-header-card-deck-template" type="text/x-handlebars-template">
 
-    <div class="ml-nav-header-b6   ipad-nav container-fluid header-sticky">
-        <div class=" d-flex justify-content-between text-center">
+    <div class="ml-nav-header-b6   container-fluid header-sticky">
+        <div class="d-flex ipad-nav no-notch-header justify-content-between text-center">
 
             <div class=" mt-1" onclick={{this.backFunc}}>
                 <a><span class=" nav-header-menu-img nav-back-img  header-arrow icomoonFont icon-arrow-left"></span>
@@ -2959,7 +2959,7 @@
 <script id="nav-header-config-template" type="text/x-handlebars-template">
 
     <div class="ml-nav-header-b6   container-fluid ">
-        <div class=" d-flex justify-content-between text-center">
+        <div class="d-flex ipad-nav no-notch-header justify-content-between text-center">
 
             <div class=" mt-1  jsHistoryBackReview">
                 <a><span class=" nav-header-menu-img nav-back-img  header-arrow icomoonFont icon-arrow-left"></span>
@@ -2982,8 +2982,8 @@
 
 <script id="nav-header-version-1-template" type="text/x-handlebars-template">
 
-    <div class="ml-nav-header-b6   ipad-nav `container-fluid ">
-        <div class=" d-flex justify-content-between text-center">
+    <div class="ml-nav-header-b6   container-fluid ">
+        <div class="d-flex ipad-nav no-notch-header justify-content-between text-center">
 
             <div class=" mt-1 " onclick="mlShowPage(browserHistoryBack());">
                 <a><span class=" nav-header-menu-img nav-back-img  header-arrow icomoonFont icon-arrow-left"></span>
@@ -3006,8 +3006,8 @@
 
 <script id="nav-header-verse-template" type="text/x-handlebars-template">
 
-    <div class="ml-nav-header-b6 ipad-nav container-fluid verse-select-header-6 header-sticky">
-        <div class="  d-flex justify-content-between text-center">
+    <div class="ml-nav-header-b6 container-fluid verse-select-header-6 header-sticky">
+        <div class="d-flex ipad-nav no-notch-header justify-content-between text-center">
             <div class=" mt-1 jsHistoryBack ">
                 <a><span class=" nav-header-menu-img nav-back-img  header-arrow icomoonFont icon-arrow-left"></span>
                 </a>
@@ -3043,7 +3043,7 @@
 <script id="nav-header-verse-search-template" type="text/x-handlebars-template">
 
     <div class="ml-nav-header-b6 container-fluid verse-select-header header-sticky ">
-        <div class="  d-flex justify-content-between text-center word-search-header">
+        <div class="d-flex ipad-nav no-notch-header justify-content-between text-center">
             <div class=" mt-1 jsHistoryBack ">
                 <a><span class=" nav-header-menu-img nav-back-img  header-arrow icomoonFont icon-arrow-left"></span>
                 </a>
@@ -3090,12 +3090,18 @@
 
 <script id="nav-header-verse-template-intro" type="text/x-handlebars-template">
 
+    <!-- The hidden arrow gives this title-only header the same height as the other headers. -->
     <div class="ml-nav-header-b6 mb-3">
 
-        <div>
-            <h1 class="ml-nav-header-single  text-center" style="padding-top: 10px">
-                {{this.title}}
-            </h1>
+        <div class="d-flex ipad-nav no-notch-header justify-content-center text-center">
+            <div>
+                <h1 class="ml-nav-header-single  text-center" style="padding-top: 10px">
+                    {{this.title}}
+                </h1>
+            </div>
+            <div class="mt-1" style="visibility: hidden; width: 0">
+                <span class=" nav-header-menu-img nav-back-img  header-arrow icomoonFont icon-arrow-left"></span>
+            </div>
         </div>
 
     </div>
@@ -3103,13 +3109,17 @@
 </script>
 <script id="intro-header-template" type="text/x-handlebars-template">
 
-    <div class="ml-nav-header-b6 ipad-nav d-flex">
+    <!-- The hidden arrow gives this title-only header the same height as the other headers. -->
+    <div class="ml-nav-header-b6">
 
-
-        <div class="ml-nav-header-single text-center">
-            {{this.title}}
+        <div class="d-flex ipad-nav no-notch-header">
+            <div class="ml-nav-header-single text-center">
+                {{this.title}}
+            </div>
+            <div class="mt-1" style="visibility: hidden; width: 0">
+                <span class=" nav-header-menu-img nav-back-img  header-arrow icomoonFont icon-arrow-left"></span>
+            </div>
         </div>
-
 
     </div>
 

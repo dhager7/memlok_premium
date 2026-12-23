@@ -310,7 +310,7 @@ function displayVersesToSelect(verses, version, heading, organization) {
 
     // The spacer clears the fixed header. The intro header is not fixed and already
     // takes up its own room, so on every device it only needs a small gap.
-    // minHeight: memlok.css keeps the spacer at least 75px tall for the fixed header.
+    // minHeight: memlok.css keeps the spacer at least 100px tall for the fixed header.
     $('.verse-select-header-6').css('min-height', app.intro === true ? '0' : '');
     if (app.intro === true) {
         $('.verse-select-header-6').css('height', '10px');

@@ -779,7 +779,7 @@ var myStudentProperties = {
 
 var printCardProperties = {
 	title: 'PRINT CARDS',
-	intro: 'Print your cards on paper: the picture on one side, the verse on the other. Cut along the crop marks.',
+	intro: 'Print your cards on paper: the picture on one side, the verse on the other. Cut along the trim marks.',
 	sourceLabel: 'Cards',
 	sourceCard: 'This card',
 	sourceAll: 'All my cards',
@@ -797,7 +797,7 @@ var printCardProperties = {
 	paperLabel: 'Paper',
 	paperLetter: 'US Letter (8.5 × 11 in)',
 	paperA4: 'A4',
-	cropMarks: 'Crop marks',
+	cropMarks: 'Trim marks',
 	summary: '{cards} cards on {sheets} sheets (printed on both sides)',
 	create: 'Create PDF',
 	creating: 'Creating PDF…',
