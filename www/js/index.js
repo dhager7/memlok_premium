@@ -219,32 +219,6 @@ function showSecondImage() {
         return;
     }
     secondImageStyle();
-    if ((parseInt(app.editVerse.secondImage) !== 0 && !app.importImage) ) {
-        BootstrapDialog.show({
-            title: "DELETE SECOND IMAGE",
-            message: "Delete the second image for this card?",
-            cssClass: 'show-dialog-box',
-            draggable: true,
-            closable: false,
-            buttons: [{
-                label: 'Delete',
-                cssClass: 'ui-btn-dialog-small btn-outline-memlok',
-                action: function (dialogItself) {
-                    dialogItself.close();
-                    app.editVerse.secondImage = 0;
-                    showEditImages();
-                }
-            },
-                {
-                    label: 'Keep',
-                    cssClass: 'ui-btn-dialog-small btn-outline-memlok',
-                    action: function (dialogItself) {
-                        dialogItself.close();
-                    }
-                }]
-        });
-    }
-
     app.importImage = false;
     $('#secondVerseImageDiv').removeClass('d-none');
     $('#firstVerseImageDiv').addClass('d-none');
@@ -256,6 +230,34 @@ function showSecondImage() {
 
 function uiReferenceModified() {
     app.uiReferenceModified = true;
+}
+
+
+// Trash icon on the second image: asks before taking the image off the card
+function confirmDeleteSecondImage() {
+    BootstrapDialog.show({
+        title: "DELETE SECOND IMAGE",
+        message: property.deleteSecondImage,
+        cssClass: 'show-dialog-box',
+        draggable: true,
+        closable: false,
+        buttons: [{
+            label: 'DELETE',
+            cssClass: 'ui-btn-dialog-small btn-outline-memlok',
+            action: function (dialogItself) {
+                dialogItself.close();
+                app.editVerse.secondImage = 0;
+                showEditImages();
+            }
+        },
+            {
+                label: 'CANCEL',
+                cssClass: 'ui-btn-dialog-small btn-outline-memlok',
+                action: function (dialogItself) {
+                    dialogItself.close();
+                }
+            }]
+    });
 }
 
 function firstImageStyle () {
@@ -1818,6 +1820,7 @@ function showEditImages() {
     var source = $("#image-chosen-template").html();
     var template = Handlebars.compile(source);
     $(location).empty().html(template());
+    $('#deleteSecondImage').toggleClass('d-none', !(parseInt(app.editVerse.secondImage) > 0));
     if (app.secondVerseImage === true) {
         showSecondImage();
 

@@ -4220,6 +4220,27 @@ header {
     padding-bottom: 50vh;
 }
 
+/* Second image on the add image page, with its trash icon in the top right corner */
+.second-image-box {
+    position: relative;
+    width: 300px;
+    margin: 0 auto;
+}
+
+#deleteSecondImage {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    width: 44px;
+    height: 44px;
+    padding: 8px;
+    line-height: 0;
+    color: #ed7d31;
+    background-color: white;
+    border: 2px solid #ed7d31;
+    border-radius: 8px;
+}
+
 #generateImageBtn {
     font-size: 12px;
     width: 50%;

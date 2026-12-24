@@ -633,11 +633,20 @@
 
             <div id="secondVerseImageDiv" class="d-none ">
                 <div class=" h2 text-center">Second Image</div>
-                <a>
-                    <img id="secondVerseImage" class="verseImageDisplay "
-                         onclick="showFirstImage();"
-                         src="{{secondImageSrc}}"/>
-                </a>
+                <div class="second-image-box">
+                    <a>
+                        <img id="secondVerseImage" class="verseImageDisplay "
+                             onclick="showFirstImage();"
+                             src="{{secondImageSrc}}"/>
+                    </a>
+                    <button type="button" id="deleteSecondImage" class="d-none" aria-label="Delete second image"
+                            onclick="confirmDeleteSecondImage()">
+                        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor"
+                             stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M3 6h18M8 6V4h8v2M6 6l1 15h10l1-15M10 11v6M14 11v6"/>
+                        </svg>
+                    </button>
+                </div>
             </div>
         </script>
 
