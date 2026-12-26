@@ -5692,6 +5692,107 @@ html.ml-android .ml-welcome-page .ml-ref-btn:not(.ml-ref-btn-filled) {
     border: 1px solid #74777f;
 }
 
+/* Home page after sign-in. Uses the Select Verse(s), Account, Sign In and Welcome page styles above.
+   iPhone, iPad and desktop: rows in a rounded group, as in iOS Settings.
+   Android: Material outlined buttons. */
+.ml-home-summary {
+    padding-top: 1.5rem;
+    text-align: center;
+}
+.ml-home-name {
+    color: #000000;
+    font-weight: 600;
+    line-height: 1.4;
+}
+.ml-home-details {
+    padding: 6px 16px 0;
+    color: #3c3c43;
+    line-height: 1.5;
+}
+.ml-home-page .ml-home-offline {
+    color: #c5221f;
+}
+.ml-home-upgrade {
+    display: flex;
+    justify-content: center;
+}
+.ml-home-upgrade > .ml-signin-link {
+    min-width: 44px;
+    margin: 8px 0 0;
+}
+.ml-home-page .ml-ref-btn {
+    display: block;
+    width: 100%;
+    margin-top: 1.5rem;
+}
+.ml-home-page .ml-ref-group {
+    margin-top: 1rem;
+}
+.ml-home-row {
+    width: 100%;
+    border: 0;
+    background-color: transparent;
+    text-align: left;
+}
+.ml-home-row > span {
+    flex: 1 1 auto;
+}
+.ml-home-row::after {
+    content: "";
+    flex: none;
+    width: 12px;
+    height: 18px;
+    margin-left: 8px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 18' fill='none' stroke='%236c6c70' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3 4 5 5-5 5'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+/* Outline a row for keyboard users only, not after every tap */
+.ml-home-row:focus {
+    outline: none;
+}
+.ml-home-row:focus:not(:focus-visible) {
+    box-shadow: none;
+}
+.ml-home-not-name {
+    margin-top: 1.5rem;
+    color: #6c6c70;
+    line-height: 1.35;
+    text-align: center;
+}
+.ml-home-not-name:empty {
+    display: none;
+}
+.ml-home-not-name:not(:empty) + .ml-ref-btn {
+    margin-top: 8px;
+}
+
+html.ml-android .ml-home-name {
+    color: #1b1b1f;
+    font-weight: 500;
+}
+html.ml-android .ml-home-details {
+    color: #44474e;
+}
+html.ml-android .ml-home-page .ml-ref-group {
+    margin-top: 12px;
+}
+html.ml-android .ml-home-page .ml-home-row {
+    justify-content: center;
+    min-height: 48px;
+    margin-top: 12px;
+    padding: 8px 24px;
+    border-radius: 24px;
+    color: #1a6fb8;
+    font-weight: 500;
+    text-align: center;
+}
+html.ml-android .ml-home-row::after {
+    content: none;
+}
+html.ml-android .ml-home-row:focus:not(:focus-visible) {
+    border-color: #74777f;
+    box-shadow: none;
+}
+
 /* Card Deck page. Uses the Select Verse(s), Assign A Topic and Choose an Image styles above.
    The cards scroll under the header, and the sort buttons stay at the top of the list.
    iPhone, iPad and desktop: a rounded list, as in iOS Settings.

@@ -2496,87 +2496,56 @@
     <div id="welcome-sidebar"></div>
 
     <div id="notice"></div>
-    <div class="container pt-4">
-
-        <div class="px-5  text-center font-weight-bold">
-            Welcome to MemLok Premium
-        </div>
-        <div id="user-name" class=" px-5 pb-3 text-center font-weight-bold">
-        </div>
-
-        <div class="px-5  text-center">
-            MemLok Bible Memory System
-        </div>
-        <div id="mlVersion" class="px-5  text-center ">
-
-        </div>
-        <div id="mlLicense" class=" px-5 pb-1 text-center ">
-
-        </div>
-
-        <div id="user-id" class="word-wrap  px-5 pb-3 text-center ">
-
-        </div>
-
-        <div id="eval-days" class="px-5 text-center ">
-
-        </div>
-
-        <div id="isOffLineWarning" class=" px-5 pb-3 text-center text-danger jsElOffline" onclick="offlineMessage()">
-            You Are Offline <span class=" moonfont icon-question-circle"></span>
-        </div>
-        <div>
-
-            <div id="upgradeBasic" class="px-5 pb-3 text-center text-primary ">
-                <u onclick="upgradeApp();"> Upgrade to Premium</u> <span onclick="refreshScreen();"
-                                                                         class="refresh-color icon-spinner11"></span>
+    <div class="container">
+        <div class="ml-account-page ml-home-page">
+            <div class="ml-home-summary">
+                <h2 class="ml-welcome-heading userFontSize"><span class="HTMLWelcomePremium"></span></h2>
+                <div id="user-name" class="ml-home-name userFontSize"></div>
+                <div class="ml-home-details userFontSize">
+                    <div class="HTMLMemorySystem"></div>
+                    <div id="mlVersion"></div>
+                    <div id="mlLicense"></div>
+                    <div id="user-id" class="word-wrap"></div>
+                    <div id="eval-days"></div>
+                </div>
+                <button type="button" id="isOffLineWarning" class="ml-signin-link ml-home-offline userFontSize jsElOffline"
+                        onclick="offlineMessage()">
+                    <span class="HTMLYouAreOffline"></span> <span class="moonfont icon-question-circle" aria-hidden="true"></span>
+                </button>
+                <div id="upgradeBasic">
+                    <div class="ml-home-upgrade">
+                        <button type="button" class="ml-signin-link userFontSize HTMLUpgradePremium" onclick="upgradeApp();"></button>
+                        <button type="button" class="ml-signin-link userFontSize" onclick="refreshScreen();"
+                                aria-label="Check for an upgrade again"><span class="refresh-color icon-spinner11" aria-hidden="true"></span></button>
+                    </div>
+                </div>
             </div>
 
-        </div>
-        <!--		<div id="refreshLicense" onclick="userHasLicense(setLicenseTitle);" class="px-5 pb-3 text-center text-primary ">
-					<u>Refresh License</u>
-				</div>-->
+            <button type="button" class="ml-ref-btn ml-ref-btn-filled ml-home-review userFontSize HTMLStartReview"
+                    onclick="app.showSeldom = false;  app.flipStatus = true; startUser(event);
+	$('#flipcard').addClass('btn-header');"></button>
 
-
-        <div onclick="mlShowPage('choose-verse');"
-             class=" mt-4  w-50 hint-margin text-center  ui-btn-medium ui-btn-border">
-            ADD NEW VERSE
-        </div>
-
-        <div class="mt-4 w-50 hint-margin text-center userFontSize  ui-btn-medium ui-btn-border"
-             onclick="app.showSeldom = false;  app.flipStatus = true; startUser(event);
+            <div class="ml-ref-group">
+                <button type="button" class="ml-ref-field ml-home-row userFontSize" onclick="mlShowPage('choose-verse');">
+                    <span class="HTMLAddNewVerse"></span>
+                </button>
+                <button type="button" class="ml-ref-field ml-home-row userFontSize"
+                        onclick="app.showSeldom = true; showSeldomVerses();
 	$('#flipcard').addClass('btn-header');">
-            START REVIEW
-        </div>
-
-        <div class="mt-4 w-50 hint-margin text-center userFontSize  ui-btn-medium ui-btn-border"
-             onclick="app.showSeldom = true; showSeldomVerses();
-	$('#flipcard').addClass('btn-header');">
-            REVIEW SELDOM VERSES
-        </div>
-
-        <!--        <div class="mt-4 w-50 hint-margin text-center userFontSize  ui-btn-medium ui-btn-border"
-                     onclick="app.showSeldom = true; testGetSeldom();">
-                    REVIEW SELDOM VERSES tests
-                </div>-->
-
-        <div class=" mt-4 w-50 hint-margin text-center jsShowGeneralMessage userFontSize ui-btn-medium ui-btn-border">
-            TODAY'S MESSAGE
-        </div>
-        <div class=''>
-            <div class=" mt-4  w-50 hint-margin text-center  jsElLicensed jsEditUserLicenses ui-btn-medium ui-btn-border">
-                ADD NEW USER
+                    <span class="HTMLReviewSeldom"></span>
+                </button>
+                <button type="button" class="ml-ref-field ml-home-row userFontSize jsShowGeneralMessage">
+                    <span class="HTMLTodaysMessage"></span>
+                </button>
+                <button type="button" class="ml-ref-field ml-home-row userFontSize jsElLicensed jsEditUserLicenses">
+                    <span class="HTMLAddNewUser"></span>
+                </button>
             </div>
-        </div>
 
-        <div id="not-name" class=" mt-4  px-5  text-center font-weight-bold"></div>
-        <div class=" w-50 hint-margin text-center  userFontSize ui-btn-medium ui-btn-border" onclick="signOff();">
-            SIGN OFF
+            <div id="not-name" class="ml-home-not-name userFontSize"></div>
+            <button type="button" class="ml-ref-btn ml-home-sign-off userFontSize HTMLSignOff" onclick="signOff();"></button>
         </div>
-
     </div>
-
-
 </section>
 
 <script id="game-image-template" type="text/x-handlebars-template">
