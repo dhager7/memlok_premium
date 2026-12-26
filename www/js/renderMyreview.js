@@ -3,13 +3,18 @@ function updateCardDeckBack() {
 }
 
 function sortBibleVerse() {
-    app.sortBibleVerse = true;
-    updateCardDeck();
+    sortCardDeck(true);
 }
 
 function sortReview() {
-    app.sortBibleVerse = false;
-    updateCardDeck();
+    sortCardDeck(false);
+}
+
+function sortCardDeck(byReference) {
+    app.sortBibleVerse = byReference;
+    renderCardDeck();
+    updateAppCSS();
+    $('#myReveiwVerses').scrollTop(0);
 }
 
 function setReviewFrequency(verse) {
@@ -46,9 +51,8 @@ function setReviewFrequency(verse) {
     }
 }
 
-function changeBucket(id, bucketName, howOftenId) {
+function changeBucket(id, bucketName) {
     //   fillOutVerseBucket(app.userPreferences)
-    app.isBucketChoice = false;
     if (bucketName === 'seldom') {
         BootstrapDialog.show({
             title: "MOVE TO SELDOM",
@@ -65,13 +69,13 @@ function changeBucket(id, bucketName, howOftenId) {
         });
 
     }
-    $('#' + howOftenId).html(_.capitalize(bucketName) + ' ');
     removeFromBucket(id, app.userPreferences.verseBucket);
     addCardToBucket(id, bucketName, app.userPreferences.verseBucket);
+    showCardFrequencies();
     app.userPreferences.syncToken = moment().format();
     memlokServer.syncToServer(app.userPreferences, function (rObj) {
         syncFromServerBucketChangeCB(rObj);
-
+        showCardFrequencies();
     });
 
 }
@@ -320,7 +324,6 @@ else {
 }
 
 function displayReviewProgress() {
-    var data = {};
     var dataNav = {};
     dataNav.title = "CARD DECK";
     dataNav.template = '#nav-header-card-deck-template';
@@ -328,25 +331,27 @@ function displayReviewProgress() {
     dataNav.backFunc = 'updateCardDeckBack();';
     renderNavHeader(dataNav);
 
+    renderCardDeck();
+    updateAppCSS();
     iosDeviceFixes();
-    var source = $("#review-verses-template").html();
-    var template = Handlebars.compile(source);
 
-    //var data = {
-    //	verses: [{
-    //		topic: "Hopeful", bible: "NIV", reference: "John 1:1", frequency: 1
-    //	}, {
-    //		topic: "Peace", bible: "KJV", reference: "Luke 1:1", frequency: 2
-    //	}, {
-    //		topic: "Love", bible: "ESV", reference: "Matthew 1:1", frequency: 3
-    //	}]
-    //};
+}
 
-    data = {
-        verses: []
+// Shows the cards in the chosen order, keeping the place in the list.
+function renderCardDeck() {
+    var page = $('#myReveiwVerses');
+    var scrollPos = page.scrollTop();
+    var template = Handlebars.compile($("#review-verses-template").html());
+    var data = {
+        verses: [],
+        text: myReviewProperties,
+        buckets: _.map(['daily', 'frequent', 'occasional', 'seldom'], function (bucketName) {
+            return {value: bucketName, label: _.capitalize(bucketName)};
+        })
     };
 
     createVerseData(data.verses);
+    data.hasCustom = _.some(data.verses, 'custom');
 
     if (app.sortBibleVerse === true) {
         data.verses = _.sortBy(data.verses, 'bible_ref_id_start');
@@ -354,22 +359,30 @@ function displayReviewProgress() {
     }
 
     Handlebars.registerHelper('numberOfReviewVerse', function () {
-        return app.userPreferences.verseBucket.daily.length +
-            app.userPreferences.verseBucket.frequent.length +
-            app.userPreferences.verseBucket.occasional.length +
-            app.userPreferences.verseBucket.seldom.length;
+        return myReviewProperties.count.replace('{count}', verseBucketLengthAll());
     });
 
-    Handlebars.registerHelper('bible', function () {
-        return mlConstants.versions[this.bible_id];
+    page.html(template(data));
+    chooseSegment(app.sortBibleVerse === true ? '#deckSortReference' : '#deckSortReview');
+    showCardFrequencies();
+    page.scrollTop(scrollPos);
+}
+
+// Fills in how often each card is reviewed. Moving a card to Daily can push another one to Frequent.
+function showCardFrequencies() {
+    var verses = [];
+    var howOften = {};
+    createVerseData(verses);
+    verses.forEach(function (verse) {
+        howOften[verse.id] = verse.howOften;
     });
-
-
-    $('#myReveiwVerses').empty().html(template(data));
-    localizeHTML(myReviewProperties);
-    updateAppCSS();
-    iosDeviceFixes();
-
+    $('#myReveiwVerses .ml-deck-row').each(function () {
+        var often = howOften[this.getAttribute('data-id')];
+        if (often) {
+            this.querySelector('.ml-ref-value').textContent = often;
+            this.querySelector('select').value = often.toLowerCase();
+        }
+    });
 }
 
 function createVerseData(verses) {
@@ -452,21 +465,11 @@ function updateCardDeck() {
 
 
 function displayMyReview() {
-    var data = {};
-    var element;
-    data.title = "CARD DECK";
-    data.template = '#nav-header-card-deck-template';
-    data.location = '#my-review-header';
-    data.backFunc = 'updateCardDeckBack();';
-    renderNavHeader(data);
-    iosDeviceFixes();
     app.moveSelectId = '';
     app.dropSelectId = '';
     updateAppCSS();
     if (verseBucketLengthAll() > 0) {
         displayReviewProgress();
-        element = $("#review-verses");
-        element.scrollTop(app.carddeckScrollPos);
         mlShowPage('myReview');
 
     } else {

@@ -460,6 +460,10 @@ var HTMLProperties = {
 	HTMLTopicsHeader: 'Topics',
 	HTMLTopicField: 'Topic',
 	HTMLTopicInstructions: 'Choose a topic or type your own.',
+	HTMLBrowseTopicsTitle: 'Select a Topic',
+	HTMLBrowseTopicsHelp: 'Tap a topic to see its verses.',
+	HTMLBrowseBooksTitle: 'Select a Book',
+	HTMLBrowseBooksHelp: 'Tap a book to see its verses.',
 	HTMLEditVerseInstructions: 'Tap the text to edit the verse(s).',
 	HTMLVerseTextField: 'Verse text',
 	HTMLVerseHintField: 'Verse Hint',
@@ -797,10 +801,12 @@ var revertVerseProps = {
 };
 
 var myReviewProperties = {
-	HTMLReference2: 'Reference',
-	HTMLReview2: 'Review',
-	HTMLTopic3: 'Topic',
-	HTMLBible: 'Bible'
+	count: '{count} review cards',
+	help: 'Tap a reference to see the scripture. Tap its frequency to change how often it is reviewed.',
+	customHelp: 'Green references are cards you created.',
+	sortBy: 'Sort by',
+	reference: 'Reference',
+	review: 'Review'
 };
 
 

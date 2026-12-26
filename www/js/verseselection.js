@@ -522,21 +522,6 @@ function updateReviewDates() {
 
 }
 
-function setBackgroundColor(id, color) {
-    $('#' + app.cardDeckChoice).css('background-color', 'white');
-    app.isBucketChoice = true;
-    app.cardDeckChoice = id;
-    $('#' + id).css('background-color', color);
-}
-
-function resetBackgroundColor() {
-    app.isBucketChoice = !app.isBucketChoice;
-    if (app.isBucketChoice === true) {
-        $('#' + app.cardDeckChoice).css('background-color', 'white');
-        app.isBucketChoice = false;
-    }
-}
-
 function confirmVerseDelete(id) {
     app.userPreferences.verseBucket.frequent = app.userPreferences.verseBucket.frequent || [];
     var removeText = property.removeVerseText;

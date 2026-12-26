@@ -240,7 +240,6 @@ var mobileDevice = {
 //			$('body').append('<div id="ios7statusbar"/>');
             } else {
                 app.sideNavTop = '30px';
-                $('.scrollable-memlok-card-review').css('height', '65vh');
                 app.cardBackHeight = ((parseInt(app.innerHeight)) - footerHeight - shimHeight - 60 - headerHeight);
                 $('.bootstrap-dialog').css('top', '3rem');
                 $('.stickyFooterX').css('position', 'sticky');
@@ -309,7 +308,6 @@ var mobileDevice = {
         /*
                 app.sideNavTop = '30px';
                 app.iphone10 = true;
-                $('.scrollable-memlok-card-review').css('height', '65vh');
                 app.cardBackHeight = ((parseInt(app.innerHeight)) - footerHeight - shimHeight - 60 - headerHeight );
                 $('.bootstrap-dialog').css('top', '3rem');
                 $('.stickyFooterX').css('position', 'sticky');

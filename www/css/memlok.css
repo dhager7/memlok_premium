@@ -1643,10 +1643,6 @@ header p {
 .black{
     color: black !important;
 }
-.reviewFontSize {
-    font-size: 1.25rem;
-}
-
 .review-finished {
     font-size: 1.5rem;
     background-color: #bbffbb;
@@ -2670,15 +2666,6 @@ input[type=radio] {
 }
 
 
-.scrollable-memlok-card-review {
-    height: 80vh;
-    overflow-x: hidden;
-}
-
-.scrollable-memlok-card-review::-webkit-scrollbar {
-    display: none;
-}
-
 .game-title {
     font-size: 1.5rem;
     font-weight: bold;
@@ -2999,10 +2986,6 @@ input[type=radio] {
     right: 10%;
     font-size: 2rem;
     color: black;
-}
-
-.selectHighlight {
-    font-weight: 900;
 }
 
 .glyphiconsRegular {
@@ -4765,6 +4748,88 @@ html.ml-android .ml-topic-row > :checked ~ .ml-topic-mark {
     background: radial-gradient(circle, #1a6fb8 5px, transparent 5.5px);
 }
 
+/* Bible Topics and Bible Verses pages. Use the Assign A Topic list styles above. The list scrolls
+   under the header.
+   iPhone, iPad and desktop: a rounded list with an arrow on each row, as in iOS Settings.
+   Android: a Material list. */
+#topics.ui-page-active,
+#books.ui-page-active {
+    position: fixed;
+    top: env(safe-area-inset-top);
+    right: env(safe-area-inset-right);
+    bottom: 0;
+    left: env(safe-area-inset-left);
+    display: flex;
+    flex-direction: column;
+    width: auto;
+    min-height: 0;
+}
+.ml-browse-scroll {
+    flex: 1 1 auto;
+    min-height: 0;
+    padding: 1.25rem 15px calc(env(safe-area-inset-bottom) + 2rem);
+    overflow-x: hidden;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+}
+.ml-browse-page {
+    max-width: 540px;
+    margin: 0 auto;
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+}
+.ml-browse-page > p {
+    margin-bottom: 1rem;
+}
+.ml-browse-heading {
+    margin: 0;
+    padding: 0 16px 6px;
+    color: #6c6c70;
+    font-family: inherit;
+    font-weight: 400;
+    font-size: max(1em, 16px);
+    line-height: 1.35;
+}
+.ml-topic-list + .ml-browse-heading {
+    padding-top: 1.5rem;
+}
+.ml-browse-row {
+    width: 100%;
+    border: 0;
+    background-color: transparent;
+    font-family: inherit !important; /* mobiledevice.js sets a font on every button */
+    font-size: max(1em, 16px); /* the app shrinks its text a lot when the phone is on its side */
+    text-align: left;
+}
+.ml-browse-row:focus:not(:focus-visible) {
+    outline: 0;
+}
+.ml-browse-row:focus-visible {
+    outline: 2px solid #1a6fb8;
+    outline-offset: -2px;
+}
+.ml-browse-arrow {
+    flex: none;
+    width: 12px;
+    height: 18px;
+    margin-left: 12px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 18' fill='none' stroke='%236c6c70' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3 4 5 5-5 5'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+html.ml-android #topics.ui-page-active,
+html.ml-android #books.ui-page-active {
+    top: 0;
+}
+html.ml-android .ml-browse-page {
+    font-family: Roboto, sans-serif;
+}
+html.ml-android .ml-browse-heading {
+    color: #1a6fb8;
+    font-weight: 500;
+}
+html.ml-android .ml-browse-arrow {
+    display: none;
+}
+
 /* Edit Verse(s) page (CREATE CARD and EDIT CARD). Uses the Select Verse(s) styles above.
    The box grows with the verse: a hidden copy of the text (data-text, set by fitVerseText()
    in index.js) sits under the textarea and gives the box its height.
@@ -5589,4 +5654,155 @@ html.ml-android .ml-account-page .ml-topic-input {
 html.ml-android .ml-account-delete {
     width: auto;
     border: 1px solid #74777f;
+}
+
+/* Card Deck page. Uses the Select Verse(s), Assign A Topic and Choose an Image styles above.
+   The cards scroll under the header, and the sort buttons stay at the top of the list.
+   iPhone, iPad and desktop: a rounded list, as in iOS Settings.
+   Android: a Material list. */
+#myReview.ui-page-active {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+}
+#myReview .ml-nav-header-b6 {
+    position: static;
+}
+.ml-deck-scroll {
+    flex: 1 1 auto;
+    min-height: 0;
+    padding: 0 calc(env(safe-area-inset-right) + 15px) calc(env(safe-area-inset-bottom) + 2rem) calc(env(safe-area-inset-left) + 15px);
+    overflow-x: hidden;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+}
+.ml-deck-page {
+    max-width: 540px;
+    margin: 0 auto;
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+}
+.ml-deck-page button {
+    font-family: inherit !important; /* mobiledevice.js sets a font on every button */
+}
+.ml-deck-help {
+    margin: 0;
+    padding: 1.25rem 16px 4px;
+    line-height: 1.35;
+}
+.ml-deck-help > strong {
+    display: block;
+    font-weight: 600;
+}
+.ml-deck-help > span {
+    display: block;
+    margin-top: 4px;
+    color: #6c6c70;
+    font-size: 0.85em;
+}
+.ml-deck-sort {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    padding: 8px 0 8px 16px;
+    background-color: #ffffff;
+}
+.ml-deck-sort-label {
+    flex: none;
+    margin-right: 12px;
+    color: #6c6c70;
+    font-size: 0.85em;
+}
+.ml-deck-sort > .ml-segments {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+/* Rows off the screen are not laid out, which keeps a long list quick. */
+.ml-deck-row {
+    align-items: stretch;
+    padding: 0;
+    content-visibility: auto;
+    contain-intrinsic-height: auto 50px;
+}
+.ml-deck-row:active {
+    background-color: transparent;
+}
+.ml-deck-reference {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding: 8px 8px 8px 16px;
+    border: 0;
+    background-color: transparent;
+    color: #000000;
+    font-size: inherit;
+    font-weight: 600;
+    line-height: inherit;
+    text-align: left;
+    overflow-wrap: break-word;
+}
+.ml-deck-often {
+    position: relative;
+    display: flex;
+    flex: none;
+    align-items: center;
+    padding: 8px 14px 8px 12px;
+}
+.ml-deck-often > .ml-ref-value {
+    padding-left: 0;
+}
+.ml-deck-reference:active,
+.ml-deck-often:active {
+    background-color: #e5e5ea;
+}
+.ml-deck-page button:focus:not(:focus-visible) {
+    outline: 0;
+}
+.ml-deck-reference:focus-visible {
+    outline: 2px solid #1a6fb8;
+    outline-offset: -2px;
+}
+.ml-deck-often:has(:focus-visible) {
+    box-shadow: inset 0 0 0 2px #1a6fb8;
+}
+
+html.ml-android .ml-deck-page {
+    font-family: Roboto, sans-serif;
+}
+html.ml-android .ml-deck-help {
+    padding-left: 0;
+    padding-right: 0;
+}
+html.ml-android .ml-deck-help > span,
+html.ml-android .ml-deck-sort-label {
+    color: #44474e;
+}
+html.ml-android .ml-deck-sort {
+    padding-left: 0;
+}
+html.ml-android .ml-deck-row {
+    contain-intrinsic-height: auto 56px;
+}
+html.ml-android .ml-deck-row:active {
+    background-color: transparent;
+}
+html.ml-android .ml-deck-reference {
+    padding-left: 0;
+    color: #1b1b1f;
+    font-weight: 500;
+}
+html.ml-android .ml-deck-often {
+    padding-right: 0;
+}
+html.ml-android .ml-deck-often > .ml-ref-value {
+    color: #44474e;
+}
+html.ml-android .ml-deck-reference:active,
+html.ml-android .ml-deck-often:active {
+    background-color: #f0f4f9;
 }

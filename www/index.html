@@ -1078,77 +1078,45 @@
     </div>
 </section>
 
-<section id="myReview" data-role="page" class="userFontSize ui-page-theme-b">
+<section id="myReview" data-role="page" class="ui-page-theme-b">
 
-    <div id="my-review-header" class="sticky-top"></div>
+    <div id="my-review-header"></div>
 
-
-    <div id="myReviewContent" class="mainContent top-element-margin " data-role="content">
-
-        <div id="myReveiwVerses" class="container reviewFontSize  "></div>
-    </div>
-    <div id="review-verses-footer" class="stickyFooter-normal userFontSize text-center"
-         ondragover="allowDropFooter(event)"></div>
+    <div id="myReveiwVerses" class="ml-deck-scroll"></div>
 </section>
 
 
+<!-- The font size is set on the list, not on each row: some decks have hundreds of cards.
+     The see-through select lying over the frequency takes the tap. -->
 <script id="review-verses-template" type="text/x-handlebars-template">
-    <div class="jsTable-review ">
-        <div id="numberOfVerses" class="H1 userFontSize text-center">
-            {{numberOfReviewVerse}} review cards
+    <div class="ml-deck-page">
+        <p class="ml-deck-help userFontSize">
+            <strong>{{numberOfReviewVerse}}</strong>
+            <span>{{text.help}}{{#if hasCustom}} {{text.customHelp}}{{/if}}</span>
+        </p>
+        <div class="ml-deck-sort userFontSize">
+            <span id="deckSortLabel" class="ml-deck-sort-label">{{text.sortBy}}</span>
+            <div class="ml-segments" role="group" aria-labelledby="deckSortLabel">
+                <button type="button" id="deckSortReference" class="ml-segment userFontSize"
+                        onclick="sortBibleVerse();">{{text.reference}}</button>
+                <button type="button" id="deckSortReview" class="ml-segment userFontSize"
+                        onclick="sortReview();">{{text.review}}</button>
+            </div>
         </div>
-        <div class="userFontSize text-center" ondragover="allowDropHeader(event)">
-            Tap Review to change how frequently a card is reviewed.<br>
-            Tap the scripture reference and you will see the scripture
-        </div>
-        <div class="userFontSize text-center" ondragover="allowDropHeader(event)">
-            (Click on the column header to sort by Reference or Review)
-        </div>
-
-        <span class=" selectHighlight userFontSize HTMLReference2" onclick="sortBibleVerse()"></span>
-        <span class="aright selectHighlight mr-5 userFontSize HTMLReview2" onclick="sortReview()"></span>
-    </div>
-    <div id="review-verses" class="scrollable-memlok-card-review pb-10" onclick="resetBackgroundColor();">
-        <div class="container-liquid">
+        <div class="ml-topic-list ml-deck-list userFontSize">
             {{#verses}}
-
-                <div class="row">
-                    {{#if this.custom}}
-                        <div id="{{reviewVersePara}}" onclick="showReviewVerse({{this.ID}})"
-                             class="col-7 ml-1 userFontSize custom-card-reference-text font-weight-bold">
-                            {{reference}}
-                        </div>
-                    {{else}}
-                        <div id="{{reviewVersePara}}" onclick="showReviewVerse({{this.ID}})"
-                             class="col-7 ml-1 userFontSize font-weight-bold">
-                            {{reference}}
-                        </div>
-                    {{/if}}
-                    {{#if this.showHowOftenOnly}}
-                        <div id="{{reviewVersePara}}ho" class=" col-4 aright userFontSize">
-                            {{howOften }}
-                        </div>
-                    {{else}}
-
-
-                        <div id="{{reviewVersePara}}ho" class=" col-4 dropdown-toggle aright userFontSize"
-                             onclick="setBackgroundColor('{{reviewVersePara}}', 'lightblue');"
-                             data-toggle="dropdown">{{howOften }}
-                        </div>
-                        <ul class="userFontSize dropdown-menu">
-                            <li onclick="changeBucket({{id}}, 'daily', '{{reviewVersePara}}'+'ho');">Daily</li>
-                            <li onclick="changeBucket({{id}}, 'frequent', '{{reviewVersePara}}'+'ho');">Frequent</li>
-                            <li onclick="changeBucket({{id}}, 'occasional', '{{reviewVersePara}}'+'ho');">Occasional
-                            </li>
-                            <li onclick="changeBucket({{id}}, 'seldom', '{{reviewVersePara}}'+'ho'); ">Seldom</li>
-                        </ul>
-                    {{/if}}
-
+                <div class="ml-topic-row ml-deck-row" data-id="{{id}}">
+                    <button type="button" id="{{reviewVersePara}}" onclick="showReviewVerse({{ID}})"
+                            class="ml-deck-reference{{#if custom}} custom-card-reference-text{{/if}}">{{reference}}</button>
+                    <div class="ml-deck-often">
+                        <span class="ml-ref-value" aria-hidden="true"></span>
+                        <span class="ml-ref-arrow" aria-hidden="true"></span>
+                        <select class="ml-ref-select" aria-label="{{../text.review}}" aria-describedby="{{reviewVersePara}}"
+                                onchange="changeBucket({{id}}, this.value);">
+                            {{#each ../buckets}}<option value="{{value}}">{{label}}</option>{{/each}}
+                        </select>
+                    </div>
                 </div>
-
-
-
-
             {{/verses}}
         </div>
     </div>
@@ -4658,27 +4626,37 @@
     <div id="waitingVersesList" class="waiting-verses-list  topicFont  "></div>
 </section>
 
-<section id="books" data-role="page" class="userFontSize ui-page-theme-b">
+<section id="books" data-role="page" class="ui-page-theme-b">
     <div data-tap-toggle="false" data-role="header" data-theme="b" data-position="fixed">
         <div id="booksHeader" class="template-nav-header"></div>
     </div>
 
-
-    <div class="pt-4">
-        <div class="px-2  text-center font-weight-bold">
-            Select a Book
-        </div>
-        <div class="  text-center pt-4 pb-4 ">
-            Select a verse from one of the Books in the Bible.
-        </div>
-        <div id="myBooks" class=" list-button-style container bottom-element-margin ">
-            dummy books
+    <div class="ml-browse-scroll">
+        <div class="ml-browse-page">
+            <h2 class="h2 text-center HTMLBrowseBooksTitle"></h2>
+            <p class="userFontSize text-center HTMLBrowseBooksHelp"></p>
+            <div id="myBooks" class="userFontSize"></div>
         </div>
     </div>
     <span class="Template-Normal-Footer"></span>
 </section>
 
+<script id="book-list-template" type="text/x-handlebars-template">
+    {{#testaments}}
+        <h3 class="ml-browse-heading">{{name}}</h3>
+        <div class="ml-topic-list">
+            {{#books}}
+                <button type="button" class="ml-topic-row ml-browse-row" value="{{this}}"
+                        onclick="readBibleBookList(this.value);">
+                    <span class="ml-topic-name">{{this}}</span>
+                    <span class="ml-browse-arrow" aria-hidden="true"></span>
+                </button>
+            {{/books}}
+        </div>
+    {{/testaments}}
+</script>
 
+<!-- Used by the booksIntro page -->
 <script id="book-buttons-template" type="text/x-handlebars-template">
     {{#books}}
         <div class="text-center ui-btn-border-list ui-btn-text-list " style="font-size: {{this.size}}rem"
@@ -4732,28 +4710,27 @@
     </div>
 </section>
 
-<section id="topics" data-role="page" class="ui-page-theme-b userFontSize list-button-style ">
+<section id="topics" data-role="page" class="ui-page-theme-b">
 
     <div data-tap-toggle="false" data-role="header" data-theme="b" data-position="fixed">
         <div id="topicsHeader" class="template-nav-header"></div>
     </div>
 
-    <div class="pt-4">
-        <div class="px-2  text-center font-weight-bold">
-            Select a Topic
+    <div class="ml-browse-scroll">
+        <div class="ml-browse-page">
+            <h2 class="h2 text-center HTMLBrowseTopicsTitle"></h2>
+            <p class="userFontSize text-center HTMLBrowseTopicsHelp"></p>
+            <div id="myTopics" class="ml-topic-list userFontSize"></div>
         </div>
-        <div class="  text-center pt-4 pb-4 ">
-            Select a verse from the list of topics below.
-        </div>
-        <div id="no-topics-off-line"></div>
 
         <script id="topic-buttons-template" type="text/x-handlebars-template">
             {{#topics}}
 
-                <div class="text-center ui-btn-border-list ui-btn-text-list " style="font-size: {{this.size}}rem"
-                     onclick='readTopicList("{{this.topic}}");'>
-                    {{this.topic}}
-                </div>
+                <button type="button" class="ml-topic-row ml-browse-row" value="{{this.topic}}"
+                        onclick="readTopicList(this.value);">
+                    <span class="ml-topic-name">{{this.topic}}</span>
+                    <span class="ml-browse-arrow" aria-hidden="true"></span>
+                </button>
 
             {{/topics}}
         </script>
@@ -4767,10 +4744,6 @@
 
             {{/topics}}
         </script>
-
-        <div id="myTopics" class=" container bottom-element-margin ">
-            dummytopics
-        </div>
     </div>
     <span class="Template-Normal-Footer"></span>
 </section>

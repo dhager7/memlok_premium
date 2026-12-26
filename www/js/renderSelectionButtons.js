@@ -49,16 +49,17 @@ function createTopicListIntro (topics) {
 }
 
 
+// books is in Bible order, so the New Testament starts at Matthew.
 function createBookList (books) {
-	var source = $("#book-buttons-template").html();
+	var source = $("#book-list-template").html();
 	var template = Handlebars.compile(source);
-	var booksList = [];
-	_.forEach (books, function (book) {
-		booksList.push({book: book, size: app.btnTopicSize * app.iPadScale});
-	});
+	var newTestament = books.indexOf('Matthew');
 
 	var data = {
-		books: booksList
+		testaments: [
+			{name: property.oldTestament, books: books.slice(0, newTestament)},
+			{name: property.newTestament, books: books.slice(newTestament)}
+		]
 	};
 
 	$('#myBooks').empty().html(template(data));

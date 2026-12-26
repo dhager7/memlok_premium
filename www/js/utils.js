@@ -541,7 +541,6 @@ function setSelectedFontSizes() {
         $('.iconmoonFont.ui-btn').css("font-size", app.userSession.smallFont);
         $('.smallFont').css("font-size", app.userSession.smallFont);
         $('.gameButtons').css("font-size", app.userSession.smallFont);
-        $('.jsTable-review').css("font-size", app.userSession.smallFont);
 
 
     }

@@ -2346,7 +2346,6 @@ app = {
     customCardSort: false,
     editFromReview: false,  // Custom Cards was opened from the review page
     sortBibleVerse: false,
-    isBucketChoice: true,
     uiReferenceModified: false,
     editVerse: {},
     coreEdit: false,
@@ -3746,6 +3745,7 @@ app = {
             }
             closeNav();
             mlShowPage('topics');
+            $('#topics .ml-browse-scroll').scrollTop(0); // the list keeps its place only for the Back button
             iosDeviceFixes();
         });
 
@@ -3764,6 +3764,7 @@ app = {
             }
             closeNav();
             mlShowPage('books');
+            $('#books .ml-browse-scroll').scrollTop(0); // the list keeps its place only for the Back button
             iosDeviceFixes();
         });
 
