@@ -5793,6 +5793,21 @@ html.ml-android .ml-home-row:focus:not(:focus-visible) {
     box-shadow: none;
 }
 
+/* Add a Card page. Uses the home page's rows above. */
+.ml-add-card-page {
+    padding-top: 0.5rem;
+}
+.ml-add-card-or {
+    margin-top: 1rem;
+    color: #6c6c70;
+    line-height: 1.35;
+    text-align: center;
+}
+
+html.ml-android .ml-add-card-or {
+    color: #44474e;
+}
+
 /* Card Deck page. Uses the Select Verse(s), Assign A Topic and Choose an Image styles above.
    The cards scroll under the header, and the sort buttons stay at the top of the list.
    iPhone, iPad and desktop: a rounded list, as in iOS Settings.
