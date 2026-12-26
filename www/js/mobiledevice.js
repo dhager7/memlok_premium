@@ -282,11 +282,6 @@ var mobileDevice = {
             "font-size": tempFont,
             "font-family": "sans-serif"
         });
-        $('.imageDisplayBox').css({
-            "float": "left",
-            "margin": '5px'
-        });
-
         gameButtonStyle = app.gameBtn + "rem;";
         $('.gameButtons').css({
             "font-size": gameButtonStyle,

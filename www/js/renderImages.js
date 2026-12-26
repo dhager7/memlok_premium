@@ -19,7 +19,7 @@ function searchImage() {
 
 function searchImageHaveWord() {
     app.reset = false;
-    var searchText = _.trim($('#containsWord').val());
+    var searchText = _.trim($('#verseSearchText').val());
     if (searchText.length === 0) {
         return;
     }
@@ -36,7 +36,7 @@ function searchImageHaveWord() {
 
 function searchImageFirstWord() {
     app.reset = false;
-    var searchText = _.trim($('#startWithWord').val());
+    var searchText = _.trim($('#verseSearchText').val());
     if (searchText.length === 0) {
         return;
     }
@@ -55,20 +55,14 @@ function searchImageFirstWord() {
 
 function setVersesStart() {
     app.imageSearch = 0;
-    $('#versesStartWith').removeClass('icon-radio-unchecked');
-    $('#versesStartWith').addClass('icon-circles');
-    $('#versesContain').removeClass('icon-circles');
-    $('#versesContain').addClass('icon-radio-unchecked');
-
+    chooseSegment('#versesStartWith');
+    $('#verseSearchText').attr('placeholder', 'Verse starts with...');
 }
 
 function setVersesContain() {
     app.imageSearch = 1;
-    $('#versesContain').removeClass('icon-radio-unchecked');
-    $('#versesContain').addClass('icon-circles');
-    $('#versesStartWith').removeClass('icon-circles');
-    $('#versesStartWith').addClass('icon-radio-unchecked');
-
+    chooseSegment('#versesContain');
+    $('#verseSearchText').attr('placeholder', 'Verse contains...');
 }
 
 function getMemLokImages() {
@@ -93,7 +87,7 @@ function showMemLokImagesTop() {
     if ($('#memLokImages').children().length === 0) {
         return;
     }
-    $('#startWithWord, #containsWord').blur();
+    $('#verseSearchText').blur();
     // Wait for the phone's keyboard to close, or it moves the page again
     setTimeout(function () {
         var list = $('#memlok-images')[0];
@@ -169,12 +163,6 @@ function renderImages(start, end, location, template) {
     } else {
         $(location).empty().html(template(data));
     }
-
-
-    $('.imageDisplay').css({
-        "width": app.imageWidth + 'px',
-        "height": app.imageHeight + 'px'
-    });
 
     localizeHTML(selectImageProp);
     chooseImage(app.selectedImage);
@@ -522,7 +510,8 @@ function displayImagesStart() {
     if (app.images.length >= app.imageInc) {
         setImageIndexes('start');
         setAppImageStart();
-        renderImages(app.imageStart, app.imageEnd, '#memLokImages');
+        // imageEnd is the last image's index, and renderImages() stops before its end
+        renderImages(app.imageStart, app.imageEnd + 1, '#memLokImages');
     }
 }
 

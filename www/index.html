@@ -441,190 +441,173 @@
 <section id="addNewVerseImage" data-role="page" class="userEditFontSize ui-page-theme-b ">
     <div id="addNewVerseImageHeader"></div>
 
-    <div id="chosenImages" class="add-new-verse-image"></div>
-    <div class="  d-flex flex-row text-center">
-        <button id="firstVerseImageBtn" class=" btn btn-primary  userFontSize" onclick="showFirstImage()">First Image
-        </button>
-        <button id="secondVerseImageBtn" class=" btn btn-primary  userFontSize" onclick="showSecondImage()">Second
-            Image
-        </button>
-    </div>
+    <div class="container column-center">
+        <div class="ml-image-page">
+            <h2 class="h2 text-center">Choose an Image</h2>
 
-    <div class=" userFontSize text-center mb-3 mt-2" style="clear: both; display: block;">
-        Verse Hint <span class="userFontSize text-danger font-weight-bold">(only one hint per verse)</span>
-    </div>
-    <div class=" ml-2 d-flex flex-row text-center userFontSize">
-              <textarea id="hintInput" style="width: 100%; height: 100%;"
-                        class="mr-2 userFontSize form-control form-control-hint "
-                        name="hintInput"
-                        placeholder="Enter a hint for this verse (only one hint per verse)..."
-              ></textarea>
-    </div>
-    <div>
-        <div id="generateImage" class="px-1 mt-4 text-center ui-btn-dialog-medium btn-outline-memlok userFontSize  "
-             data-toggle="collapse" data-target="#generateImageCollapse">
-            GENERATE IMAGE
-        </div>
-        <div id="generateImageCollapse" class=" panel-collapse collapse  text-center userFontSize ">
-            <p class="userFontSize centerText mb-2  ">You can modify the words for the prompt.</p>
-            <textarea id="versePrompt" style="width: 100%;" class="mr-2 mt-3 mb-3 form-control form-control-hint"
-                      name="versePrompt"
-                      placeholder="Enter first 5 to 10 words of the verse..."
-            ></textarea>
-
-            <button type="button"
-                    id="generateImageBtn"
-                    class="btn btn-primary userFontSize mb-3"
-                    onclick="generateImage()">
-                Generate Image
-            </button>
-            <div id="generateImageWorking" class="mb-3" style="display: none; clear: both;">
-                <div class="spinner-border" role="status" style="color: #ed7d31;"></div>
-                <div class="userFontSize HTMLGeneratingImage"></div>
+            <div class="ml-segments" role="group" aria-label="Image to choose">
+                <button type="button" id="firstVerseImageBtn" class="ml-segment userFontSize"
+                        onclick="showFirstImage()">First Image
+                </button>
+                <button type="button" id="secondVerseImageBtn" class="ml-segment userFontSize"
+                        onclick="showSecondImage()">Second Image
+                </button>
             </div>
-        </div>
-    </div>
-    <div id="addNewVerseImageContent" class="userEditFontSize   container  " style="clear: both; width: 100%;" data-role="content">
-        <div class=" h2 text-center">Choose an Image</div>
-        <p class="userFontSize centerText mb-2 ">Select an image from your preferred image library.</p>
-        <p class="userFontSize centerText mb-2 blue-underlined jsTipsCreatingPics ">Tips for creating great images</p>
+            <div id="chosenImages"></div>
 
-
-        <div id="showUserImages" class="px-1  text-center ui-btn-dialog-medium btn-outline-memlok   jsViewUserImages  "
-             data-toggle="collapse" data-target="#userImages">
-
-            <span class="HTMLShowUserImages userFontSize "></span><span
-                class="iconmoonFont  userFontSize icon-arrow-down5"></span>
-
-        </div>
-
-        <div id="userImages" class="scrollable-user-images collapse "></div>
-
-        <div id="importImages" class="px-1 my-2 userFontSize text-center ui-btn-dialog-medium btn-outline-memlok"
-             data-toggle="collapse" data-target="#imagesImport">
-            <span><span>IMPORT IMAGE</span></span><span class="iconmoonFont icon-arrow-down5"></span>
-
-
-        </div>
-        <div id="imagesImport" class="scrollable-user-images collapse userFontSize">
-            <p class="userFontSize centerText mb-2">For best results, choose images with a 3:2 aspect ratio and 300
-                pixels x 200 pixels.</p>
-
-            <div id="addNewImageButton"
-                 class="w-50 px-1 text-center ui-btn-dialog-medium btn-outline-memlok   userFontSize jsGetImage ">GO
+            <label for="hintInput" class="ml-image-label userFontSize HTMLVerseHintField"></label>
+            <div class="ml-ref-group">
+                <div class="ml-ref-field ml-verse-field userFontSize">
+                    <label for="hintInput" class="ml-ref-label HTMLVerseHintField"></label>
+                    <textarea id="hintInput" name="hintInput" rows="1"
+                              placeholder="Enter a hint for this verse"></textarea>
+                </div>
             </div>
-        </div>
+            <p class="ml-verse-help userFontSize HTMLVerseHintHelp"></p>
 
-        <div id="showMemLokImages" class="px-1 my-2 text-center ui-btn-dialog-medium btn-outline-memlok"
-             data-toggle="collapse" data-target="#memlok-images">
-            <span><span class=" userFontSize">VERSE IMAGES</span></span><span
-                class=" userFontSize iconmoonFont icon-arrow-down5"></span>
-
-
-        </div>
-
-
-        <div id="memlok-images" class="scrollable-memlok-images collapse userFontSize mainContent">
-
-
-            <div class="container">
-                <div class="row mt-2">
-                    <div id="versesStartWith" class="icomoonFont icon-circles col-1 ml-center-all"
-                         style="font-size: 2rem;" onclick="setVersesStart()"></div>
-                    <div class="col-10"><input id="startWithWord" onclick="setVersesStart()"
-                                               class="input-border-new-image "
-                                               style="height: 3rem; font-size: 1.5rem;"
-                                               placeholder="Verse starts with ..."/></div>
-                </div>
-                <div class="row mt-2">
-                    <div id="versesContain" class="icomoonFont icon-radio-unchecked col-1 ml-center-all"
-                         style="font-size: 2rem;" onclick="setVersesContain()"></div>
-                    <div class="col-10"><input id="containsWord" onclick="setVersesContain()"
-                                               class="input-border-new-image "
-                                               style="height: 3rem; font-size: 1.5rem;"
-                                               placeholder="Verse contains..."/></div>
-                </div>
-                <div class="row mt-2 justify-content-end">
-                    <div class="col-6  px-1 ui-btn-dialog-small btn-outline-memlok userFontSize"
-                         onclick="getMemLokImages();">Search
+            <p class="ml-image-label ml-image-sources-label userFontSize HTMLImageSources"></p>
+            <div class="ml-ref-group ml-image-sources">
+                <button type="button" id="generateImage" class="ml-image-row userFontSize collapsed"
+                        data-toggle="collapse" data-target="#generateImageCollapse" aria-expanded="false"
+                        aria-controls="generateImageCollapse">
+                    <svg class="ml-image-icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M10 4l1.8 5.2L17 11l-5.2 1.8L10 18l-1.8-5.2L3 11l5.2-1.8zM18.5 3v4M16.5 5h4M18.5 16v4M16.5 18h4"/>
+                    </svg>
+                    <span class="ml-image-row-text">Generate Image</span>
+                </button>
+                <div id="generateImageCollapse" class="collapse">
+                    <div class="ml-image-panel">
+                        <p class="userFontSize">You can modify the words for the prompt.</p>
+                        <div class="ml-ref-group">
+                            <div class="ml-ref-field ml-verse-field userFontSize">
+                                <label for="versePrompt" class="ml-ref-label HTMLImagePromptField"></label>
+                                <textarea id="versePrompt" name="versePrompt" rows="1"
+                                          placeholder="Enter first 5 to 10 words of the verse..."></textarea>
+                            </div>
+                        </div>
+                        <button type="button" id="generateImageBtn" class="ml-ref-btn ml-image-btn userFontSize"
+                                onclick="generateImage()">Generate Image
+                        </button>
+                        <div id="generateImageWorking" class="ml-image-working" style="display: none;" role="status">
+                            <div class="spinner-border"></div>
+                            <div class="userFontSize HTMLGeneratingImage"></div>
+                        </div>
                     </div>
                 </div>
 
-            </div>
-            <div id="memLokImages" class="mainContent"></div>
+                <button type="button" id="showUserImages" class="ml-image-row userFontSize collapsed jsViewUserImages"
+                        data-toggle="collapse" data-target="#userImages" aria-expanded="false"
+                        aria-controls="userImages">
+                    <svg class="ml-image-icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M7 3h12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM5 14l4.5-4.5L17 17M14 12l2.5-2.5L21 14M3 8v11a2 2 0 0 0 2 2h12"/>
+                    </svg>
+                    <span class="ml-image-row-text HTMLShowUserImages"></span>
+                </button>
+                <div id="userImages" class="scrollable-user-images collapse"></div>
 
-        </div>
+                <button type="button" id="importImages" class="ml-image-row userFontSize collapsed"
+                        data-toggle="collapse" data-target="#imagesImport" aria-expanded="false"
+                        aria-controls="imagesImport">
+                    <svg class="ml-image-icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M12 3v12M7.5 10.5 12 15l4.5-4.5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/>
+                    </svg>
+                    <span class="ml-image-row-text">Import Image</span>
+                </button>
+                <div id="imagesImport" class="collapse">
+                    <div class="ml-image-panel">
+                        <p class="userFontSize">For best results, choose images with a 3:2 aspect ratio and 300
+                            pixels x 200 pixels.</p>
+                        <button type="button" id="addNewImageButton"
+                                class="ml-ref-btn ml-image-btn userFontSize jsGetImage">Choose Photo
+                        </button>
+                    </div>
+                </div>
 
-        <div class="container">
-            <div class="d-flex justify-content-between mainContent">
-
-
-            </div>
-        </div>
-
-        <script id="image-template" type="text/x-handlebars-template">
-            <h1 class=" userFontSize">{{this.title}}</h1>
-            {{#images}}
-                <div class="verseImage{{this.id}} imageDisplayBox"><a onclick="userChooseImage({{this.id}})"><img
-                        src="{{imageDisplaySrc}}" class="imageDisplay m-1"
-                        style="width:{{this.width}}px !important;height:{{this.height}}px !important;"/></a></div>
-            {{/images}}
-        </script>
-
-        <script id="image-template-user" type="text/x-handlebars-template">
-            <h1 class=" userFontSize">{{this.title}}</h1>
-            {{#images}}
-                <div class="verseImage{{this.id}} imageDisplayBox"><a
-                        onclick=" app.importImage = true; chooseOrDeleteImage({{this.id}})"><img
-                        src="{{imageDisplaySrc}}" class="imageDisplay m-1"
-                        style="width:{{this.width}}px !important;height:{{this.height}}px !important;"/></a></div>
-            {{/images}}
-        </script>
-
-
-        <script id="image-chosen-template" type="text/x-handlebars-template" class="">
-
-
-            <div id="firstVerseImageDiv" class="">
-                <div class=" h2 text-center">First Image</div>
-                <a>
-                    <img id="firstVerseImage" class="verseImageDisplay "
-                         onclick="showSecondImage();"
-                         src="{{firstImageSrc}}"/>
-                </a>
-            </div>
-
-            <div id="secondVerseImageDiv" class="d-none ">
-                <div class=" h2 text-center">Second Image</div>
-                <div class="second-image-box">
-                    <a>
-                        <img id="secondVerseImage" class="verseImageDisplay "
-                             onclick="showFirstImage();"
-                             src="{{secondImageSrc}}"/>
-                    </a>
-                    <button type="button" id="deleteSecondImage" class="d-none" aria-label="Delete second image"
-                            onclick="confirmDeleteSecondImage()">
-                        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor"
-                             stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <path d="M3 6h18M8 6V4h8v2M6 6l1 15h10l1-15M10 11v6M14 11v6"/>
-                        </svg>
-                    </button>
+                <button type="button" id="showMemLokImages" class="ml-image-row userFontSize collapsed"
+                        data-toggle="collapse" data-target="#memlok-images" aria-expanded="false"
+                        aria-controls="memlok-images">
+                    <svg class="ml-image-icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M12 6.5C10 5 7 4.5 3 4.5v14c4 0 7 .5 9 2 2-1.5 5-2 9-2v-14c-4 0-7 .5-9 2zM12 6.5v14"/>
+                    </svg>
+                    <span class="ml-image-row-text">Verse Images</span>
+                </button>
+                <div id="memlok-images" class="scrollable-memlok-images collapse">
+                    <div class="ml-image-panel">
+                        <div class="ml-segments" role="group" aria-label="Search verses that">
+                            <button type="button" id="versesStartWith" class="ml-segment ml-segment-on userFontSize"
+                                    aria-pressed="true" onclick="setVersesStart()">Starts With
+                            </button>
+                            <button type="button" id="versesContain" class="ml-segment userFontSize"
+                                    aria-pressed="false" onclick="setVersesContain()">Contains
+                            </button>
+                        </div>
+                        <div class="ml-ref-group">
+                            <div class="ml-ref-field userFontSize">
+                                <svg class="ml-image-icon" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.5 15.5 20.5 20.5"/>
+                                </svg>
+                                <input type="search" id="verseSearchText" class="ml-topic-input" enterkeyhint="search"
+                                       autocomplete="off" aria-label="Words to search for"
+                                       placeholder="Verse starts with..."/>
+                            </div>
+                        </div>
+                        <button type="button" class="ml-ref-btn ml-image-btn userFontSize" onclick="getMemLokImages();">
+                            Search
+                        </button>
+                    </div>
+                    <div id="memLokImages"></div>
                 </div>
             </div>
-        </script>
-
-        <div id="myImages"><h1 class="userFontSize">Original Image</h1></div>
+            <button type="button" class="ml-image-link userFontSize jsTipsCreatingPics">Tips for creating great images
+            </button>
+        </div>
     </div>
 
-    <footer class="fixed-bottom bg-white pt-2 px-2 footer-safe-area">
-        <div class="d-flex justify-content-between w-100">
-            <button class="btn btn-primary jsCancelNewcard userFontSize">
-                CANCEL
-            </button>
+    <script id="image-template" type="text/x-handlebars-template">
+        <div class="ml-image-grid">
+            {{#images}}
+                <button type="button" class="ml-image-thumb verseImage{{this.id}}" aria-label="Choose image {{this.id}}"
+                        onclick="userChooseImage({{this.id}})"><img src="{{imageDisplaySrc}}" alt=""/></button>
+            {{/images}}
+        </div>
+    </script>
 
-            <button class="btn btn-primary userFontSize"
-                    onclick="previewAndSave()">
-                NEXT
+    <script id="image-template-user" type="text/x-handlebars-template">
+        <div class="ml-image-grid">
+            {{#images}}
+                <button type="button" class="ml-image-thumb verseImage{{this.id}}"
+                        aria-label="Choose or delete image {{this.id}}"
+                        onclick="app.importImage = true; chooseOrDeleteImage({{this.id}})"><img
+                        src="{{imageDisplaySrc}}" alt=""/></button>
+            {{/images}}
+        </div>
+    </script>
+
+    <script id="image-chosen-template" type="text/x-handlebars-template">
+        <div id="firstVerseImageDiv" class="ml-image-box">
+            <span class="ml-image-none userFontSize HTMLNoImageChosen"></span>
+            <img id="firstVerseImage" onclick="showSecondImage();" src="{{firstImageSrc}}" alt="First image"/>
+        </div>
+
+        <div id="secondVerseImageDiv" class="ml-image-box d-none">
+            <span class="ml-image-none userFontSize HTMLNoImageChosen"></span>
+            <img id="secondVerseImage" onclick="showFirstImage();" src="{{secondImageSrc}}" alt="Second image"/>
+            <button type="button" id="deleteSecondImage" class="d-none" aria-label="Delete second image"
+                    onclick="confirmDeleteSecondImage()">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor"
+                     stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M3 6h18M8 6V4h8v2M6 6l1 15h10l1-15M10 11v6M14 11v6"/>
+                </svg>
+            </button>
+        </div>
+    </script>
+
+    <div id="myImages"></div>
+
+    <footer class="fixed-bottom footer-safe-area ml-image-footer">
+        <div class="ml-ref-actions">
+            <button type="button" class="ml-ref-btn userFontSize jsCancelNewcard">Cancel</button>
+            <button type="button" class="ml-ref-btn ml-ref-btn-filled userFontSize" onclick="previewAndSave()">Next
             </button>
         </div>
     </footer>

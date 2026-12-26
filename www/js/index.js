@@ -218,7 +218,7 @@ function showSecondImage() {
         });
         return;
     }
-    secondImageStyle();
+    chooseSegment('#secondVerseImageBtn');
     app.importImage = false;
     $('#secondVerseImageDiv').removeClass('d-none');
     $('#firstVerseImageDiv').addClass('d-none');
@@ -260,14 +260,10 @@ function confirmDeleteSecondImage() {
     });
 }
 
-function firstImageStyle () {
-    $('#firstVerseImageBtn').css( 'color', 'blue' );
-    $('#secondVerseImageBtn').css( 'color', '#ed7d31' );
-}
-
-function secondImageStyle () {
-    $('#firstVerseImageBtn').css( 'color', '#ed7d31' );
-    $('#secondVerseImageBtn').css( 'color', 'blue' );
+// Marks one button of a two-button switch (.ml-segments) as the chosen one
+function chooseSegment(selector) {
+    $(selector).addClass('ml-segment-on').attr('aria-pressed', 'true')
+        .siblings().removeClass('ml-segment-on').attr('aria-pressed', 'false');
 }
 
 function showFirstImage() {
@@ -275,7 +271,7 @@ function showFirstImage() {
     $('#firstVerseImageDiv').removeClass('d-none');
     app.secondVerseImage = false;
     app.firstVerseImage = true;
-    firstImageStyle ();
+    chooseSegment('#firstVerseImageBtn');
 
 }
 
@@ -596,7 +592,6 @@ function iphone15fix() {
         $('.game-margin').css('margin-top', '12rem');
         $('.custom-cards-page').css('margin-top', '120');
         $('.carousel-top-margin').css('margin-top', '60');
-        $('.add-new-verse-image').css('margin-top', '140px');
         $('.sidenav').css('top', '4rem');
         $('.add-edit-user').css('padding-top', '2rem');
         $('.finished-review-margin').css('margin-top', '8rem');
@@ -639,7 +634,6 @@ function iPadFix() {
         $('.sidenav').css('top', '4rem');
         $('.ipad-nav').css('padding-top', '2rem');
         $('.add-new-verse-text').css('margin-top', '80px');
-        $('.add-new-verse-image').css('margin-top', '80px');
         $('.add-new-verse-reference').css('margin-top', '120px');
         $('.preview-and-save').css('margin-top', '80px');
         $('.formLabel').css('font-size', '2rem');
@@ -683,7 +677,6 @@ function iphone10fix() {
         $('.add-new-verse-reference').css('margin-top', '140px');
         $('.add-new-verse-text').css('margin-top', '140px');
         $('.preview-and-save').css('margin-top', '140px');
-        $('.add-new-verse-image').css('margin-top', '140px');
         $('.carousel-top-margin').css('margin-top', '45px');
         $('.game-margin').css('margin-top', '8rem');
         $('.finished-review-margin').css('margin-top', '8rem');
@@ -1755,6 +1748,9 @@ function showEditImages() {
     var source = $("#image-chosen-template").html();
     var template = Handlebars.compile(source);
     $(location).empty().html(template());
+    $('.HTMLNoImageChosen').html(HTMLProperties.HTMLNoImageChosen);
+    $('#firstVerseImageDiv').toggleClass('ml-image-empty', !(parseInt(app.editVerse.picture_id) > 0));
+    $('#secondVerseImageDiv').toggleClass('ml-image-empty', !(parseInt(app.editVerse.secondImage) > 0));
     $('#deleteSecondImage').toggleClass('d-none', !(parseInt(app.editVerse.secondImage) > 0));
     if (app.secondVerseImage === true) {
         showSecondImage();
@@ -1780,6 +1776,7 @@ function setupNewImages() {
         app.selectedImage = -1;
     }
     $('#searchText').val("");
+    fitTextBox('#hintInput');
 
 }
 
@@ -3638,6 +3635,17 @@ app = {
 
         $('#verseInput').unbind().bind('input', fitVerseText);
 
+        $('#hintInput, #versePrompt').unbind().bind('input', function () {
+            fitTextBox(this);
+        });
+
+        // Not unbind(): customizejquery.js closes the keyboard on Enter
+        $('#verseSearchText').off('keydown').on('keydown', function (event) {
+            if (event.key === 'Enter') {
+                getMemLokImages();
+            }
+        });
+
         $('.jsCheckVerseText').unbind().bind('click', function () {
             app.editVerse.scripture = $('#verseInput').val();
             setupChooseTopicPage();
@@ -3801,6 +3809,7 @@ app = {
                 app.secondVerseImage = false;
                 setupNewImages();
                 $('#versePrompt').val(app.editVerse.scripture.split(' ').slice(0, 9).toString().replace(/,/ig, " "))
+                fitTextBox('#versePrompt');
 
                 mlShowPage('addNewVerseImage');
                 showFirstImage();
@@ -4457,6 +4466,8 @@ app = {
 
         $('#memlok-images').off('shown.bs.collapse').on('shown.bs.collapse', function () {
             scrollBelowHeader('#showMemLokImages');
+        }).off('show.bs.collapse hidden.bs.collapse').on('show.bs.collapse hidden.bs.collapse', function (event) {
+            $('.ml-image-page').toggleClass('ml-image-page-scroll', event.type === 'show');
         });
 
         $('.jsViewUserImages').unbind().bind('click', function () {
@@ -5186,9 +5197,13 @@ function setUpdateFields() {
 
 }
 
-// Copies the text to its box on the Edit Verse(s) page, which memlok.css grows to fit it.
 function fitVerseText() {
-    var input = $('#verseInput');
+    fitTextBox('#verseInput');
+}
+
+// Copies the text to its box (.ml-verse-field), which memlok.css grows to fit it.
+function fitTextBox(selector) {
+    var input = $(selector);
     input.parent().attr('data-text', input.val() || input.attr('placeholder'));
 }
 
