@@ -481,11 +481,6 @@ body {
     font-family: verdana, sans-serif;
     font-weight: bold;
 }
-.createVerseForm {
-    font-size: 2rem;
-    font-family: verdana, sans-serif;
-    font-weight: bold;
-}
 
 .userFormLabel {
     display: inline-block !important;
@@ -4209,11 +4204,6 @@ header {
     padding: 3px 8px;
 }
 
-#verseInput {
-    height: 25% !important;
-    width: 100%;
-}
-
 .mainContent {
     padding-bottom: 70px;
 }
@@ -4467,7 +4457,8 @@ html.ml-android .modal {
    row, so a tap opens the phone's own picker.
    iPhone, iPad and desktop: rows in a rounded group, as in iOS Settings.
    Android (.ml-android, set in index.js): Material outlined fields. */
-#addNewVerseReference .add-new-verse-reference {
+#addNewVerseReference .add-new-verse-reference,
+#addNewVerseText .add-new-verse-text {
     max-width: 540px;
     margin-left: auto;
     margin-right: auto;
@@ -4575,7 +4566,8 @@ html.ml-android .modal {
     opacity: 1;
 }
 
-html.ml-android #addNewVerseReference .add-new-verse-reference {
+html.ml-android #addNewVerseReference .add-new-verse-reference,
+html.ml-android #addNewVerseText .add-new-verse-text {
     padding-top: 1rem;
     font-family: Roboto, sans-serif;
 }
@@ -4820,4 +4812,99 @@ html.ml-android .ml-topic-mark {
 html.ml-android .ml-topic-row > :checked ~ .ml-topic-mark {
     border-color: #1a6fb8;
     background: radial-gradient(circle, #1a6fb8 5px, transparent 5.5px);
+}
+
+/* Edit Verse(s) page (CREATE CARD and EDIT CARD). Uses the Select Verse(s) styles above.
+   The box grows with the verse: a hidden copy of the text (data-text, set by fitVerseText()
+   in index.js) sits under the textarea and gives the box its height.
+   iPhone, iPad and desktop: a rounded box with the help text under it.
+   Android: a Material outlined text field with a label and supporting text. */
+#addNewVerseText .add-new-verse-text > p {
+    margin-bottom: 0;
+}
+#addNewVerseText #addReference {
+    margin-top: 1rem;
+}
+#addNewVerseText .ml-ref-group {
+    margin: 0.75rem 0 0;
+}
+.ml-verse-field {
+    display: grid;
+    padding: 0;
+    line-height: 1.45;
+}
+.ml-verse-field::after,
+.ml-verse-field > textarea {
+    grid-area: 1 / 1;
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    min-height: 8em;
+    margin: 0;
+    padding: 14px 16px;
+    border: 0;
+    font: inherit;
+    letter-spacing: normal;
+    white-space: pre-wrap;
+    overflow-wrap: break-word;
+}
+.ml-verse-field::after {
+    content: attr(data-text) " ";
+    visibility: hidden;
+}
+.ml-verse-field > textarea {
+    height: 100%;
+    outline: 0;
+    border-radius: 0;
+    background-color: transparent;
+    color: inherit;
+    resize: none;
+    overflow: hidden;
+    scrollbar-gutter: auto;
+}
+.ml-verse-field > textarea::placeholder {
+    color: #6c6c70;
+    font-weight: 400;
+    font-style: normal;
+    opacity: 1;
+}
+.ml-verse-field:active:not(.ml-ref-disabled) {
+    background-color: transparent;
+}
+/* Only screen readers use the label here; Android shows it. */
+.ml-verse-field > .ml-ref-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    font-family: inherit;
+    font-weight: 400;
+}
+.ml-verse-help {
+    padding: 8px 16px 0;
+    color: #6c6c70;
+    line-height: 1.35;
+}
+
+html.ml-android #addNewVerseText .ml-ref-group {
+    margin: 0;
+}
+html.ml-android .ml-verse-field {
+    padding: 0;
+}
+html.ml-android .ml-verse-field:active:not(.ml-ref-disabled) {
+    background-color: transparent;
+}
+html.ml-android .ml-verse-field > .ml-ref-label {
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+    font-size: 0.75em !important; /* utils.js sets a size on every label */
+}
+html.ml-android .ml-verse-field > textarea::placeholder,
+html.ml-android .ml-verse-help {
+    color: #5f6268;
 }

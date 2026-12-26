@@ -417,31 +417,23 @@
     <div id="addNewVerseTextHeader"></div>
 
 
-    <div class="add-new-verse-text userEditFontSize container  ">
-        <div class=" h2 text-center">Edit Verse(s)</div>
-        <div class="userFontSize text-center mb-3">
-            Tap inside the content box to edit the verse(s). Inserting commas and periods will separate text passages
-            when displayed in HINTS.
+    <div class="container column-center">
+        <div class="add-new-verse-text">
+            <h2 class="h2 text-center">Edit Verse(s)</h2>
+            <p class="userFontSize text-center HTMLEditVerseInstructions"></p>
+            <p class="userFontSize empasize-text text-center" id="addReference"></p>
+            <div class="ml-ref-group">
+                <div class="ml-ref-field ml-verse-field userFontSize">
+                    <label for="verseInput" class="ml-ref-label HTMLVerseTextField"></label>
+                    <textarea id="verseInput" name="verseInput" rows="1" placeholder=""></textarea>
+                </div>
+            </div>
+            <p class="ml-verse-help userFontSize HTMLEditVerseHelp"></p>
+            <div class="ml-ref-actions">
+                <button type="button" class="ml-ref-btn userFontSize jsCancelNewcard">Cancel</button>
+                <button type="button" class="ml-ref-btn ml-ref-btn-filled userFontSize jsCheckVerseText">Next</button>
+            </div>
         </div>
-        <p class="userFontSize empasize-text text-center" id="addReference"></p>
-
-        <form>
-            <label class="createVerseForm "></label>
-            <textarea id="verseInput" style="width: 100%; height: 100%;" class=" userFontSize createVerseInputForm"
-                      name="verseInput"
-                      placeholder=""
-            ></textarea>
-
-
-            <p>&nbsp;
-            </p>
-        </form>
-
-    </div>
-    <div class="d-flex justify-content-between w-100">
-
-        <button class=" btn btn-primary  userFontSize jsCancelNewcard ">CANCEL</button>
-        <button class=" btn btn-primary jsCheckVerseText  userFontSize ">NEXT</button>
     </div>
 </section>
 

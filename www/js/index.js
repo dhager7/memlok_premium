@@ -645,7 +645,6 @@ function iPadFix() {
         $('.formLabel').css('font-size', '2rem');
         $('.formLabelEmail').css('font-size', '2rem');
         $('.formTitleEmail').css('font-size', '2rem');
-        $('.createVerseForm').css('font-size', '2rem');
         $('input').css('font-size', '2rem');
         $('.custom-cards-page').css('margin-top', '140px');
         $('.verse-select-header-6').css('height', '65px');
@@ -3637,6 +3636,8 @@ app = {
 
         });
 
+        $('#verseInput').unbind().bind('input', fitVerseText);
+
         $('.jsCheckVerseText').unbind().bind('click', function () {
             app.editVerse.scripture = $('#verseInput').val();
             setupChooseTopicPage();
@@ -3647,6 +3648,7 @@ app = {
 
         $('.jsResetVerseText').unbind().bind('click', function () {
             $('#verseInput').val(app.previewText);
+            fitVerseText();
             mlShowPage(browserHistoryBack());
 
         });
@@ -5184,12 +5186,18 @@ function setUpdateFields() {
 
 }
 
+// Copies the text to its box on the Edit Verse(s) page, which memlok.css grows to fit it.
+function fitVerseText() {
+    var input = $('#verseInput');
+    input.parent().attr('data-text', input.val() || input.attr('placeholder'));
+}
+
 function updateVerse(text) {
     $('#verseInput').val(text);
+    fitVerseText();
     app.previewText = text;
 //	renderPreviewVerse();
     mlShowPage('addNewVerseText');
- //   setHeight($('#verseInput'));
 }
 
 
