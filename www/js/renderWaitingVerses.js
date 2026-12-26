@@ -1,7 +1,13 @@
 
+function showNoWaitingVerses() {
+	$('#waitingVersesList').empty();
+	$('.jsShowWaiting').show();
+}
+
 function renderWaitingVerses (verseList, doPrint) {
 	var source = $("#waiting-verses-template").html();
 	var template;
+	var scrollPos = $('#waitingListScroll').scrollTop();
 	var data = {
 		verses: []
 	};
@@ -72,12 +78,13 @@ function renderWaitingVerses (verseList, doPrint) {
 		$('#waitingVersesList').empty().html(template(data));
 		localizeHTMLReplace(addVersesProperties);
 	} else {
-		$('#waitingVersesList').empty().html(property.noVersesWaiting);
+		showNoWaitingVerses();
 	}
 	updateAppCSS();
 	if (app.iOSLandscape === true) {
 		setAppHeight($('#waitingVersesList'));
 	}
+	$('#waitingListScroll').scrollTop(scrollPos);
 	hideFeaturesForAndroid();
 }
 
@@ -118,7 +125,7 @@ function addingCardFromWaiting (id)  {
 			return id === parseInt(verseId);
 		});
 		if (app.userPreferences.waitingVerses.length === 0){
-			$('#waitingVersesList').html(property.noVersesWaiting);
+			showNoWaitingVerses();
 		}
         memlokServer.syncToServer(app.userPreferences, syncFromServerWaitingCB);
 		app.showSeldom = false;
@@ -161,6 +168,9 @@ function deleteFromWaitList (id) {
 		app.userPreferences.waitingVerses = [];
 	}
 	$(selectorId).remove();
+	if (app.userPreferences.waitingVerses.length === 0) {
+		showNoWaitingVerses();
+	}
 	writeUserProfile();
 	app.userPreferences.waitingDeleted = id;
 	memlokServer.syncToServer(app.userPreferences, syncFromServerWaitingCB);

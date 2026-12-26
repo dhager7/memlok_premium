@@ -573,7 +573,6 @@ function iphone15fix() {
         $('.ml-nav-header-b6').css('padding-top', '50px');
         $('.add-new-verse-reference').css('margin-top', '100px');
         $('.game-margin').css('top-margin', '8rem');
-        $('.waiting-verses-list').css('margin-top', '140px');
         $('.finished-review-margin').css('margin-top', '8rem');
 
         if (app.currentPage !== "topicVerses") {
@@ -605,7 +604,6 @@ function iPadFix() {
         $('.formLabelEmail').css('font-size', '2rem');
         $('.formTitleEmail').css('font-size', '2rem');
         $('input').css('font-size', '2rem');
-        $('.waiting-verses-list').css('margin-top', '80px');
         $('.add-edit-user').css('padding-top', '2rem');
         if (screen.orientation.type.search('portrait') >= 0) {
             $('.verseImageLayout').css('height', '30rem');
@@ -629,7 +627,6 @@ function iphone10fix() {
         $('.ml-nav-header-b6').css('padding-top', 'env(safe-area-inset-top');
         $('.ml-nav-header-b6').css('height', '125px');
         $('.sticky-top').css('margin-top', '15px');
-        $('.waiting-verses-list').css('margin-top', '140px');
         $('.add-new-verse-reference').css('margin-top', '140px');
         $('.add-new-verse-text').css('margin-top', '140px');
         $('.carousel-top-margin').css('margin-top', '45px');
@@ -870,7 +867,7 @@ function addNewCard() {
         cssClass: 'btn-sm btn-info',
         action: function (dialogItself) {
             prepareWaitingList();
-            mlShowPage('waitingList');
+            openWaitingList();
 
             dialogItself.close();
         }
@@ -1134,10 +1131,7 @@ function prepareWaitingList() {
     if (waitingVerses.length > 0) {
         renderWaitingVerses(sortVerseList(waitingVerses));
     } else {
-        $('#waitingVersesList').empty();
-
-        $('.jsShowWaiting').show();
-
+        showNoWaitingVerses();
     }
 }
 
@@ -1934,6 +1928,11 @@ function addVerseEventHandlers(organization) {
     }
 }
 
+function openWaitingList() {
+    mlShowPage('waitingList');
+    $('#waitingListScroll').scrollTop(0); // the list keeps its place only for the Back button
+}
+
 function showWaitingListPage() {
     if (app.online === true) {
         if (!app.license || app.license === null) {
@@ -1944,7 +1943,7 @@ function showWaitingListPage() {
 
         } else {
             createWaitingList();
-            mlShowPage('waitingList');
+            openWaitingList();
         }
     }
 
