@@ -5316,3 +5316,55 @@ html.ml-android .ml-save-page > .ml-image-btn {
 html.ml-android .ml-save-page > .ml-ref-actions {
     margin-top: 1.5rem;
 }
+
+/* Preview page, opened by Preview on the Preview and Save page. The page is exactly as tall as
+   the screen: the card takes the space the header and the flip footer leave, so the footer is
+   always in view. The footer reaches the bottom of the screen, with the iPhone home
+   indicator over its lower edge, so it is as tall as on Android.
+   !important overrides the heights and footer position set in JS, which are estimates and
+   can be taller than the screen. */
+#addNewVersePreview.ui-page-active {
+    position: fixed;
+    top: env(safe-area-inset-top);
+    right: env(safe-area-inset-right);
+    bottom: 0;
+    left: env(safe-area-inset-left);
+    display: flex;
+    flex-direction: column;
+    width: auto;
+    min-height: 0;
+}
+#addNewVersePreview > * {
+    flex: none;
+}
+#addNewVersePreview > .image-card-area {
+    flex: 1 1 0;
+    height: auto !important;
+    min-height: 0;
+    overflow-y: auto;
+}
+#addNewVersePreview .card-background {
+    flex: 1 1 auto;
+    height: auto !important;
+}
+#addNewVersePreview #previewTextView {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    padding-bottom: 72px; /* clear of the card number */
+}
+#addNewVersePreview #previewTextView > .container:first-child {
+    display: flex;
+    flex: 1 1 0;
+    min-height: 0;
+}
+#addNewVersePreview #previewScriptureText {
+    width: 100%;
+    height: auto !important;
+}
+#addNewVersePreview .stickyFooterX {
+    position: static !important;
+}
+html.ml-android #addNewVersePreview.ui-page-active {
+    top: 0;
+}
