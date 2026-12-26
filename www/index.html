@@ -363,81 +363,57 @@
 <section id="addNewVerseReference" data-role="page" class="userEditFontSize  ui-page-theme-b">
     <div id="addNewVerseReferenceHeader"></div>
 
+    <!-- Each row shows its value in a title_* span; the select lying over the row opens the phone's own picker. -->
     <div class="container column-center">
-        <div class=" add-new-verse-reference   ">
-            <div class=" h2 text-center">Select Verse(s)</div>
-            <div class="dropdown active  ">
-                <button class="btn-margin btn btn-primary userFontSize dropdown-toggle w-75" id="translation_btn"
-                        onclick="uiReferenceModified()" data-toggle="dropdown">
-                    <i class="icon icon-envelope icon-white"></i>
-                    <span id="title_bible_text" class="HTMLVersion"></span><span class="caret"></span>
-                </button>
-                <ul id="bible_version" class="w-75 dropdown-menu  userFontSize custom-card-menu-item">
-                    <li><a class="dropdown-text">KJV</a></li>
-                    <li><a class="dropdown-text">NASB</a></li>
-                    <li><a class="dropdown-text">NIV</a></li>
-                    <li><a class="dropdown-text">NKJV</a></li>
-                    <li><a class="dropdown-text">ESV</a></li>
-                    <li><a class="dropdown-text">NLT</a></li>
-
-                </ul>
-            </div>
-            <div id="bible_book_div" class="dropdown active ">
-                <button class="btn-margin btn btn-primary  userFontSize dropdown-toggle w-75"
-                        onclick="uiReferenceModified()" id="bible_book_btn" data-toggle="dropdown">
-                    <i class="icon icon-envelope icon-white"></i>
-                    <span id="title_book_text" class="HTMLBook"></span><span class="caret"></span>
-                </button>
-                <ul id="bible_book" class="w-75 scrollable-menu  userFontSize dropdown-menu custom-card-menu-item">
-                </ul>
-            </div>
-            <div class="dropdown active  bible_chapter_div">
-                <button class="btn-margin btn btn-primary  userFontSize dropdown-toggle w-75" id="bible_chapter_btn"
-                        onclick="uiReferenceModified()" data-toggle="dropdown">
-                    <i class="icon icon-envelope icon-white"></i>
-                    <span id="title_chapter_text" class="HTMLChapter"></span><span class="caret"></span>
-                </button>
-
-                <ul id="bible_chapter" class="w-75 scrollable-menu  userFontSize dropdown-menu">
-
-                </ul>
-            </div>
-            <div class="dropdown active  reference_div">
-                <button class="btn-margin  userFontSize btn btn-primary dropdown-toggle w-75" id="verse_start_btn"
-                        onclick="uiReferenceModified()" data-toggle="dropdown">
-                    <i class="icon icon-envelope icon-white"></i>
-                    <span id="title_verse_start_text" class="HTMLFirstVerse"></span><span class="caret"></span>
-                </button>
-                <ul id="bible_verse_start" class="w-75  mt-15 userFontSize scrollable-menu dropdown-menu">
-
-                </ul>
-            </div>
-            <div class="">
-                <div class=" dropdown active ">
-                    <button class=" w-75 btn-margin btn  userFontSize btn-primary dropdown-toggle" id="verse_end_btn"
-                            onclick="uiReferenceModified()" data-toggle="dropdown">
-                        <span id="title_verse_end_text" class="HTMLLastVerse"></span><span class="caret"></span>
-                    </button>
-
-                    <ul id="bible_verse_end" class="w-75  mt-8 userFontSize scrollable-menu dropdown-menu">
-                    </ul>
-
+        <div class="add-new-verse-reference">
+            <h2 class="h2 text-center">Select Verse(s)</h2>
+            <div class="ml-ref-group">
+                <div class="ml-ref-field userFontSize">
+                    <span id="bible_version_label" class="ml-ref-label HTMLVersion"></span>
+                    <span class="ml-ref-value" aria-hidden="true"><span id="title_bible_text"></span><span class="ml-ref-placeholder"></span></span>
+                    <span class="ml-ref-arrow" aria-hidden="true"></span>
+                    <select id="bible_version" class="ml-ref-select" aria-labelledby="bible_version_label">
+                        <option value="KJV">KJV</option>
+                        <option value="NASB">NASB</option>
+                        <option value="NIV">NIV</option>
+                        <option value="NKJV">NKJV</option>
+                        <option value="ESV">ESV</option>
+                        <option value="NLT">NLT</option>
+                    </select>
                 </div>
-
+                <div class="ml-ref-field userFontSize">
+                    <span id="bible_book_label" class="ml-ref-label HTMLBook"></span>
+                    <span class="ml-ref-value" aria-hidden="true"><span id="title_book_text"></span><span class="ml-ref-placeholder"></span></span>
+                    <span class="ml-ref-arrow" aria-hidden="true"></span>
+                    <select id="bible_book" class="ml-ref-select" aria-labelledby="bible_book_label"></select>
+                </div>
             </div>
-
-
+            <div class="ml-ref-group">
+                <div class="ml-ref-field userFontSize">
+                    <span id="bible_chapter_label" class="ml-ref-label HTMLChapter"></span>
+                    <span class="ml-ref-value" aria-hidden="true"><span id="title_chapter_text"></span><span class="ml-ref-placeholder"></span></span>
+                    <span class="ml-ref-arrow" aria-hidden="true"></span>
+                    <select id="bible_chapter" class="ml-ref-select" aria-labelledby="bible_chapter_label"></select>
+                </div>
+                <div class="ml-ref-field userFontSize">
+                    <span id="bible_verse_start_label" class="ml-ref-label HTMLFirstVerse"></span>
+                    <span class="ml-ref-value" aria-hidden="true"><span id="title_verse_start_text"></span><span class="ml-ref-placeholder"></span></span>
+                    <span class="ml-ref-arrow" aria-hidden="true"></span>
+                    <select id="bible_verse_start" class="ml-ref-select" aria-labelledby="bible_verse_start_label"></select>
+                </div>
+                <div class="ml-ref-field userFontSize">
+                    <span id="bible_verse_end_label" class="ml-ref-label HTMLLastVerse"></span>
+                    <span class="ml-ref-value" aria-hidden="true"><span id="title_verse_end_text"></span><span class="ml-ref-placeholder"></span></span>
+                    <span class="ml-ref-arrow" aria-hidden="true"></span>
+                    <select id="bible_verse_end" class="ml-ref-select" aria-labelledby="bible_verse_end_label"></select>
+                </div>
+            </div>
+            <div class="ml-ref-actions">
+                <button type="button" class="ml-ref-btn userFontSize jsCancelNewcardBegin">Cancel</button>
+                <button type="button" id="refSaveBtn"
+                        class="ml-ref-btn ml-ref-btn-filled userFontSize jsCheckVerseReference">Next</button>
+            </div>
         </div>
-    </div>
-    <div class="d-flex justify-content-between w-100">
-        <button class="btn btn-primary userFontSize jsCancelNewcardBegin">
-            CANCEL
-        </button>
-
-        <button id="refSaveBtn"
-                class="btn btn-primary userFontSize jsCheckVerseReference">
-            NEXT
-        </button>
     </div>
 </section>
 

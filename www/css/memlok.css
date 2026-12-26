@@ -4506,3 +4506,197 @@ html.ml-android .modal {
         font-size: 26px;
     }
 }
+
+/* Select Verse(s) page (CREATE CARD and EDIT CARD). A see-through <select> covers each
+   row, so a tap opens the phone's own picker.
+   iPhone, iPad and desktop: rows in a rounded group, as in iOS Settings.
+   Android (.ml-android, set in index.js): Material outlined fields. */
+#addNewVerseReference .add-new-verse-reference {
+    max-width: 540px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-bottom: 1.5rem;
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+}
+.ml-ref-group {
+    margin: 1.25rem 0;
+    border-radius: 12px;
+    background-color: #f2f2f7;
+    overflow: hidden;
+}
+.ml-ref-field {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 50px;
+    padding: 8px 14px 8px 16px;
+    line-height: 1.3;
+    color: #000000;
+}
+.ml-ref-field + .ml-ref-field::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 16px;
+    right: 0;
+    border-top: 1px solid #d1d1d6;
+}
+.ml-ref-value {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding-left: 12px;
+    text-align: right;
+    color: #1a6fb8;
+}
+.ml-ref-field:not(.ml-ref-empty) .ml-ref-placeholder,
+.ml-ref-empty .ml-ref-value > :first-child {
+    display: none;
+}
+.ml-ref-empty .ml-ref-value {
+    color: #6c6c70;
+}
+.ml-ref-arrow {
+    flex: none;
+    width: 12px;
+    height: 18px;
+    margin-left: 8px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 18' fill='none' stroke='%236c6c70' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 6.5 6 2.5l4 4M2 11.5l4 4 4-4'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.ml-ref-select {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    font-size: 16px;
+    cursor: pointer;
+}
+.ml-ref-select:disabled {
+    cursor: default;
+}
+.ml-ref-disabled > span {
+    opacity: 0.4;
+}
+.ml-ref-field:active:not(.ml-ref-disabled) {
+    background-color: #e5e5ea;
+}
+.ml-ref-field:focus-within {
+    box-shadow: inset 0 0 0 2px #1a6fb8;
+    border-radius: 12px;
+}
+.ml-ref-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 1.5rem;
+}
+.ml-ref-btn {
+    flex: 1 1 0;
+    min-height: 50px;
+    padding: 8px 20px;
+    border: 0;
+    border-radius: 12px;
+    background-color: #e9e9ee;
+    color: #1a6fb8;
+    font-family: inherit;
+    font-weight: 600;
+}
+.ml-ref-btn-filled {
+    background-color: #1a6fb8;
+    color: #ffffff;
+}
+.ml-ref-btn:active {
+    opacity: 0.7;
+}
+.ml-ref-btn:focus-visible {
+    outline: 2px solid #1a6fb8;
+    outline-offset: 2px;
+}
+.ml-ref-btn:disabled {
+    background-color: #e9e9ee;
+    color: #8e8e93;
+    opacity: 1;
+}
+
+html.ml-android #addNewVerseReference .add-new-verse-reference {
+    padding-top: 1rem;
+    font-family: Roboto, sans-serif;
+}
+html.ml-android .ml-ref-group {
+    margin: 0;
+    border-radius: 0;
+    background-color: transparent;
+    overflow: visible;
+}
+html.ml-android .ml-ref-field {
+    min-height: 56px;
+    margin-top: 20px;
+    padding: 12px 12px 12px 16px;
+    border: 1px solid #74777f;
+    border-radius: 4px;
+}
+html.ml-android .ml-ref-field::before {
+    content: none;
+}
+html.ml-android .ml-ref-label {
+    position: absolute;
+    top: 0;
+    left: 12px;
+    padding: 0 4px;
+    background-color: #ffffff;
+    color: #44474e;
+    font-size: 0.75em;
+    line-height: 1;
+    transform: translateY(-50%);
+}
+html.ml-android .ml-ref-value {
+    padding-left: 0;
+    text-align: left;
+    color: #1b1b1f;
+}
+html.ml-android .ml-ref-empty .ml-ref-value {
+    color: #5f6268;
+}
+html.ml-android .ml-ref-arrow {
+    width: 24px;
+    height: 24px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%2344474e'%3E%3Cpath d='m7 10 5 5 5-5z'/%3E%3C/svg%3E");
+}
+html.ml-android .ml-ref-disabled {
+    border-color: #c7c7ca;
+}
+html.ml-android .ml-ref-disabled > .ml-ref-label {
+    opacity: 1;
+    color: #909094;
+}
+html.ml-android .ml-ref-field:active:not(.ml-ref-disabled) {
+    background-color: #f0f4f9;
+}
+html.ml-android .ml-ref-field:focus-within {
+    border-color: #1a6fb8;
+    border-radius: 4px;
+    box-shadow: inset 0 0 0 1px #1a6fb8;
+}
+html.ml-android .ml-ref-field:focus-within > .ml-ref-label {
+    color: #1a6fb8;
+}
+html.ml-android .ml-ref-actions {
+    justify-content: flex-end;
+    gap: 8px;
+}
+html.ml-android .ml-ref-btn {
+    flex: 0 0 auto;
+    min-height: 48px;
+    padding: 8px 24px;
+    border-radius: 24px;
+    background-color: transparent;
+    font-weight: 500;
+}
+html.ml-android .ml-ref-btn-filled {
+    background-color: #1a6fb8;
+}
+html.ml-android .ml-ref-btn-filled:disabled {
+    background-color: #e3e3e6;
+    color: #8c8c90;
+}

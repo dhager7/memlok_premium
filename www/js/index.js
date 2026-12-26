@@ -839,38 +839,39 @@ function resetTranslationText() {
 
 function enableReferenceButtons() {
     if ($('#title_bible_text').html() === property.translation) {
-        $('#bible_book_btn').attr('disabled', 'disabled');
+        $('#bible_book').prop('disabled', true);
         $('#title_book_text').html(property.bibleBook);
 
     } else {
-        $('#bible_book_btn').removeAttr('disabled');
+        $('#bible_book').prop('disabled', false);
     }
 
     if ($('#title_book_text').html() === property.bibleBook) {
-        $('#bible_chapter_btn').attr('disabled', 'disabled');
+        $('#bible_chapter').prop('disabled', true);
         $('#title_chapter_text').html(property.bibleChapter);
     } else {
-        $('#bible_chapter_btn').removeAttr('disabled');
+        $('#bible_chapter').prop('disabled', false);
     }
 
     if ($('#title_chapter_text').html() === property.bibleChapter) {
-        $('#verse_start_btn').attr('disabled', 'disabled');
+        $('#bible_verse_start').prop('disabled', true);
         $('#contextRef').hide();
 
         $('#title_verse_start_text').html(property.verseStart);
     } else {
-        $('#verse_start_btn').removeAttr('disabled');
+        $('#bible_verse_start').prop('disabled', false);
         $('#contextRef').show();
     }
 
     if ($('#title_verse_start_text').html() === property.verseStart) {
-        $('#verse_end_btn').attr('disabled', 'disabled');
+        $('#bible_verse_end').prop('disabled', true);
         $('#title_verse_end_text').html(property.lastVerse);
+        $('#refSaveBtn').prop('disabled', true);
     } else {
-        $('#verse_end_btn').removeAttr('disabled');
-        $('#refSaveBtn').removeAttr('disabled');
-        $('#title_verse_end_text').removeAttr('disabled');
+        $('#bible_verse_end').prop('disabled', false);
+        $('#refSaveBtn').prop('disabled', false);
     }
+    showReferenceFields();
 }
 
 // Fills in a topic for a new card, unless the user has already picked or typed another one.
@@ -1004,12 +1005,7 @@ function setReferenceValues(verse) {
 //		$('#title_verse_separator').html(app.refPageText.separator);
         $('#title_verse_end_text').html(app.refPageText.endVerse);
 
-        chapterNumHtml();
-        startVerseHtml();
-        endVerseHtml();
-        $('#verse_seperator').html('<li><a  class="dropdown-text">-</a></li><li><a class="dropdown-text">,</a></li>');
-        setReferenceCallbacks();
-
+        showReferenceFields();
     }
 
 }
@@ -1022,60 +1018,56 @@ function resetReferenceValues() {
     $('#title_verse_start_text').html(app.refPageText.startVerse);
 //		$('#title_verse_separator').html(app.refPageText.separator);
     $('#title_verse_end_text').html(app.refPageText.endVerse);
-
+    showReferenceFields();
 
 }
 
 
-function startVerseHtml() {
-    var book = $('#title_book_text').html();
-    var bookPos = bibleBooks.en.indexOf(book);
-    var bookChapters = mlConstants.bibleVersesPerChapter[bookPos];
-    var chapter = parseInt($('#title_chapter_text').html());
-    var chapterVerseNum = bookChapters[chapter - 1];
-    var pos = 0;
-    var verseHTML = '';
-    while (pos < chapterVerseNum) {
-        pos++;
-        verseHTML += '<li  ><a class="dropdown-text" >' + pos + '</a></li>';
-    }
-    $('#bible_verse_start').html(verseHTML);
+// Number of verses in each chapter of a book
+function getBookChapters(book) {
+    return mlConstants.bibleVersesPerChapter[bibleBooks.en.indexOf(book)] || [];
 }
 
-function chapterNumHtml() {
-    var book = $('#title_book_text').html();
-    var bookPos = bibleBooks.en.indexOf(book);
-    var bookChapters = mlConstants.bibleVersesPerChapter[bookPos];
-    var chaptersHTML = '';
-    var pos = 0;
-
-    if (!bookChapters) {
-        bookChapters = [1];
-    }
-    while (pos < bookChapters.length) {
-        pos++;
-        chaptersHTML += '<li><a class="dropdown-text">' + pos + '</a></li>';
-
-    }
-
-    $('#bible_chapter').html(chaptersHTML);
+function numberOptions(first, last) {
+    return _.map(_.range(first, last + 1), function (number) {
+        return '<option value="' + number + '">' + number + '</option>';
+    }).join('');
 }
 
-function endVerseHtml() {
-    var book = $('#title_book_text').html();
-    var bookPos = bibleBooks.en.indexOf(book);
-    var bookChapters = mlConstants.bibleVersesPerChapter[bookPos];
-    var chapter = parseInt($('#title_chapter_text').html());
-    var chapterVerseNum = bookChapters[chapter - 1];
-    var verseHTML = '';
-    var pos = parseInt($('#title_verse_start_text').html());
-    while (pos <= chapterVerseNum) {
-
-        verseHTML += '<li ><a class="dropdown-text">' + pos + '</a></li>';
-        pos++;
+// Fills a list on the Select Verse(s) page, only when its choices have changed.
+function fillReferenceSelect(id, optionsHTML) {
+    var select = $(id);
+    if (select.data('options') !== optionsHTML) {
+        select.data('options', optionsHTML);
+        select.html('<option value="" disabled hidden></option>' + optionsHTML);
     }
+}
 
-    $('#bible_verse_end').html(verseHTML);
+function showReferenceField(id, titleId, emptyText, placeholder) {
+    var value = $(titleId).html();
+    var empty = value === emptyText || value === '';
+    var field = $(id).closest('.ml-ref-field');
+    $(id).val(empty ? '' : value);
+    field.toggleClass('ml-ref-empty', empty);
+    field.toggleClass('ml-ref-disabled', $(id).prop('disabled'));
+    field.find('.ml-ref-placeholder').text(placeholder);
+}
+
+// Makes the lists on the Select Verse(s) page match the reference held in the title_* spans.
+function showReferenceFields() {
+    var chapters = getBookChapters($('#title_book_text').html());
+    var verses = chapters[parseInt($('#title_chapter_text').html()) - 1] || 0;
+    var firstVerse = parseInt($('#title_verse_start_text').html()) || 1;
+
+    fillReferenceSelect('#bible_chapter', numberOptions(1, chapters.length));
+    fillReferenceSelect('#bible_verse_start', numberOptions(1, verses));
+    fillReferenceSelect('#bible_verse_end', numberOptions(firstVerse, Math.max(verses, firstVerse - 1)));
+
+    showReferenceField('#bible_version', '#title_bible_text', property.translation, property.chooseValue);
+    showReferenceField('#bible_book', '#title_book_text', property.bibleBook, property.chooseValue);
+    showReferenceField('#bible_chapter', '#title_chapter_text', property.bibleChapter, property.chooseValue);
+    showReferenceField('#bible_verse_start', '#title_verse_start_text', property.verseStart, property.chooseValue);
+    showReferenceField('#bible_verse_end', '#title_verse_end_text', property.lastVerse, property.optionalValue);
 }
 
 function setupBookFilter() {
@@ -1084,118 +1076,44 @@ function setupBookFilter() {
 }
 
 function setupReferencePage() {
-    var bookHTML = '',
-        bookPos = 0,
-        bookChapters;
-    _.forEach(bibleBooks.en, function (book, loc) {
-        bookHTML += '<li><a class="dropdown-text">' + book + '</a></li>';
+    var bookOptions = _.map(bibleBooks.en, function (book) {
+        return '<option value="' + book + '">' + book + '</option>';
     });
-    $('#refSaveBtn').attr('disabled', 'disabled');
+    var newTestament = bibleBooks.en.indexOf('Matthew');
     var bibleVersion = mlConstants.bgversions[parseInt(app.userPreferences.version)];
+
+    fillReferenceSelect('#bible_book',
+        '<optgroup label="' + property.oldTestament + '">' + bookOptions.slice(0, newTestament).join('') + '</optgroup>' +
+        '<optgroup label="' + property.newTestament + '">' + bookOptions.slice(newTestament).join('') + '</optgroup>');
     $('#title_bible_text').text(bibleVersion);
     enableReferenceButtons();
-    $('#bible_book').html(bookHTML);
-    $('#bible_book li > a').click(function () {
-        $('#refSaveBtn').attr('disabled', 'disabled');
-        $('#title_book_text').text($(this).html());
-        $('#bible_chapter_btn').attr('disabled', 'disabled');
-        $('#title_chapter_text').html(property.bibleChapter);
-
-        enableReferenceButtons();
-        chapterNumHtml();
-
-        $('#bible_chapter li > a').click(function () {
-            var newPos;
-            var chapter, chapterVerseNum;
-            $('#refSaveBtn').attr('disabled', 'disabled');
-            $('#title_chapter_text').text($(this).html());
-            $('#verse_start_btn').attr('disabled', 'disabled');
-            $('#title_verse_start_text').html(property.verseStart);
-            $('#title_verse_end_text').html(property.verseEnd);
-            enableReferenceButtons();
-            startVerseHtml();
-            $('#bible_verse_start li > a').click(function () {
-                $('#refSaveBtn').removeAttr('disabled');
-                $('#title_verse_start_text').text($(this).html());
-                $('#title_verse_end_text').html(property.lastVerse);
-                newPos = parseInt($(this).html());
-//				$('#verse_separator_btn').removeAttr('disabled');
-//				$('#title_verse_separator').html(property.verseSeparator);
-                chapter = parseInt($(this).html());
-                var book = $('#title_book_text').html();
-                bookPos = bibleBooks.en.indexOf(book);
-                bookChapters = mlConstants.bibleVersesPerChapter[bookPos];
-                chapterVerseNum = bookChapters[chapter - 1];
-                newPos = parseInt($('#title_verse_start_text').html());
-                if (newPos < chapterVerseNum) {
-                    enableReferenceButtons();
-                }
-                enableReferenceButtons();
-                endVerseHtml();
-                $('#bible_verse_end li > a').click(function () {
-                    $('#title_verse_end_text').text($(this).html());
-                    enableReferenceButtons();
-                });
-            });
-
-        });
-    });
+    setReferenceCallbacks();
 }
 
-
+// Choosing a value clears the ones below it, which depend on it.
 function setReferenceCallbacks() {
-    $('#bible_book li > a').click(function () {
-        var chaptersHTML = '',
-            pos = 0;
-        $('#refSaveBtn').attr('disabled', 'disabled');
-        $('#title_book_text').text($(this).html());
-        $('#bible_chapter_btn').attr('disabled', 'disabled');
-        $('#title_chapter_text').html(property.bibleChapter);
-
-        enableReferenceButtons();
-        chapterNumHtml();
-        setReferenceCallbacks();
-
-    });
-
-    $('#bible_chapter li > a').click(function () {
-        $('#refSaveBtn').attr('disabled', 'disabled');
-        $('#title_chapter_text').text($(this).html());
-        $('#verse_start_btn').attr('disabled', 'disabled');
-        $('#title_verse_start_text').html(property.verseStart);
-        enableReferenceButtons();
-        startVerseHtml();
-        setReferenceCallbacks();
-
-
-    });
-
-    $('#bible_verse_end li > a').click(function () {
-        $('#title_verse_end_text').text($(this).html());
-        enableReferenceButtons();
-        setReferenceCallbacks();
-    });
-
-
-    $('#bible_verse_start li > a').click(function () {
-        var chapterVerseNum;
-        var book = $('#title_book_text').html();
-        var bookPos = bibleBooks.en.indexOf(book);
-        var bookChapters = mlConstants.bibleVersesPerChapter[bookPos];
-        var chapter = parseInt($('#title_chapter_text').html());
-        var pos = parseInt($('#title_verse_start_text').html());
-        $('#refSaveBtn').removeAttr('disabled');
-        $('#title_verse_start_text').text($(this).html());
-
-        chapterVerseNum = bookChapters[chapter - 1];
-        if (pos < chapterVerseNum) {
+    function onChoose(id, titleId, clearNext) {
+        $(id).off('change').on('change', function () {
+            uiReferenceModified();
+            $(titleId).text($(this).val());
+            if (clearNext) {
+                clearNext();
+            }
             enableReferenceButtons();
-        }
-        $('#verse_seperator').html('<li><a class="dropdown-text">-</a></li><li><a class="dropdown-text">,</a></li>');
-        setReferenceCallbacks();
+        });
+    }
 
+    onChoose('#bible_version', '#title_bible_text');
+    onChoose('#bible_book', '#title_book_text', function () {
+        $('#title_chapter_text').html(property.bibleChapter);
     });
-
+    onChoose('#bible_chapter', '#title_chapter_text', function () {
+        $('#title_verse_start_text').html(property.verseStart);
+    });
+    onChoose('#bible_verse_start', '#title_verse_start_text', function () {
+        $('#title_verse_end_text').html(property.lastVerse);
+    });
+    onChoose('#bible_verse_end', '#title_verse_end_text');
 }
 
 
@@ -4495,11 +4413,6 @@ app = {
                 });
 
         });
-        $('#bible_version li > a').click(function () {
-            $('#title_bible_text').text($(this).html());
-            enableReferenceButtons();
-        });
-
 
         $('.jsReviewVerse').unbind().bind('click', function () {
             showVerseReview();
