@@ -229,7 +229,16 @@ function shareWithFriendsColor(inStartColor) {
 		function (base64Image) {
 			var source = $("#send-verse-content-template").html();
 			var template = Handlebars.compile(source);
-			$('#template-send-verse-content').empty().html(template());
+			var colors = [
+				{color: '#FF8888', label: 'HTMLShareRed'},
+				{color: 'lightblue', label: 'HTMLShareBlue'},
+				{color: 'lightgreen', label: 'HTMLShareGreen'},
+				{color: 'gold', label: 'HTMLShareGold'}
+			];
+			colors.forEach(function (item) {
+				item.selected = item.color === startColor ? 'true' : 'false';
+			});
+			$('#template-send-verse-content').empty().html(template({colors: colors}));
 
 			app.shareVerse.base64Image = base64Image;
 			setupSendPage(base64Image);

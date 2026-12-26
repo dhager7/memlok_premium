@@ -53,51 +53,30 @@
 
 <script id="send-verse-content-template" type="text/x-handlebars-template">
     <div id="sendUserVerse-header"></div>
-    <p class="userFontSize centerText HTMLChooseBackgroundColor"></p>
-
-    <div class="color_swatch centerText">
-		<span class=" centerText redCard" onclick="shareWithFriendsColor('#FF8888')">
-			color
-		</span>
-        <span class=" centerText blueCard" onclick="shareWithFriendsColor('lightblue')">
-			color
-		</span>
-        <span class=" centerText greenCard" onclick="shareWithFriendsColor('lightgreen')">
-			color
-		</span>
-        <span class=" centerText goldCard" onclick="shareWithFriendsColor('gold')">
-			color
-		</span>
-    </div>
-    <div id="verseToSend">
-
-        <div id="sendVerse"></div>
-    </div>
-    <div class="h2 bold-line text-center m-5">
-        Share this card by text, email or social media.
-    </div>
     <div class="container">
-        <div class="d-flex justify-content-center">
-            <div class="w-40 mt-4 ui-btn-medium-width  text-center  jsHistoryBack userFontSize ui-btn-medium  ui-btn-border-share">
-                CANCEL
+        <div class="ml-account-page ml-share-page">
+            <h2 id="shareColorLabel" class="ml-share-heading userFontSize HTMLChooseBackgroundColor"></h2>
+            <div class="ml-share-colors" role="group" aria-labelledby="shareColorLabel">
+                {{#colors}}
+                    <button type="button" class="ml-share-color" style="background-color: {{this.color}}"
+                            aria-pressed="{{this.selected}}"
+                            onclick="shareWithFriendsColor('{{this.color}}')"><span
+                            class="sr-only {{this.label}}"></span></button>
+                {{/colors}}
             </div>
-
-            <div id="renderImage"
-                 class="w-40 mt-4 ui-btn-medium-width  text-center  userFontSize ui-btn-medium ui-btn-border-share">
-                SHARE
+            <div id="sendVerse"></div>
+            <p class="ml-welcome-text userFontSize HTMLShareCardHelp"></p>
+            <div class="ml-ref-actions">
+                <button type="button" class="ml-ref-btn userFontSize jsHistoryBack HTMLCancelBtn"></button>
+                <button type="button" id="renderImage"
+                        class="ml-ref-btn ml-ref-btn-filled userFontSize HTMLShare"></button>
             </div>
         </div>
     </div>
 </script>
 
 <script id="send-verse-template" type="text/x-handlebars-template">
-
-    <div class="userFontSize sendVerseContainer">
-
-        <div class="center"><img class="img-center sendVerseImage" src="{{this.base64Image}}"/>
-
-        </div>
-    </div>
+    <img class="ml-share-card" src="{{this.base64Image}}" alt="{{this.scripture}}"/>
 </script>
 
 
