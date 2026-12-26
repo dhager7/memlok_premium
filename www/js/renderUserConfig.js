@@ -21,22 +21,9 @@ function androidNotificationMessage() {
     })
 }
 
-function toggleRotationOnOff(event) {
-    var rotationValue = true;
-    event.preventDefault();
-    if ($('#useRotateConfig').val() === 'ON') {
-        $('#useRotateConfig').val('OFF');
-    } else if ($('#useRotate').val() === 'OFF') {
-        $('#useRotateConfig').val('ON');
-    } else {
-        $('#useRotateConfig').val('ON');
-    }
-
-    if ($('#useRotateConfig').val() === 'OFF') {
-        rotationValue = false;
-    }
+function toggleRotationOnOff() {
     app.showSeldom = false;  //make sure we turn seldom view off it it is on
-    app.userPreferences.rotation = rotationValue;
+    app.userPreferences.rotation = $('#useRotateConfig').prop('checked');
     //   removeTodayDate();
     //   createTodayRotations();
     //   firstVerse();
@@ -45,51 +32,15 @@ function toggleRotationOnOff(event) {
 
 }
 
-/*function toggleBibleVersion(event) {
-	event.preventDefault();
-	var bibleVersion = 0;
-	var bibleText = '';
-	var currentVersion =  $('#bibleVersionConfig').val();
-	bibleVersion = mlConstants.versions.indexOf(currentVersion);
-	bibleVersion++;
-	if (bibleVersion > mlConstants.versions.length - 1) {
-		bibleVersion = 1;
-	}
-	bibleText = mlConstants.versions[bibleVersion];
-	$('#bibleVersionConfig').val(bibleText);
-	app.userPreferences.version = bibleVersion;
-	writeUserProfile();
-	memlokServer.syncToServer(app.userPreferences, syncFromServerHomeCB);
-}*/
-
-function toggleBibleVersion(event) {
-    event.preventDefault();
-    var bibleVersion = 0;
-    var bibleText = '';
-    var currentVersion = $('#bibleVersionConfig').val();
-    bibleVersion = mlConstants.versions.indexOf(currentVersion);
-    bibleVersion++;
-    if (bibleVersion > mlConstants.versions.length - 1) {
-        bibleVersion = 1;
-    }
-    bibleText = mlConstants.versions[bibleVersion];
-    app.versionText = bibleText;
-    $('#bibleVersionConfig').val(bibleText);
-    $('#versionConfig').val('SELECT');
-    app.userPreferences.version = bibleVersion;
-    writeUserProfile();
-    memlokServer.syncToServer(app.userPreferences, syncFromServerHomeCB);
+function showBibleVersion(version) {
+    $('#bibleVersionConfig').text(mlConstants.bgversions[version]);
 }
 
-function createTimepicker() {
-    $('#timePicker').timepicker({
-        'className': 'userFontSize',
-        'scrollDefault': 'now',
-        'disableTextInput': true,
-        'disableTouchKeyboard': true,
-        'stopScrollPropagation': true,
-        'step': 5
-    });
+// Fills a list on the Preferences page and shows its value in the row under it.
+function showPrefSelect(name, optionsHTML, value) {
+    fillReferenceSelect('#' + name + 'Select', optionsHTML);
+    $('#' + name + 'Select').val(value);
+    $('#' + name + 'Text').text(value);
 }
 
 function setupGoConfig() {
@@ -100,8 +51,7 @@ function setupGoConfig() {
         bibleVersion = 1,
         prompt,
         rotation,
-        picture,
-        speakRate;
+        picture;
 
     if (app.os !== 'android') {
         $('#androidNotification').hide();
@@ -127,9 +77,7 @@ function setupGoConfig() {
         bibleVersion = 1;
     }
 
-    bibleVersion = mlConstants.versions[bibleVersion];
-    $('#bibleVersionConfig').val(bibleVersion);
-    $('#versionConfig').val('SELECT');
+    showBibleVersion(bibleVersion);
 
     if (app.online === true) {
         setValue = true;
@@ -142,49 +90,17 @@ function setupGoConfig() {
 
     rotation = getPref('rotation');
 
-    if (rotation === 'true' || rotation === true) {
-        rotation = 'ON';
-    } else {
-        rotation = 'OFF';
-    }
-
-    $('#useRotateConfig').val(rotation);
-
-
-    //app.verseTextSlider.setValue(app.userPreferences.)
-    var reviewDaysCount = (getPref('numberOfReviewDays') || mlConstants.numberOfReviewDays);
-
-    $("#numberOfReviewDaysText").html(reviewDaysCount);
-
-    var occasionalDaysCount = (getPref('occasionalDays') || mlConstants.numOccasionalDays);
-
-    $("#daysBetweenOccasionalText").html(occasionalDaysCount);
-
-    var occasionalCardCount = (getPref('occasionalCards') || mlConstants.occasionalCards);
-
-    $("#numberOccasionalCardsText").html(occasionalCardCount);
-
-    var seldomCardCount = (getPref('seldomCards') || mlConstants.seldomCards);
-
-    $("#numberSeldomCardsText").html(seldomCardCount);
-
-    var count = (getPref('maximumCardsPD') || getPref('maximumCardsPerDay') || mlConstants.maximumCardsPD);
-
-    $("#maximumCardsPDText").html(count);
-
-    var dailyCardsCount = (getPref('dailyCardsPD') || mlConstants.dailyCardsPD);
-
-    $("#numberOfDailyCardsText").html(dailyCardsCount);
+    $('#useRotateConfig').prop('checked', rotation === 'true' || rotation === true);
 
     //$('input:radio[name=server-rotation-pref]')[setValue].checked = true;
 
     numberOfReviewDaysHtml();
     numberOfDailyCardsHtml();
     daysBetweenOccasionalHtml();
-    numberOfOccasionalCardHtml()
-    numberOfOccasionalHtml();
+    numberOfOccasionalCardHtml();
     numberOfSeldomHtml();
-    maximumCardsHtml(parseInt(dailyCardsCount));
+    maximumCardsHtml(parseInt(getPref('dailyCardsPD') || mlConstants.dailyCardsPD));
+    speakRateHtml();
 
     //$(".jsElServerRotation input[type='radio']").checkboxradio().checkboxradio("refresh");
 
@@ -199,7 +115,7 @@ function setupGoConfig() {
             if (granted) {
                 $('#notifictionSet').hide();
                 $('#reminderId').show();
-                createTimepicker();
+                showMemorizeTime(app.userPreferences.alarm || "7:00AM");
             } else {
                 $('#reminderId').hide();
                 $('#notifictionSet').hide();
@@ -210,12 +126,6 @@ function setupGoConfig() {
         $('#notifictionSet').hide();
 
     }
-
-    speakRate = getPref('speakRate');
-    if (!speakRate) {
-        speakRate = 'normal'
-    }
-    speakRateHtml(speakRate);
 }
 
 var dropDownStyle = 'style="height: 28px; width: 100px; display: flex; color: black; font-size: 24px;align-items: center;justify-content:center;"';
@@ -228,11 +138,9 @@ function callSystemDialogForLocalNotification() {
         if (granted) {
             $('#notifictionSet').hide();
             $('#reminderId').show();
-            createTimepicker();
             getMemorizeTime();
         } else {
             $('#reminderId').hide();
-            $('#notificationConfig').val('Go');
             $('#notifictionSet').show();
         }
     });
@@ -241,125 +149,56 @@ function callSystemDialogForLocalNotification() {
 }
 
 function numberOfDailyCardsHtml() {
-    var maximumCardsPD = (getPref('maximumCardsPD') || mlConstants.maximumCardsPD);
-
-    var daysHTML = '';
-    var pos = 0;
-    while (pos < maximumCardsPD) {
-        pos++;
-        daysHTML += '<li onclick="renderNumDailyCards(event);"><a ' + dropDownStyle + '>' + pos + '</a></li>';
-
-    }
-
-    $('#numberOfDailyCardsSelect').html(daysHTML);
+    var maximumCardsPD = parseInt(getPref('maximumCardsPD') || mlConstants.maximumCardsPD);
+    showPrefSelect('numberOfDailyCards', numberOptions(1, maximumCardsPD),
+        getPref('dailyCardsPD') || mlConstants.dailyCardsPD);
 }
 
 function numberOfReviewDaysHtml() {
-
-    var daysHTML = '';
-    var pos = 0;
-    while (pos < 50) {
-        pos++;
-        daysHTML += '<li onclick="renderReviewDays(event);"><a ' + dropDownStyle + '>' + pos + '</a></li>';
-
-    }
-
-    $('#numberOfReviewDaysSelect').html(daysHTML);
+    showPrefSelect('numberOfReviewDays', numberOptions(1, 50),
+        getPref('numberOfReviewDays') || mlConstants.numberOfReviewDays);
 }
 
-function speakRateHtml(speakRate) {
-    $('#speakRateText').html(speakRate);
-    var rates = ['slow', 'normal', 'fast', 'veryfast']
-    var pos = 0;
-    var speakRateHTML = '';
-    while (pos < rates.length) {
-        speakRateHTML += '<li onclick="chooseSpeakRate(event);"><a ' + dropDownStyle + '>' + rates[pos] + '</a></li>';
-        pos++;
-    }
-
-    $('#speakRateSelect').html(speakRateHTML);
+function speakRateHtml() {
+    var speakRate = getPref('speakRate') || 'normal';
+    var options = _.map(property.speakRates, function (label, rate) {
+        return '<option value="' + rate + '">' + label + '</option>';
+    }).join('');
+    showPrefSelect('speakRate', options, speakRate);
+    $('#speakRateText').text(property.speakRates[speakRate]);
 }
 
 function daysBetweenOccasionalHtml() {
-
-    var daysHTML = '';
-    var pos = 0;
-    while (pos < 10) {
-        pos++;
-        daysHTML += '<li onclick="renderOccasionalDays(event);"><a ' + dropDownStyle + '>' + pos + '</a></li>';
-
-    }
-
-    $('#daysBetweenOccasionalSelect').html(daysHTML);
+    showPrefSelect('daysBetweenOccasional', numberOptions(1, 10),
+        getPref('occasionalDays') || mlConstants.numOccasionalDays);
 }
-
 
 function numberOfOccasionalCardHtml() {
-    var maximumCardsPD = (getPref('maximumCardsPD') || mlConstants.maximumCardsPD);
-    var dailyCardsPD = (getPref('dailyCardsPD') || mlConstants.dailyCardsPD);
-    occasionalCardsMax = parseInt(maximumCardsPD) - parseInt(dailyCardsPD);
-    var daysHTML = '';
-    var pos = 0;
-    while (pos < parseInt(occasionalCardsMax)) {
-        pos++;
-        daysHTML += '<li onclick="renderNumberOfOccasionalCards(event);"><a ' + dropDownStyle + '>' + pos + '</a></li>';
-
-    }
-
-    $('#numberOccasionalCardsSelect').html(daysHTML);
-}
-
-
-function numberOfOccasionalHtml() {
-    var maximumCardsPD = (getPref('maximumCardsPD') || mlConstants.maximumCardsPD);
-    var dailyCardsPD = (getPref('dailyCardsPD') || mlConstants.dailyCardsPD);
-    occasionalCardsMax = parseInt(maximumCardsPD) - parseInt(dailyCardsPD) - 2;
-    if (occasionalCardsMax < 0) {
-        occasionalCardsMax = 2;
-    }
-    var daysHTML = '';
-    var pos = 0;
-    while (pos < occasionalCardsMax) {
-        pos++;
-        daysHTML += '<li onclick="renderNumberOfOccasionalCards(event);"><a ' + dropDownStyle + '>' + pos + '</a></li>';
-
-    }
-
-    $('#numberOfOccasionalSelect').html(daysHTML);
+    var maximumCardsPD = parseInt(getPref('maximumCardsPD') || mlConstants.maximumCardsPD);
+    var dailyCardsPD = parseInt(getPref('dailyCardsPD') || mlConstants.dailyCardsPD);
+    var occasionalCardsMax = Math.max(maximumCardsPD - dailyCardsPD, 0);
+    showPrefSelect('numberOccasionalCards', numberOptions(1, occasionalCardsMax),
+        getPref('occasionalCards') || mlConstants.occasionalCards);
 }
 
 function numberOfSeldomHtml() {
-    seldomCardsMax = app.userPreferences.verseBucket.seldom.length - 1;
+    var seldomCardsMax = app.userPreferences.verseBucket.seldom.length - 1;
     if (seldomCardsMax <= 0) {
         seldomCardsMax = mlConstants.seldomCards;
     }
-    var daysHTML = '';
-    var pos = 0;
-    while (pos <= seldomCardsMax) {
-        pos++;
-        daysHTML += '<li onclick="renderNumberOfSeldomCards(event);"><a ' + dropDownStyle + '>' + pos + '</a></li>';
-
-    }
-
-    $('#numberSeldomCardsSelect').html(daysHTML);
+    showPrefSelect('numberSeldomCards', numberOptions(1, seldomCardsMax + 1),
+        getPref('seldomCards') || mlConstants.seldomCards);
 }
 
 function maximumCardsHtml(start) {
-    var numberOfCards = '';
-    var pos = parseInt(start);
-    var posStart = pos;
-    var posEnd = pos + 100;
-    while (pos < posEnd) {
-        pos++;
-        numberOfCards += '<li onclick="renderMaximumCardsPD(event);"><a ' + dropDownStyle + '>' + pos + '</a></li>';
-
-    }
-
-    $('#maximumCardsPDSelect').html(numberOfCards);
+    var posStart = parseInt(start);
+    var options = numberOptions(posStart + 1, posStart + 100);
     var count = (getPref('maximumCardsPD') || mlConstants.maximumCardsPD);
+    showPrefSelect('maximumCardsPD', options,
+        getPref('maximumCardsPD') || getPref('maximumCardsPerDay') || mlConstants.maximumCardsPD);
     if (parseInt(count) <= posStart) {
 
-        $("#maximumCardsPDText").html(posStart + 1);
+        showPrefSelect('maximumCardsPD', options, posStart + 1);
         setPref('maximumCardsPD', posStart + 1);
         setPref('maximumCardsPerDay', posStart + 1);
         removeTodayDate();
@@ -373,25 +212,12 @@ function maximumCardsHtml(start) {
 
 
 function getMemorizeTimeStored() {
-    var memorizeTime = app.userPreferences.alarm || "7:00AM", timeTemp = 0, colonPlace, time;
+    var memorizeTime = app.userPreferences.alarm || "7:00AM";
 
-    if (memorizeTime && memorizeTime !== 'OFF' && memorizeTime.length > 0) {
+    showMemorizeTime(memorizeTime);
+    if (memorizeTime !== 'OFF') {
         setMemorizeTime(memorizeTime);
-        time = memorizeTime;
-        colonPlace = time.indexOf(':');
-        if (time.indexOf('PM') > 0) {
-
-            timeTemp = time.slice(0, colonPlace);
-            timeTemp = parseInt(timeTemp) + 12;
-            time = timeTemp.toString() + time.slice(colonPlace, colonPlace + 3)
-        } else {
-            time = time.slice(0, colonPlace + 3)
-        }
-//        createTimepicker();
-        $('#timePicker').val(memorizeTime);
-
     } else {
-        $('#timePicker').val("OFF");
         cordova.plugins.notification.local.cancelAll(function () {
         });
         cordova.plugins.notification.local.clearAll(function () {
@@ -400,25 +226,28 @@ function getMemorizeTimeStored() {
     }
 }
 
-function getMemorizeTime() {
-    var time = $('#timePicker').val();//, timeTemp=0, colonPlace;
-    /*    if (time !== 'OFF'){
-            colonPlace = time.indexOf(':');
-            if (time.indexOf('PM') > 0) {
+// The reminder is saved like 7:00am. The phone's time picker needs 07:00.
+function showMemorizeTime(time) {
+    var momentTime = moment(time, 'h:mma');
+    var hasTime = momentTime.isValid();
+    $('#timePicker').val(hasTime ? momentTime.format('HH:mm') : '');
+    $('#timePickerText').text(hasTime ? momentTime.format('h:mm A') : property.reminderOff);
+}
 
-                timeTemp = time.slice(0,colonPlace);
-                timeTemp = parseInt(timeTemp) + 12;
-                time = timeTemp.toString() + time.slice(colonPlace,colonPlace+3)
-            }
-            else {
-                time = time.slice(0,colonPlace+3)
-            }
-        }
-     */
+// The time in the picker, or the saved one if the picker was cleared
+function pickedMemorizeTime() {
+    var time = $('#timePicker').val();
+    if (!time) {
+        return app.userPreferences.alarm || "7:00AM";
+    }
+    return moment(time, 'HH:mm').format('h:mma');
+}
+
+function getMemorizeTime() {
+    var time = pickedMemorizeTime();
     app.userPreferences.alarm = time;
     writeUserProfile();
     memlokServer.syncToServer(app.userPreferences, syncFromServerHomeCB);
-//    createTimepicker();
     setMemorizeTime(time);
 }
 
@@ -473,11 +302,11 @@ function updateVerseBucket(prefs, count) {
 
 }
 
-function renderNumDailyCards(event) {
-    $("#numberOfDailyCardsText").html(event.target.innerHTML);
-    setPref('dailyCardsPD', event.target.innerHTML);
-    maximumCardsHtml(parseInt(event.target.innerHTML));
-    updateVerseBucket(app.userPreferences, parseInt(event.target.innerHTML));
+function renderNumDailyCards(value) {
+    $("#numberOfDailyCardsText").text(value);
+    setPref('dailyCardsPD', value);
+    maximumCardsHtml(parseInt(value));
+    updateVerseBucket(app.userPreferences, parseInt(value));
     //removeTodayDate();
     //createTodayRotations();
 
@@ -486,52 +315,47 @@ function renderNumDailyCards(event) {
 
 }
 
-function renderReviewDays(event) {
-    $("#numberOfReviewDaysText").html(event.target.innerHTML);
-    setPref('numberOfReviewDays', event.target.innerHTML);
-    maximumCardsHtml(parseInt(event.target.innerHTML));
-    //   removeTodayDate();
-    //   createTodayRotations();
-//	updateVerseBucket(app.userPreferences, parseInt(event.target.innerHTML));
-    //  memlokServer.syncToServer(app.userPreferences, syncFromServerHomeCB);
-
-
+function renderReviewDays(value) {
+    $("#numberOfReviewDaysText").text(value);
+    setPref('numberOfReviewDays', value);
+    writeUserProfile();
+    memlokServer.syncToServer(app.userPreferences, syncFromServerHomeCB);
 }
 
-function chooseSpeakRate(event) {
-    $("#speakRateText").html(event.target.innerHTML);
+function chooseSpeakRate(value) {
+    $("#speakRateText").text(property.speakRates[value]);
 
-    setPref('speakRate', event.target.innerHTML);
-//	updateVerseBucket(app.userPreferences, parseInt(event.target.innerHTML));
+    setPref('speakRate', value);
+//	updateVerseBucket(app.userPreferences, parseInt(value));
     memlokServer.syncToServer(app.userPreferences, syncFromServerHomeCB);
 
 
 }
 
-function renderOccasionalDays(event) {
-    $("#daysBetweenOccasionalText").html(event.target.innerHTML);
-    setPref('occasionalDays', event.target.innerHTML);
+function renderOccasionalDays(value) {
+    $("#daysBetweenOccasionalText").text(value);
+    setPref('occasionalDays', value);
 
     memlokServer.syncToServer(app.userPreferences, syncFromServerHomeCB);
 }
 
-function renderNumberOfOccasionalCards(event) {
-    $("#numberOccasionalCardsText").html(event.target.innerHTML);
-    setPref('occasionalCards', event.target.innerHTML);
+function renderNumberOfOccasionalCards(value) {
+    $("#numberOccasionalCardsText").text(value);
+    setPref('occasionalCards', value);
     syncUser();
     memlokServer.syncToServer(app.userPreferences, syncFromServerHomeUpdateCB);
 }
 
-function renderNumberOfSeldomCards(event) {
-    $("#numberSeldomCardsText").html(event.target.innerHTML);
-    setPref('seldomCards', event.target.innerHTML);
+function renderNumberOfSeldomCards(value) {
+    $("#numberSeldomCardsText").text(value);
+    setPref('seldomCards', value);
     memlokServer.syncToServer(app.userPreferences, syncFromServerHomeUpdateCB);
 }
 
-function renderMaximumCardsPD(event) {
-    $("#maximumCardsPDText").html(event.target.innerHTML);
-    setPref('maximumCardsPD', event.target.innerHTML);
-    setPref('maximumCardsPerDay', event.target.innerHTML);
+function renderMaximumCardsPD(value) {
+    $("#maximumCardsPDText").text(value);
+    setPref('maximumCardsPD', value);
+    setPref('maximumCardsPerDay', value);
     numberOfOccasionalCardHtml();
     writeUserProfile();
     app.forceReviewUpdate = true;

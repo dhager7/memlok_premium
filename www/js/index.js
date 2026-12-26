@@ -1944,7 +1944,7 @@ function jsHistoryBackConfig(page) {
     }
     memlokServer.syncToServer(app.userPreferences, syncFromServerHomeCB);
     mlShowPage(browserHistoryBack());
-    $('#bibleVersionConfig').val(app.newUserVersion);
+    showBibleVersion(app.newVersion);
 }
 
 function addVerseEventHandlers(organization) {
@@ -3367,10 +3367,6 @@ app = {
         var backPage;
 
 
-        $(document).on('focus', '.timepicker', function () {
-            $(this).timepicker();
-        });
-
         if (app.backbuttonEvent) {
             document.addEventListener("backbutton", function (event) {
                 event.stopPropagation();
@@ -3776,15 +3772,13 @@ app = {
             tellAFriendMenu();
         });
 
-        $('#timePicker').unbind().bind('change', function () {
-            event.stopPropagation();
-            $('.ui-timepicker-wrapper').hide();
-
-            getMemorizeTime();
-        });
-        $('.ui-timepicker-wrapper').unbind().bind('click', function () {
-            event.stopPropagation();
-            $('.ui-timepicker-wrapper').hide();
+        // An iPhone reports every turn of the time wheels, so save once they stop.
+        var saveMemorizeTime = _.debounce(getMemorizeTime, 1000);
+        $('#timePicker').off('change blur').on('change', function () {
+            showMemorizeTime(pickedMemorizeTime());
+            saveMemorizeTime();
+        }).on('blur', function () {
+            saveMemorizeTime.flush();
         });
         $('.jsAddImage').unbind().bind('click', function () {
             addImageSave();
@@ -4324,10 +4318,6 @@ app = {
             displayCurrentList();
             $('.jsElManyImages').hide();
             $('.jsElOneImage').show();
-        });
-
-        $("#timePicker").on("keydown", function (e) {
-            e.preventDefault();
         });
 
         $('.jsHistoryBackGame').unbind().bind('click', function () {
@@ -5147,46 +5137,36 @@ app = {
             }
         });
 
-        $(".jsUpdateUserSubmit").unbind().bind('click', function () {
-            var newPassword, newPassword2, userId, password, email;
+        // Each Update button on the Account page sends only its own form. The server takes the email
+        // address and the password together, so the other one goes along as it already is.
+        $(".jsUpdateEmailSubmit").unbind().bind('click', function () {
+            var email = _.trim($("#newEmail").val());
             event.stopPropagation();
-            newPassword = _.trim($("#newUpdatePassword").val());
-            newPassword2 = _.trim($("#newUpdatePassword2").val());
 
-            password = $("#oldPassword").val();
-            if (_.trim(password).length === 0) {
-                password = $("#userPassword").val();
+            if (!validator.isEmail(email)) {
+                memlokAlert(property.recoveryEmailNotValid);
+                return;
             }
 
-            if (newPassword.length > 0) {
-                if (!validator.isLength(newPassword, 6)) {
-                    memlokAlert(property.passNotLongEnough);
-                    return;
-                }
+            memlokServer.updateUser(app.userPreferences.userId, $("#userPassword").val(), app.userPreferences.password, email, updateSuccessCB, updateErrorCB);
+        });
 
-                if (newPassword != newPassword2) {
-                    memlokAlert(property.noMatchUpdatePassword);
-                    return;
+        $(".jsUpdatePasswordSubmit").unbind().bind('click', function () {
+            var newPassword = _.trim($("#newUpdatePassword").val()),
+                newPassword2 = _.trim($("#newUpdatePassword2").val());
+            event.stopPropagation();
 
-                }
+            if (!validator.isLength(newPassword, 6)) {
+                memlokAlert(property.passNotLongEnough);
+                return;
             }
 
-            if (newPassword.length === 0) newPassword = app.userPreferences.password;
-            $("#noMatchPassword").addClass("clear");
-            userId = app.userPreferences.userId;
-            email = _.trim($("#newEmail").val());
-            if (email.length === 0) {
-                email = app.userPreferences.email;
-            } else {
-                if (!validator.isEmail(email)) {
-                    memlokAlert(property.recoveryEmailNotValid);
-                    event.stopPropagation();
-                    return;
-                }
+            if (newPassword !== newPassword2) {
+                memlokAlert(property.noMatchUpdatePassword);
+                return;
             }
 
-            memlokServer.updateUser(userId, password, newPassword, email, updateSuccessCB, updateErrorCB);
-
+            memlokServer.updateUser(app.userPreferences.userId, $("#oldPassword").val(), newPassword, app.userPreferences.email, updateSuccessCB, updateErrorCB);
         });
     }
 };
