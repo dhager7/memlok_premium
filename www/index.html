@@ -142,26 +142,50 @@
 <section id="previewAndSave" data-role="page" class="userFontSize ui-page-theme-b">
     <div id="previewAndSave-header" class="template-nav-header"></div>
 
-
-    <div class="container  preview-and-save">
-        <div class="H1 text-center mx-1">
-            Preview and Save
-        </div>
-        <div class="userFontSize text-center mx-1">
-            Tap the PREVIEW button to view your custom card. If you like your new card, tap the SAVE button to save the
-            card to your custom card library.
+    <div class="container column-center">
+        <div class="ml-save-page">
+            <h2 class="h2 text-center">Preview and Save</h2>
+            <p class="userFontSize text-center HTMLPreviewSaveInstructions"></p>
+            <div id="cardSummary"></div>
+            <button type="button" class="ml-ref-btn ml-image-btn userFontSize" onclick="showVerseReview();">Preview</button>
+            <div class="ml-ref-actions">
+                <button type="button" class="ml-ref-btn userFontSize jsCancelNewcard">Cancel</button>
+                <button type="button" class="ml-ref-btn ml-ref-btn-filled userFontSize jsElSaveVerseNew jsSaveVerse">Save</button>
+                <button type="button" class="ml-ref-btn ml-ref-btn-filled userFontSize jsElSaveVerseEdit jsSaveVerseEdit">Save</button>
+                <button type="button" class="ml-ref-btn ml-ref-btn-filled userFontSize jsElShowCoreEdit jsSaveVerseCoreUpdate">Save</button>
+            </div>
         </div>
     </div>
 
-
-    <div class=" container d-flex flex-row text-center">
-
-        <button class=" btn btn-primary jsCancelNewcard ">CANCEL</button>
-        <button class=" btn btn-primary " onclick="showVerseReview();">PREVIEW</button>
-        <button class=" btn btn-primary  jsElSaveVerseNew jsSaveVerse">SAVE</button>
-        <button class=" btn btn-primary  jsElSaveVerseEdit jsSaveVerseEdit">SAVE</button>
-        <button class=" btn btn-primary  jsElShowCoreEdit jsSaveVerseCoreUpdate">SAVE</button>
-    </div>
+    <script id="card-summary-template" type="text/x-handlebars-template">
+        <div class="ml-save-images">
+            <div class="ml-image-box{{#unless hasImage}} ml-image-empty{{/unless}}">
+                <span class="ml-image-none userFontSize HTMLNoImageChosen"></span>
+                <img src="{{firstImageSrc}}" alt="First image"/>
+            </div>
+            {{#if hasSecondImage}}
+                <div class="ml-image-box">
+                    <img src="{{secondImageSrc}}" alt="Second image"/>
+                </div>
+            {{/if}}
+        </div>
+        <dl class="ml-ref-group ml-save-details userFontSize">
+            <div class="ml-save-row">
+                <dt class="HTMLReference"></dt>
+                <dd>{{cardReference}}</dd>
+            </div>
+            <div class="ml-save-row">
+                <dt class="HTMLTopicField"></dt>
+                <dd>{{cardTopic}}</dd>
+            </div>
+            {{#if cardHint}}
+                <div class="ml-save-row">
+                    <dt class="HTMLVerseHintField"></dt>
+                    <dd>{{cardHint}}</dd>
+                </div>
+            {{/if}}
+        </dl>
+    </script>
 </section>
 
 

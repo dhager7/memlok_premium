@@ -523,11 +523,29 @@ function displayForward() {
     displayImages();
 }
 
+// Shows what the card will hold on the Preview and Save page
+function renderCardSummary() {
+    var verse = app.editVerse;
+    var template = Handlebars.compile($("#card-summary-template").html());
+    var version = mlConstants.bgversions[parseInt(verse.bible_id)];
+    $('#cardSummary').empty().html(template({
+        hasImage: parseInt(verse.picture_id) > 0,
+        hasSecondImage: parseInt(verse.secondImage) > 0,
+        cardReference: generateReference(verse) + (version ? ' (' + version + ')' : ''),
+        cardTopic: verse.topic,
+        cardHint: _.trim(verse.hint)
+    }));
+    ['HTMLNoImageChosen', 'HTMLReference', 'HTMLTopicField', 'HTMLVerseHintField'].forEach(function (name) {
+        $('#cardSummary .' + name).html(HTMLProperties[name]);
+    });
+}
+
 function previewAndSave() {
 
 //	app.editVerse.picture_id = app.selectedImage;
     if (app.editVerse.picture_id >= 0) {
         app.editVerse.hint = $('#hintInput').val();
+        renderCardSummary();
         mlShowPage('previewAndSave');
     } else {
         BootstrapDialog.show({

@@ -465,6 +465,7 @@ var HTMLProperties = {
 	HTMLImageSources: 'Select an image from your preferred image library.',
 	HTMLImagePromptField: 'Prompt',
 	HTMLNoImageChosen: 'No image chosen',
+	HTMLPreviewSaveInstructions: 'Tap Preview to view your custom card. If you like it, tap Save to save it to your custom card library.',
 	HTMLEditVerseHelp: 'Commas and periods separate the text into passages when it is displayed in HINTS.',
 	HTMLManSays: 'Man Says',
 	HTMLVersion: 'Translation',

@@ -635,7 +635,6 @@ function iPadFix() {
         $('.ipad-nav').css('padding-top', '2rem');
         $('.add-new-verse-text').css('margin-top', '80px');
         $('.add-new-verse-reference').css('margin-top', '120px');
-        $('.preview-and-save').css('margin-top', '80px');
         $('.formLabel').css('font-size', '2rem');
         $('.formLabelEmail').css('font-size', '2rem');
         $('.formTitleEmail').css('font-size', '2rem');
@@ -676,7 +675,6 @@ function iphone10fix() {
         $('.custom-cards-page').css('margin-top', '140px');
         $('.add-new-verse-reference').css('margin-top', '140px');
         $('.add-new-verse-text').css('margin-top', '140px');
-        $('.preview-and-save').css('margin-top', '140px');
         $('.carousel-top-margin').css('margin-top', '45px');
         $('.game-margin').css('margin-top', '8rem');
         $('.finished-review-margin').css('margin-top', '8rem');
