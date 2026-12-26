@@ -19,8 +19,8 @@
 
 /* Dark theme */
 .ui-page-theme-b {
-    background-color: #ffffff !important;
-    color: #000000;
+    background-color: var(--ml-page) !important;
+    color: var(--ml-text);
 }
 
 /* Basic grid block styling */

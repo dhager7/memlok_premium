@@ -85,7 +85,7 @@ function selectVerseBucket(verseIdSelector, setWaitingIdSelector, id, cb) {
     var verseReference = generateReferenceById(id);
     BootstrapDialog.show({
   //      message: 'Choose a review group for ' + verseReference + '.',
-        message: '<p style="color: red;font-weight: bold;">Changes in daily review verses will not show up in review until tomorrow.</p>' + 'Choose a review group for ' + verseReference,
+        message: '<p style="color: var(--ml-error);font-weight: bold;">Changes in daily review verses will not show up in review until tomorrow.</p>' + 'Choose a review group for ' + verseReference,
         title: function () {
             var title = $('<div class="container"><div class="row"><div class="col-10">' + "Verse Review Group" + '</div>' +
                 '<div class="aright moonfont userFontSize icon-cross ui-btn-dialog-medium-size-btn-message" onclick="BootstrapDialog.closeAll();" style=""></div></div></div>');

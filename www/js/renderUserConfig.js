@@ -101,6 +101,7 @@ function setupGoConfig() {
     numberOfSeldomHtml();
     maximumCardsHtml(parseInt(getPref('dailyCardsPD') || mlConstants.dailyCardsPD));
     speakRateHtml();
+    appearanceHtml();
 
     //$(".jsElServerRotation input[type='radio']").checkboxradio().checkboxradio("refresh");
 
@@ -166,6 +167,19 @@ function speakRateHtml() {
     }).join('');
     showPrefSelect('speakRate', options, speakRate);
     $('#speakRateText').text(property.speakRates[speakRate]);
+}
+
+function appearanceHtml() {
+    var options = _.map(property.appearances, function (label, choice) {
+        return '<option value="' + choice + '">' + label + '</option>';
+    }).join('');
+    showPrefSelect('appearance', options, mlTheme.getChoice());
+    $('#appearanceText').text(property.appearances[mlTheme.getChoice()]);
+}
+
+function chooseAppearance(value) {
+    $('#appearanceText').text(property.appearances[value]);
+    mlTheme.setChoice(value);
 }
 
 function daysBetweenOccasionalHtml() {

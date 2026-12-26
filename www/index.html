@@ -22,6 +22,8 @@
     <link rel="stylesheet" href="lib/bootstrap-datepicker.css"/>
     <link rel="stylesheet" href="css/memlok.css"/>
     <link rel="stylesheet" href="css/mobile-compat.css"/>
+    <link rel="stylesheet" href="css/memlok-dark.css"/>
+    <script type="text/javascript" charset="utf-8" src="js/theme.js"></script>
 
 
 </head>
@@ -256,7 +258,7 @@
 <section id="addNewVerseTopic" data-role="page" class="userEditFontSize  ui-page-theme-b">
 
 
-    <div class="mainContent ui-content container-fluid header-sticky-two" style="background-color: white">
+    <div class="mainContent ui-content container-fluid header-sticky-two" style="background-color: var(--ml-page)">
         <div id="addNewVerseTopicHeader"></div>
         <div class="ml-topic-page mt-10">
             <h2 class="h2 text-center">Assign A Topic</h2>
@@ -820,7 +822,7 @@
                     <span
                             class="headerFontSize icomoonFont"
                             onclick="BootstrapDialog.alert(HTMLProperties.HTMLShowGiveToIndividual);"
-                            style="color: black !important; padding-left: 1rem; font-size:2rem !important"
+                            style="color: var(--ml-text) !important; padding-left: 1rem; font-size:2rem !important"
                             data-rel="popup">&#xea0c;
                 </span>
                 </label>
@@ -836,7 +838,7 @@
             <div class="boxed-area formLabelAssign jsElGroupSend jsElMultiUser ">
                 <span class=" HTMLSendToGroup"><a class="headerFontSize icomoonFont"
                                                   onclick="BootstrapDialog.alert(HTMLProperties.HTMLShowGiveToGroup);"
-                                                  style="color: black !important; padding-left: 1rem; font-size:1.5rem !important"
+                                                  style="color: var(--ml-text) !important; padding-left: 1rem; font-size:1.5rem !important"
                                                   data-rel="popup">&#xea0c;</a>
                     </span>
                 <a class="aright" data-theme="b" data-role="button" data-inline="true" id="sendToGroupBtn">
@@ -2738,7 +2740,7 @@
     <div id="elSidenav" class="jsCloseSidebar sidenav  userFontSize" style="z-index: 10000">
         <a href="javascript:void(0)" class="closebtn icomoonFont icon-cancel-circle"
            onclick="closeNav('{{this.menu}}')"></a>
-        <a class="menu-level-0 userFontSize jsElOffLineHeader" onclick="offlineMessage()" style="color:red">YOU ARE
+        <a class="menu-level-0 userFontSize jsElOffLineHeader" onclick="offlineMessage()" style="color:var(--ml-error)">YOU ARE
             OFFLINE <span class=" moonfont icon-question-circle"></span></a>
         <a class="menu-level-0 userFontSize  " onclick="mlShowPage('welcome-user');">Home</a>
         <a class="menu-level-0 userFontSize jsTopics HTMLBibleTopicsMenuBtn"></a>
@@ -2798,7 +2800,7 @@
     <div id="welcomeSidenav" class="jsCloseSidebar  userFontSize sidenav" style="z-index: 10000">
         <a href="javascript:void(0)" class="closebtn icomoonFont icon-cancel-circle"
            onclick="closeNav('{{this.menu}}')"></a>
-        <a class="menu-level-0 userFontSize jsElOffLineHeader" onclick="offlineMessage()" style="color:red">YOU ARE
+        <a class="menu-level-0 userFontSize jsElOffLineHeader" onclick="offlineMessage()" style="color:var(--ml-error)">YOU ARE
             OFFLINE <span class=" moonfont icon-question-circle"></span></a>
         <a class="menu-level-0 userFontSize  " onclick="mlShowPage('welcome-user');">Home</a>
         <a class="menu-level-0 userFontSize jsTopics HTMLBibleTopicsMenuBtn"></a>
@@ -3981,6 +3983,13 @@
                     <span class="ml-ref-arrow ml-pref-link" aria-hidden="true"></span>
                     <button type="button" class="ml-ref-select" aria-labelledby="bibleVersionConfigLabel bibleVersionConfig"
                             onclick="userHasLicenseForConfig();"></button>
+                </div>
+                <div class="ml-ref-field userFontSize">
+                    <span id="appearanceLabel" class="ml-ref-label HTMLPrefAppearance"></span>
+                    <span id="appearanceText" class="ml-ref-value" aria-hidden="true"></span>
+                    <span class="ml-ref-arrow" aria-hidden="true"></span>
+                    <select id="appearanceSelect" class="ml-ref-select" aria-labelledby="appearanceLabel"
+                            onchange="chooseAppearance(this.value);"></select>
                 </div>
             </div>
 

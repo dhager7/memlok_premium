@@ -138,7 +138,7 @@ function chooseNewVersion(verse) {
                 return title;
             },
             closable: false,
-            message: '<p style="color: red;font-weight: bold;">A change in the version will not show up in review until tomorrow.</p>' + reference + version + '\n' + verse.scripture + '\n ',
+            message: '<p style="color: var(--ml-error);font-weight: bold;">A change in the version will not show up in review until tomorrow.</p>' + reference + version + '\n' + verse.scripture + '\n ',
             buttons: [
                 {
                     label: 'KJ',

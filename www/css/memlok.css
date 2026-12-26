@@ -1,3 +1,62 @@
+/* Colors. The values here are the light ones; memlok-dark.css has the dark ones, used while
+   <html> has the ml-dark class (js/theme.js). Names with md- are for Android (.ml-android). */
+:root {
+    /* The orange bar at the top of a page, and the body behind it and the iPhone status bar */
+    --ml-bar: #ed7d31;
+    --ml-bar-body: #ee7d31;
+
+    /* Surfaces */
+    --ml-page: #ffffff;
+    --ml-group: #f2f2f7;
+    --ml-raised: #ffffff;
+    --ml-pressed: #e5e5ea;
+    --ml-button: #e9e9ee;
+    --ml-button-pressed: #d1d1d6;
+    --ml-segment-on: #ffffff;
+    --ml-switch-off: #8e8e93;
+    --ml-tint: #d9e7f4;
+    --ml-md-pressed: #f0f4f9;
+    --ml-md-search: #e9eef6;
+    --ml-md-empty: #eef1f6;
+    --ml-md-tint: #d3e4f7;
+    --ml-md-disabled-bg: #e3e3e6;
+
+    /* Text */
+    --ml-text: #000000;
+    --ml-text-soft: #3c3c43;
+    --ml-text-muted: #6c6c70;
+    --ml-disabled-text: #8e8e93;
+    --ml-tint-text: #155a96;
+    --ml-md-text: #1b1b1f;
+    --ml-md-text-muted: #44474e;
+    --ml-md-text-hint: #5f6268;
+    --ml-md-disabled-text: #909094;
+    --ml-md-disabled-text-2: #8c8c90;
+    --ml-md-tint-text: #0b3a63;
+
+    /* Blue for things to tap. The fill has white text on it. */
+    --ml-accent: #1a6fb8;
+    --ml-accent-fill: #1a6fb8;
+    --ml-link: blue;
+    --ml-link-dark: darkblue;
+
+    /* Red for errors and deleting, and green for custom cards */
+    --ml-danger: #c5221f;
+    --ml-danger-icon: #c62828;
+    --ml-error: red;
+    --ml-missed: #b00020;
+    --ml-custom: green;
+
+    /* Lines */
+    --ml-separator: #d1d1d6;
+    --ml-line: #dddddd;
+    --ml-line-mid: #808080;
+    --ml-line-strong: black;
+    --ml-md-separator: #c4c6d0;
+    --ml-md-line: #c7c7ca;
+    --ml-md-outline: #74777f;
+}
+
 /* Start with core styles outside of a media query that apply to mobile and up */
 /* Global typography and design elements, stacked containers */
 /*:root {
@@ -141,7 +200,7 @@ body {
     white-space: normal;
     font-size: 1.25rem;
     margin-bottom: .5rem;
-    background-color: #ed7d31;
+    background-color: var(--ml-bar);
 }
 
 .ml-center-all {
@@ -149,14 +208,14 @@ body {
 }
 
 .nav-btn-color {
-    background-color: #ed7d31;
+    background-color: var(--ml-bar);
 
 }
 .ml-nav-header-b6 {
     font-weight: bold;
     white-space: normal;
     font-size: 1.25rem;
-    background-color: #ed7d31;
+    background-color: var(--ml-bar);
     height: 60px;
 }
 
@@ -164,7 +223,7 @@ body {
     font-weight: bold;
     white-space: normal;
     font-size: 1.25rem;
-    background-color: #ed7d31;
+    background-color: var(--ml-bar);
     height: 80px;
 }
 
@@ -179,7 +238,7 @@ body {
 
 .ml-nav-header-cards {
     height: 5%;
-    background-color: #ed7d31;
+    background-color: var(--ml-bar);
 }
 .ml-feature-header {
     font-weight: bold !important;
@@ -324,12 +383,12 @@ a.ui-link, a:link {
 
 #twitter2, #twitter, #blog, #facebook, #facebook2, #mail, #twitter1, #blog1, #facebook1, #mail1, #mail2 {
     text-decoration: none;
-    color: blue;
+    color: var(--ml-link);
 }
 
 a.ui-link, a:visited {
     text-decoration: none;
-    color: black;
+    color: var(--ml-text);
 }
 
 a:hover {
@@ -338,13 +397,13 @@ a:hover {
 
 a.ui-link, a:active {
     text-decoration: none;
-    color: black;
+    color: var(--ml-text);
 }
 
 .popupFont {
     font-family: Arial, Helvetica, sans-serif;
     font-size: 2rem;
-    color: #000;
+    color: var(--ml-text);
     text-align: center;
     margin-left: auto;
     margin-right: auto;
@@ -354,7 +413,7 @@ a.ui-link, a:active {
 .popupFont-button {
     font-family: Arial, Helvetica, sans-serif;
     font-size: 1.5rem;
-    color: #000;
+    color: var(--ml-text);
     text-align: center;
     margin-left: auto;
     margin-right: auto;
@@ -410,13 +469,13 @@ html {
 body {
     margin: 0;
     padding-top: env(safe-area-inset-top);
-    background-color: #EE7D31;
+    background-color: var(--ml-bar-body);
  }
 
 /* Pages are white unless a class below says otherwise (jQuery Mobile used to
    do this); without it the orange body shows through. */
 [data-role="page"] {
-    background-color: #fff;
+    background-color: var(--ml-page);
 }
 
 #main{
@@ -432,7 +491,7 @@ body {
 
 
 #startupLogin, #startupPassword, #startupNewPassword {
-    background-color: #ed7d31;
+    background-color: var(--ml-bar);
     background-size: 100% 100%;
     background-repeat: no-repeat;
     background-position: 100% 110%;
@@ -487,9 +546,9 @@ body {
 }
 .createVerseInputForm, .createUserInputForm {
     font-weight: normal;
-    color: #000 !important;
+    color: var(--ml-text) !important;
     width: 75%;
-    border: 2px solid #808080;
+    border: 2px solid var(--ml-line-mid);
     border-radius: 4px;
 }
 
@@ -529,12 +588,12 @@ body {
 
 .reviewText {
     font-weight: normal;
-    color: black;
+    color: var(--ml-text);
 }
 
 .explainText {
     font-weight: normal;
-    color: black;
+    color: var(--ml-text);
     font-size: 1rem;
     font-family: verdana, sans-serif;
 }
@@ -605,7 +664,7 @@ p.centerText {
 
 .addNewVerse {
     box-shadow: .1rem .1rem 1rem .5rem lawngreen inset;
-    color: blue;
+    color: var(--ml-link);
     display: block;
     margin-left: auto;
     margin-right: auto;
@@ -953,7 +1012,7 @@ p.dotted {
 }
 
 .verseBlankAndLine {
-    color: black;
+    color: var(--ml-text);
 
 }
 
@@ -1025,7 +1084,7 @@ p.dotted {
 }
 
 .warnColor {
-    color: #ff0000;
+    color: var(--ml-error);
 }
 
 input {
@@ -1133,14 +1192,14 @@ input.ui-input-text.ui-slider-input,
 #ios7statusbar {
     width: 100%;
     height: 20px;
-    background-color: white;
+    background-color: var(--ml-page);
     position: fixed;
     z-index: 100;
 }
 
 .donotAddVerse {
 
-    color: red;
+    color: var(--ml-error);
 }
 
 .ios7 .ui-page, .ios7 .ui-header, .ios7 .ui-pane {
@@ -1149,7 +1208,7 @@ input.ui-input-text.ui-slider-input,
 
 .notch .ui-page-review, .notch .ui-header, .notch .ui-pane  {
     padding-top: 30px;
-    background-color: #ed7d31;
+    background-color: var(--ml-bar);
 }
 
 
@@ -1176,7 +1235,7 @@ input.ui-input-text.ui-slider-input,
 .requireInput {
     border-style: solid;
     border-width: medium;
-    color: red;
+    color: var(--ml-error);
 }
 
 .helpImageBox {
@@ -1190,7 +1249,7 @@ input.ui-input-text.ui-slider-input,
 
 .helpBackground {
     display: block;
-    background: white;
+    background: var(--ml-page);
     margin-left: auto;
     margin-right: auto;
     width: 90%;
@@ -1225,13 +1284,13 @@ ul.ml-navigation li a {
     display: block;
     width: 2rem;
     font-size: 1.8rem;
-    color: #000 !important;
+    color: var(--ml-text) !important;
     text-align: center;
     text-decoration: none;
 }
 
 ul.ml-navigation li a:hover {
-    color: #000 !important;
+    color: var(--ml-text) !important;
 }
 
 .aleft {
@@ -1342,7 +1401,7 @@ ul.ml-navigation li a:hover {
 }
 
 .input-label {
-    color: black !important;
+    color: var(--ml-text) !important;
     font-size: 1.5rem !important;
     outline-color: white !important;
 }
@@ -1382,7 +1441,7 @@ ul.ml-navigation li a:hover {
     margin-top: 1rem;
     text-align: center;
     font-size: 2.5rem;
-    color: black;
+    color: var(--ml-text);
 }
 
 .icon-navigation-bar {
@@ -1554,7 +1613,7 @@ header p {
 
 .aboutFontSize{
     font-size: 1.5rem;
-    color: black !important;
+    color: var(--ml-text) !important;
 }
 
 .jsElSoundOff {
@@ -1570,7 +1629,7 @@ header p {
 }
 
 .black{
-    color: black !important;
+    color: var(--ml-text) !important;
 }
 .review-finished {
     font-size: 1.5rem;
@@ -1609,7 +1668,7 @@ header p {
 
 .purchase-text {
     font-size: 1rem;
-    color: black;
+    color: var(--ml-text);
     padding-top: .5rem;
     padding-bottom: .5rem;
     font-weight: bold;
@@ -1656,7 +1715,7 @@ header p {
 
 .minus-character {
     font-weight: 900 !important;
-    color: red !important;
+    color: var(--ml-error) !important;
     font-size: 2rem !important;
 }
 
@@ -2080,7 +2139,7 @@ html .ios-checkbox.ui-checkbox-on.ui-checkbox-on:after, .ui-icon-check:after {
 }
 
 .ui-link .ui-btn {
-    color: black;
+    color: var(--ml-text);
     font-size: 1.3rem;
     font-weight: bold;
 }
@@ -2119,7 +2178,7 @@ span .ui-btn-text-popup {
 
 span .ui-btn-dialog-text {
     font-size: 1.2rem;
-    color: black;
+    color: var(--ml-text);
 }
 
 .user-grid-header {
@@ -2218,19 +2277,19 @@ button,
     -webkit-appearance: none;
     -webkit-border-radius: inherit;
     border-radius: inherit;
-    color: black !important;
+    color: var(--ml-text) !important;
 }
 
 .fix-btn-size {
     font-size: 1rem !important;
     font-weight: bold !important;
-    color: black;
+    color: var(--ml-text);
 }
 
 .fix-text-btn {
     font-size: 1.5rem !important;
     font-weight: 900 !important;
-    color: darkblue !important;
+    color: var(--ml-link-dark) !important;
     margin: .5rem !important;
 
 }
@@ -2238,7 +2297,7 @@ button,
 .fix-font-btn {
     font-size: 1.8rem !important;
     font-weight: 900 !important;
-    color: black !important;
+    color: var(--ml-text) !important;
 
 }
 
@@ -2250,7 +2309,7 @@ button,
 .fix-text-add-btn {
     font-size: 2rem !important;
     font-weight: 900 !important;
-    color: black !important;
+    color: var(--ml-text) !important;
     margin: .5rem !important;
 
 }
@@ -2261,7 +2320,7 @@ button,
 
 .fix-text-filler {
     font-weight: 200 !important;
-    color: black !important;
+    color: var(--ml-text) !important;
     margin: .5rem !important;
 }
 
@@ -2432,14 +2491,14 @@ input[type=radio] {
 .ui-icon-check::after, html .ui-btn.ui-checkbox-on.ui-checkbox-on::after { background: white; color:#ed7d31 !important;}
 
 .boxed-area {
-    border: 1px solid black ;
+    border: 1px solid var(--ml-line-strong) ;
     margin: .5rem;
     padding: 1rem 1rem 5rem 1rem;
     height: 6rem;
 }
 
 .boxed2-area {
-    border: 1px solid black ;
+    border: 1px solid var(--ml-line-strong) ;
     margin:  1rem .5rem;
     padding: 1rem 1rem 6rem 1rem;
 }
@@ -2451,7 +2510,7 @@ input[type=radio] {
 }
 
 .popupFont-button {
-    color: blue !important;
+    color: var(--ml-link) !important;
     font-size: 2rem !important;
     margin: 0 1.5rem 1rem 1.5rem;
     padding: 0 0 1rem 0;
@@ -2471,7 +2530,7 @@ input[type=radio] {
 
 .nav-arrows {
     font-size: 2rem;
-    color: black !important;
+    color: var(--ml-text) !important;
     text-align: center;
     padding-top: 2rem;
 }
@@ -2555,12 +2614,12 @@ input[type=radio] {
 }
 .btn-primary:hover,
 .btn-primary:focus {
-    background-color: #fff;
+    background-color: var(--ml-page);
 
 }
 .btn-primary:active,
 .btn-primary.active {
-    background-color: #fff;
+    background-color: var(--ml-page);
     border-color: #2183d8;
 }
 
@@ -2596,14 +2655,14 @@ input[type=radio] {
 }
 
 .btn-special {
-    background-color: white !important;
-    color: black !important;
+    background-color: var(--ml-page) !important;
+    color: var(--ml-text) !important;
     font-size: 3rem !important;
 }
 
 
 .btn-header {
-    background-color: white !important;
+    background-color: var(--ml-page) !important;
     color: #EE7D31 !important;
     font-size: 1.5rem !important;
     font-weight: bold;
@@ -2675,7 +2734,7 @@ input[type=radio] {
 }
 
 .dropdown-menu {
-    background-color: #fff;
+    background-color: var(--ml-page);
 }
 
 .btn-default:active:hover,
@@ -2696,7 +2755,7 @@ input[type=radio] {
     font-size: 3rem !important;
     font-weight: 900 !important;
     z-index:3000;
-    background-color: #ed7d31;
+    background-color: var(--ml-bar);
 }
 
 
@@ -2717,7 +2776,7 @@ input[type=radio] {
 }
 
 .custom-card-menu-item {
-    color: black !important;
+    color: var(--ml-text) !important;
 }
 
 .startup-layout {
@@ -2732,7 +2791,7 @@ input[type=radio] {
 
 .feature-indicator {
     font-size: 10rem;
-    color: black !important;
+    color: var(--ml-text) !important;
 }
 
 .carousel-control.left {
@@ -2836,7 +2895,7 @@ input[type=radio] {
     position: fixed;
     bottom: 2rem;
     right: 75%;
-    color: black;
+    color: var(--ml-text);
 }
 
 .align-btn {
@@ -2848,7 +2907,7 @@ input[type=radio] {
     bottom: 2rem;
     right: 10%;
     font-size: 2rem;
-    color: black;
+    color: var(--ml-text);
 }
 
 .glyphiconsRegular {
@@ -2897,14 +2956,14 @@ input[type=radio] {
     border-radius: 10px;
     margin-right: auto !important;
     margin-left: auto !important;
-    background-color: white !important;
+    background-color: var(--ml-page) !important;
 }
 
 .ui-btn-text-page {
     font-size: 25px;
     font-weight: 900;
     color: #ed7d31;
-    background-color: white;
+    background-color: var(--ml-page);
     padding: .45rem;
     display:flex;
     align-items: center;
@@ -2932,7 +2991,7 @@ input[type=radio] {
     font-size: 20px;
     font-weight: 500;
     color: #ed7d31;
-    background-color: white;
+    background-color: var(--ml-page);
     padding: .45rem;
     min-height: 40px;
     display:flex;
@@ -2951,7 +3010,7 @@ input[type=radio] {
 .btn-default, .btn-primary, .ui-btn-medium {
     font-weight: 500;
     color: #ed7d31;
-    background-color: white;
+    background-color: var(--ml-page);
     padding: .45rem;
     min-height: 50px;
     display:flex;
@@ -2978,7 +3037,7 @@ input[type=radio] {
     font-size: 20px;
     font-weight: 500;
     color: #ed7d31;
-    background-color: white;
+    background-color: var(--ml-page);
     padding: .45rem;
     display:flex;
     align-items: center;
@@ -2990,7 +3049,7 @@ input[type=radio] {
 .ui-btn-dialog-small {
     font-weight: 500;
     color: #ed7d31;
-    background-color: white;
+    background-color: var(--ml-page);
     margin: .5rem;
     display:flex;
     align-items: center;
@@ -3002,7 +3061,7 @@ input[type=radio] {
     font-size: 24px;
     font-weight: 500;
     color: #ed7d31;
-    background-color: white;
+    background-color: var(--ml-page);
     margin: .5rem;
     display:flex;
     align-items: center;
@@ -3013,7 +3072,7 @@ input[type=radio] {
     font-size: 30px;
     font-weight: 700;
     color: #ed7d31;
-    background-color: white;
+    background-color: var(--ml-page);
     margin: .5rem;
     display:flex;
     align-items: center;
@@ -3034,7 +3093,7 @@ input[type=radio] {
     width: 75%;
     font-weight: 500;
     color: #ed7d31;
-    background-color: white;
+    background-color: var(--ml-page);
     display:flex;
     align-items: center;
     justify-content:center;
@@ -3174,7 +3233,7 @@ hr {
     width: 95%;
     z-index: 99;
     height: 6.5rem;
-    background-color: white;
+    background-color: var(--ml-page);
     background-position: 100% 100%;
 
 }
@@ -3507,7 +3566,7 @@ textarea {
     scrollbar-gutter: stable;          /* keeps space for scrollbar */
 }
 .custom-card-reference-text {
-    color: green !important;
+    color: var(--ml-custom) !important;
     font-weight: bold ;
 }
 
@@ -3543,12 +3602,12 @@ textarea {
 }
 
 .border-bottom-color {
-    background-color: #fff !important;
+    background-color: var(--ml-page) !important;
 }
 
 .btn-primary:hover,
 .btn-primary:focus {
-    background-color: #fff;
+    background-color: var(--ml-page);
     background-position: 0;
 }
 
@@ -3577,7 +3636,7 @@ textarea {
 }
 
 .solid-white {
-    background-color: white;
+    background-color: var(--ml-page);
 }
 .span4 {
     width: 4rem !important;
@@ -3594,7 +3653,7 @@ textarea {
 
 .blue-underlined {
     text-decoration: underline;
-    color: blue;
+    color: var(--ml-link);
 }
 
 .btn-outline-select {
@@ -3607,11 +3666,11 @@ textarea {
 
 
 .ui-input-text, .ui-input-search {
-    border: 2px solid black;
+    border: 2px solid var(--ml-line-strong);
     box-sizing: border-box;
     border-radius: 8px;
     margin-left: 0;
-    color: black !important;
+    color: var(--ml-text) !important;
 
 }
 
@@ -3626,7 +3685,7 @@ textarea::-webkit-input-placeholder {
 }
 
 .error {
-    color: red;
+    color: var(--ml-error);
 }
 
 
@@ -3708,11 +3767,11 @@ textarea::-webkit-input-placeholder {
 
 
 .bootstrap-dialog.type-primary .modal-header {
-    background-color: #ed7d31;
+    background-color: var(--ml-bar);
 }
 
 .bootstrap-dialog.type-info .modal-header {
-    background-color: #ed7d31;
+    background-color: var(--ml-bar);
 }
 
 .bootstrap-dialog-title {
@@ -3731,7 +3790,7 @@ textarea::-webkit-input-placeholder {
 }
 
 .bootstrap-dialog.type-warning .modal-header {
-    background-color: #ed7d31;
+    background-color: var(--ml-bar);
 }
 
 .close {
@@ -3739,7 +3798,7 @@ textarea::-webkit-input-placeholder {
     font-size: 2.5rem !important;
     font-weight: 700 !important;
     line-height: 1;
-    color: #000;
+    color: var(--ml-text);
 }
 
 .carousel-background {
@@ -3839,7 +3898,7 @@ body.modal-open div.modal-backdrop {
     font-size: 2rem !important;
     text-align: center !important;
     justify-content:center !important;
-    color: black !important;
+    color: var(--ml-text) !important;
 }
 .mr-10,
 .mx-10 {
@@ -3972,7 +4031,7 @@ header {
     height: 44px;
     margin: 0 6px 6px 0;
     border-radius: 5px;
-    background-color: #ed7d31;
+    background-color: var(--ml-bar);
     color: #ffffff;
     vertical-align: top;
 }
@@ -3999,13 +4058,13 @@ header {
     z-index: 1020;
     margin-top: calc(-1 * env(safe-area-inset-top));
     padding-top: env(safe-area-inset-top);
-    background-color: #EE7D31;
+    background-color: var(--ml-bar-body);
 }
 
 .print-cards-list {
     max-height: 14rem;
     overflow-y: auto;
-    border: 1px solid #dddddd;
+    border: 1px solid var(--ml-line);
     border-radius: 4px;
     padding: 0.5rem 0.5rem 0.5rem 1.75rem;
 }
@@ -4125,7 +4184,7 @@ html.ml-android .modal {
     overflow-y: auto;
 }
 .recite-missed {
-    color: #b00020;
+    color: var(--ml-missed);
     font-weight: bold;
     text-decoration: underline;
 }
@@ -4162,7 +4221,7 @@ html.ml-android .modal {
 .ml-ref-group {
     margin: 1.25rem 0;
     border-radius: 12px;
-    background-color: #f2f2f7;
+    background-color: var(--ml-group);
     overflow: hidden;
 }
 .ml-ref-field {
@@ -4172,7 +4231,7 @@ html.ml-android .modal {
     min-height: 50px;
     padding: 8px 14px 8px 16px;
     line-height: 1.3;
-    color: #000000;
+    color: var(--ml-text);
 }
 .ml-ref-field + .ml-ref-field::before {
     content: "";
@@ -4180,21 +4239,21 @@ html.ml-android .modal {
     top: 0;
     left: 16px;
     right: 0;
-    border-top: 1px solid #d1d1d6;
+    border-top: 1px solid var(--ml-separator);
 }
 .ml-ref-value {
     flex: 1 1 auto;
     min-width: 0;
     padding-left: 12px;
     text-align: right;
-    color: #1a6fb8;
+    color: var(--ml-accent);
 }
 .ml-ref-field:not(.ml-ref-empty) .ml-ref-placeholder,
 .ml-ref-empty .ml-ref-value > :first-child {
     display: none;
 }
 .ml-ref-empty .ml-ref-value {
-    color: #6c6c70;
+    color: var(--ml-text-muted);
 }
 .ml-ref-arrow {
     flex: none;
@@ -4221,10 +4280,10 @@ html.ml-android .modal {
     opacity: 0.4;
 }
 .ml-ref-field:active:not(.ml-ref-disabled) {
-    background-color: #e5e5ea;
+    background-color: var(--ml-pressed);
 }
 .ml-ref-field:focus-within {
-    box-shadow: inset 0 0 0 2px #1a6fb8;
+    box-shadow: inset 0 0 0 2px var(--ml-accent);
     border-radius: 12px;
 }
 .ml-ref-actions {
@@ -4238,25 +4297,25 @@ html.ml-android .modal {
     padding: 8px 20px;
     border: 0;
     border-radius: 12px;
-    background-color: #e9e9ee;
-    color: #1a6fb8;
+    background-color: var(--ml-button);
+    color: var(--ml-accent);
     font-family: inherit;
     font-weight: 600;
 }
 .ml-ref-btn-filled {
-    background-color: #1a6fb8;
+    background-color: var(--ml-accent-fill);
     color: #ffffff;
 }
 .ml-ref-btn:active {
     opacity: 0.7;
 }
 .ml-ref-btn:focus-visible {
-    outline: 2px solid #1a6fb8;
+    outline: 2px solid var(--ml-accent);
     outline-offset: 2px;
 }
 .ml-ref-btn:disabled {
-    background-color: #e9e9ee;
-    color: #8e8e93;
+    background-color: var(--ml-button);
+    color: var(--ml-disabled-text);
     opacity: 1;
 }
 
@@ -4275,7 +4334,7 @@ html.ml-android .ml-ref-field {
     min-height: 56px;
     margin-top: 20px;
     padding: 12px 12px 12px 16px;
-    border: 1px solid #74777f;
+    border: 1px solid var(--ml-md-outline);
     border-radius: 4px;
 }
 html.ml-android .ml-ref-field::before {
@@ -4286,8 +4345,8 @@ html.ml-android .ml-ref-label {
     top: 0;
     left: 12px;
     padding: 0 4px;
-    background-color: #ffffff;
-    color: #44474e;
+    background-color: var(--ml-page);
+    color: var(--ml-md-text-muted);
     font-size: 0.75em;
     line-height: 1;
     transform: translateY(-50%);
@@ -4295,10 +4354,10 @@ html.ml-android .ml-ref-label {
 html.ml-android .ml-ref-value {
     padding-left: 0;
     text-align: left;
-    color: #1b1b1f;
+    color: var(--ml-md-text);
 }
 html.ml-android .ml-ref-empty .ml-ref-value {
-    color: #5f6268;
+    color: var(--ml-md-text-hint);
 }
 html.ml-android .ml-ref-arrow {
     width: 24px;
@@ -4306,22 +4365,22 @@ html.ml-android .ml-ref-arrow {
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%2344474e'%3E%3Cpath d='m7 10 5 5 5-5z'/%3E%3C/svg%3E");
 }
 html.ml-android .ml-ref-disabled {
-    border-color: #c7c7ca;
+    border-color: var(--ml-md-line);
 }
 html.ml-android .ml-ref-disabled > .ml-ref-label {
     opacity: 1;
-    color: #909094;
+    color: var(--ml-md-disabled-text);
 }
 html.ml-android .ml-ref-field:active:not(.ml-ref-disabled) {
-    background-color: #f0f4f9;
+    background-color: var(--ml-md-pressed);
 }
 html.ml-android .ml-ref-field:focus-within {
-    border-color: #1a6fb8;
+    border-color: var(--ml-accent);
     border-radius: 4px;
-    box-shadow: inset 0 0 0 1px #1a6fb8;
+    box-shadow: inset 0 0 0 1px var(--ml-accent);
 }
 html.ml-android .ml-ref-field:focus-within > .ml-ref-label {
-    color: #1a6fb8;
+    color: var(--ml-accent);
 }
 html.ml-android .ml-ref-actions {
     justify-content: flex-end;
@@ -4336,11 +4395,11 @@ html.ml-android .ml-ref-btn {
     font-weight: 500;
 }
 html.ml-android .ml-ref-btn-filled {
-    background-color: #1a6fb8;
+    background-color: var(--ml-accent-fill);
 }
 html.ml-android .ml-ref-btn-filled:disabled {
-    background-color: #e3e3e6;
-    color: #8c8c90;
+    background-color: var(--ml-md-disabled-bg);
+    color: var(--ml-md-disabled-text-2);
 }
 
 /* Assign A Topic page (CREATE CARD and EDIT CARD). Uses the Select Verse(s) styles above, plus
@@ -4379,14 +4438,14 @@ html.ml-android .ml-ref-btn-filled:disabled {
     border: 0;
     outline: 0;
     background-color: transparent;
-    color: #1a6fb8;
+    color: var(--ml-accent);
     font-family: inherit !important;
     font-size: inherit !important;
     font-weight: 400;
     text-align: right;
 }
 .ml-topic-input::placeholder {
-    color: #6c6c70;
+    color: var(--ml-text-muted);
     font-style: normal;
     opacity: 1;
 }
@@ -4411,7 +4470,7 @@ html.ml-android .ml-ref-btn-filled:disabled {
     overflow-y: auto;
     -webkit-overflow-scrolling: touch;
     border-radius: 12px;
-    background-color: #f2f2f7;
+    background-color: var(--ml-group);
     text-align: left;
 }
 .ml-topic-row {
@@ -4421,7 +4480,7 @@ html.ml-android .ml-ref-btn-filled:disabled {
     min-height: 50px;
     padding: 8px 16px;
     line-height: 1.3;
-    color: #000000;
+    color: var(--ml-text);
 }
 .ml-topic-row + .ml-topic-row::before {
     content: "";
@@ -4429,10 +4488,10 @@ html.ml-android .ml-ref-btn-filled:disabled {
     top: 0;
     left: 16px;
     right: 0;
-    border-top: 1px solid #d1d1d6;
+    border-top: 1px solid var(--ml-separator);
 }
 .ml-topic-row:active {
-    background-color: #e5e5ea;
+    background-color: var(--ml-pressed);
 }
 /* memlok.css sizes every radio button at 30px; this one must cover its row. */
 .ml-topic-row > .ml-ref-select {
@@ -4455,7 +4514,7 @@ html.ml-android .ml-ref-btn-filled:disabled {
     background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%231a6fb8' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3.5 10.5 4.5 5 8.5-11'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 .ml-topic-row > :focus-visible ~ .ml-topic-name {
-    outline: 2px solid #1a6fb8;
+    outline: 2px solid var(--ml-accent);
     outline-offset: 2px;
 }
 .ml-topic-page .ml-ref-actions {
@@ -4478,11 +4537,11 @@ html.ml-android .ml-topic-page .ml-ref-label {
 }
 html.ml-android .ml-topic-input {
     padding-left: 0;
-    color: #1b1b1f;
+    color: var(--ml-md-text);
     text-align: left;
 }
 html.ml-android .ml-topic-input::placeholder {
-    color: #5f6268;
+    color: var(--ml-md-text-hint);
 }
 html.ml-android .ml-topic-list {
     border-radius: 0;
@@ -4490,23 +4549,23 @@ html.ml-android .ml-topic-list {
 }
 html.ml-android .ml-topic-row {
     min-height: 56px;
-    color: #1b1b1f;
+    color: var(--ml-md-text);
 }
 html.ml-android .ml-topic-row::before {
     content: none;
 }
 html.ml-android .ml-topic-row:active {
-    background-color: #f0f4f9;
+    background-color: var(--ml-md-pressed);
 }
 html.ml-android .ml-topic-mark {
     order: 0;
     margin: 0 16px 0 0;
-    border: 2px solid #44474e;
+    border: 2px solid var(--ml-md-text-muted);
     border-radius: 50%;
 }
 html.ml-android .ml-topic-row > :checked ~ .ml-topic-mark {
-    border-color: #1a6fb8;
-    background: radial-gradient(circle, #1a6fb8 5px, transparent 5.5px);
+    border-color: var(--ml-accent);
+    background: radial-gradient(circle, var(--ml-accent) 5px, transparent 5.5px);
 }
 
 /* Bible Topics and Bible Verses pages. Use the Assign A Topic list styles above. The list scrolls
@@ -4550,7 +4609,7 @@ html.ml-android .ml-topic-row > :checked ~ .ml-topic-mark {
 .ml-browse-heading {
     margin: 0;
     padding: 0 16px 6px;
-    color: #6c6c70;
+    color: var(--ml-text-muted);
     font-family: inherit;
     font-weight: 400;
     font-size: max(1em, 16px);
@@ -4571,7 +4630,7 @@ html.ml-android .ml-topic-row > :checked ~ .ml-topic-mark {
     outline: 0;
 }
 .ml-browse-row:focus-visible {
-    outline: 2px solid #1a6fb8;
+    outline: 2px solid var(--ml-accent);
     outline-offset: -2px;
 }
 .ml-browse-arrow {
@@ -4596,7 +4655,7 @@ html.ml-android .ml-browse-page {
     font-family: Roboto, sans-serif;
 }
 html.ml-android .ml-browse-heading {
-    color: #1a6fb8;
+    color: var(--ml-accent);
     font-weight: 500;
 }
 html.ml-android .ml-browse-arrow {
@@ -4652,7 +4711,7 @@ html.ml-android .ml-browse-arrow {
     scrollbar-gutter: auto;
 }
 .ml-verse-field > textarea::placeholder {
-    color: #6c6c70;
+    color: var(--ml-text-muted);
     font-weight: 400;
     font-style: normal;
     opacity: 1;
@@ -4673,7 +4732,7 @@ html.ml-android .ml-browse-arrow {
 }
 .ml-verse-help {
     padding: 8px 16px 0;
-    color: #6c6c70;
+    color: var(--ml-text-muted);
     line-height: 1.35;
 }
 
@@ -4695,7 +4754,7 @@ html.ml-android .ml-verse-field > .ml-ref-label {
 }
 html.ml-android .ml-verse-field > textarea::placeholder,
 html.ml-android .ml-verse-help {
-    color: #5f6268;
+    color: var(--ml-md-text-hint);
 }
 
 /* Select images page (CREATE CARD and EDIT CARD). Uses the Select Verse(s) and Edit Verse(s)
@@ -4734,7 +4793,7 @@ html.ml-android .ml-verse-help {
     display: block;
     margin: 1.75rem 0 0;
     padding: 0 16px 6px;
-    color: #6c6c70;
+    color: var(--ml-text-muted);
     font-family: inherit;
     font-weight: 400;
     line-height: 1.35;
@@ -4748,7 +4807,7 @@ html.ml-android .ml-verse-help {
     display: flex;
     padding: 2px;
     border-radius: 10px;
-    background-color: #e9e9ee;
+    background-color: var(--ml-button);
 }
 .ml-segment {
     flex: 1 1 0;
@@ -4758,11 +4817,11 @@ html.ml-android .ml-verse-help {
     border: 0;
     border-radius: 8px;
     background-color: transparent;
-    color: #000000;
+    color: var(--ml-text);
     line-height: 1.2;
 }
 .ml-segment-on {
-    background-color: #ffffff;
+    background-color: var(--ml-segment-on);
     box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
     font-weight: 600;
 }
@@ -4801,8 +4860,8 @@ html.ml-android .ml-verse-help {
     width: 100%;
     height: 100%;
     border-radius: 12px;
-    background-color: #f2f2f7;
-    color: #6c6c70;
+    background-color: var(--ml-group);
+    color: var(--ml-text-muted);
 }
 /* Still there, so a tap switches images as it does on a chosen image */
 .ml-image-empty > img {
@@ -4818,9 +4877,9 @@ html.ml-android .ml-verse-help {
     padding: 10px;
     border: 0;
     border-radius: 50%;
-    background-color: #ffffff;
+    background-color: var(--ml-raised);
     box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
-    color: #c62828;
+    color: var(--ml-danger-icon);
     line-height: 0;
 }
 
@@ -4833,7 +4892,7 @@ html.ml-android .ml-verse-help {
     padding: 8px 16px;
     border: 0;
     background-color: transparent;
-    color: #000000;
+    color: var(--ml-text);
     line-height: 1.3;
     text-align: left;
 }
@@ -4843,10 +4902,10 @@ html.ml-android .ml-verse-help {
     top: 0;
     left: 52px;
     right: 0;
-    border-top: 1px solid #d1d1d6;
+    border-top: 1px solid var(--ml-separator);
 }
 .ml-image-row:active {
-    background-color: #e5e5ea;
+    background-color: var(--ml-pressed);
 }
 .ml-image-row::after {
     content: "";
@@ -4871,7 +4930,7 @@ html.ml-android .ml-verse-help {
     height: 24px;
     margin-right: 12px;
     fill: none;
-    stroke: #1a6fb8;
+    stroke: var(--ml-accent);
     stroke-width: 1.8;
     stroke-linecap: round;
     stroke-linejoin: round;
@@ -4882,33 +4941,33 @@ html.ml-android .ml-verse-help {
 }
 .ml-image-panel > p {
     margin-bottom: 0;
-    color: #6c6c70;
+    color: var(--ml-text-muted);
     line-height: 1.35;
 }
 .ml-image-panel > .ml-ref-group {
     margin-top: 12px;
-    background-color: #ffffff;
+    background-color: var(--ml-raised);
 }
 .ml-image-btn {
     display: block;
     width: 100%;
     margin-top: 12px;
-    background-color: #d9e7f4;
-    color: #155a96;
+    background-color: var(--ml-tint);
+    color: var(--ml-tint-text);
 }
 .ml-image-panel .ml-image-icon {
     margin-right: 0;
-    stroke: #6c6c70;
+    stroke: var(--ml-text-muted);
 }
 .ml-image-panel .ml-topic-input {
     -webkit-appearance: none;
     appearance: none;
-    color: #000000;
+    color: var(--ml-text);
     text-align: left;
 }
 .ml-image-working {
     margin-top: 16px;
-    color: #1a6fb8;
+    color: var(--ml-accent);
     text-align: center;
 }
 
@@ -4944,7 +5003,7 @@ html.ml-android .ml-verse-help {
 #userImages > h1 {
     margin: 0;
     padding: 12px 16px 20px;
-    color: #6c6c70;
+    color: var(--ml-text-muted);
     font-family: inherit;
     font-weight: 400;
     text-align: center;
@@ -4956,7 +5015,7 @@ html.ml-android .ml-verse-help {
     padding: 8px 16px;
     border: 0;
     background-color: transparent;
-    color: #1a6fb8;
+    color: var(--ml-accent);
 }
 .ml-image-page button:focus:not(:focus-visible) {
     outline: 0;
@@ -4966,7 +5025,7 @@ html.ml-android .ml-verse-help {
 .ml-image-thumb:focus-visible,
 .ml-image-link:focus-visible,
 #deleteSecondImage:focus-visible {
-    outline: 2px solid #1a6fb8;
+    outline: 2px solid var(--ml-accent);
     outline-offset: -2px;
 }
 
@@ -4974,8 +5033,8 @@ html.ml-android .ml-verse-help {
     padding-top: 8px;
     padding-left: calc(env(safe-area-inset-left) + 15px);
     padding-right: calc(env(safe-area-inset-right) + 15px);
-    border-top: 1px solid #d1d1d6;
-    background-color: #ffffff;
+    border-top: 1px solid var(--ml-separator);
+    background-color: var(--ml-page);
     font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
 }
 .ml-image-footer > .ml-ref-actions {
@@ -4996,14 +5055,14 @@ html.ml-android label.ml-image-label {
 }
 html.ml-android .ml-image-label,
 html.ml-android .ml-image-panel > p {
-    color: #44474e;
+    color: var(--ml-md-text-muted);
 }
 html.ml-android .ml-image-sources-label {
     padding: 0 0 4px;
 }
 html.ml-android .ml-segments {
     padding: 0;
-    border: 1px solid #74777f;
+    border: 1px solid var(--ml-md-outline);
     border-radius: 24px;
     background-color: transparent;
     overflow: hidden;
@@ -5011,16 +5070,16 @@ html.ml-android .ml-segments {
 html.ml-android .ml-segment {
     min-height: 46px;
     border-radius: 0;
-    color: #1b1b1f;
+    color: var(--ml-md-text);
     font-weight: 500;
 }
 html.ml-android .ml-segment + .ml-segment {
-    border-left: 1px solid #74777f;
+    border-left: 1px solid var(--ml-md-outline);
 }
 html.ml-android .ml-segment-on {
-    background-color: #d3e4f7;
+    background-color: var(--ml-md-tint);
     box-shadow: none;
-    color: #0b3a63;
+    color: var(--ml-md-tint-text);
 }
 html.ml-android .ml-segment-on::before {
     content: "";
@@ -5032,19 +5091,19 @@ html.ml-android .ml-segment-on::before {
     background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%230b3a63'%3E%3Cpath d='M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 html.ml-android .ml-image-empty > .ml-image-none {
-    background-color: #eef1f6;
-    color: #5f6268;
+    background-color: var(--ml-md-empty);
+    color: var(--ml-md-text-hint);
 }
 html.ml-android .ml-image-row {
     min-height: 56px;
     padding: 8px 0;
-    color: #1b1b1f;
+    color: var(--ml-md-text);
 }
 html.ml-android .ml-image-row::before {
     content: none;
 }
 html.ml-android .ml-image-row:active {
-    background-color: #f0f4f9;
+    background-color: var(--ml-md-pressed);
 }
 html.ml-android .ml-image-row::after {
     width: 24px;
@@ -5056,7 +5115,7 @@ html.ml-android .ml-image-row.collapsed::after {
 }
 html.ml-android .ml-image-row > .ml-image-icon {
     margin-right: 16px;
-    stroke: #44474e;
+    stroke: var(--ml-md-text-muted);
 }
 html.ml-android .ml-image-panel {
     padding: 4px 0 16px;
@@ -5070,8 +5129,8 @@ html.ml-android .ml-image-panel .ml-image-icon {
 html.ml-android .ml-image-btn {
     width: auto;
     margin-left: auto;
-    background-color: #d3e4f7;
-    color: #0b3a63;
+    background-color: var(--ml-md-tint);
+    color: var(--ml-md-tint-text);
 }
 html.ml-android .ml-image-grid {
     padding: 8px 0 16px;
@@ -5123,11 +5182,11 @@ html.ml-android .ml-image-footer {
     top: 0;
     left: 16px;
     right: 0;
-    border-top: 1px solid #d1d1d6;
+    border-top: 1px solid var(--ml-separator);
 }
 .ml-save-row > dt {
     flex: none;
-    color: #000000;
+    color: var(--ml-text);
     font-weight: 400;
 }
 .ml-save-row > dd {
@@ -5135,7 +5194,7 @@ html.ml-android .ml-image-footer {
     min-width: 0;
     margin: 0;
     padding-left: 16px;
-    color: #6c6c70;
+    color: var(--ml-text-muted);
     text-align: right;
     overflow-wrap: anywhere;
 }
@@ -5162,15 +5221,15 @@ html.ml-android .ml-save-row {
 }
 html.ml-android .ml-save-row + .ml-save-row::before {
     left: 0;
-    border-color: #c4c6d0;
+    border-color: var(--ml-md-separator);
 }
 html.ml-android .ml-save-row > dt {
-    color: #44474e;
+    color: var(--ml-md-text-muted);
     font-size: 0.75em;
 }
 html.ml-android .ml-save-row > dd {
     padding-left: 0;
-    color: #1b1b1f;
+    color: var(--ml-md-text);
     text-align: left;
 }
 html.ml-android .ml-save-page > .ml-image-btn {
@@ -5244,7 +5303,7 @@ html.ml-android #addNewVersePreview.ui-page-active {
 .ml-pref-heading {
     margin: 0;
     padding: 1.5rem 16px 6px;
-    color: #6c6c70;
+    color: var(--ml-text-muted);
     font-family: inherit;
     font-weight: 400;
     line-height: 1.35;
@@ -5269,7 +5328,7 @@ html.ml-android #addNewVersePreview.ui-page-active {
     height: 31px;
     margin-left: 12px;
     border-radius: 16px;
-    background-color: #8e8e93;
+    background-color: var(--ml-switch-off);
     transition: background-color 0.2s;
 }
 .ml-switch::after {
@@ -5285,7 +5344,7 @@ html.ml-android #addNewVersePreview.ui-page-active {
     transition: transform 0.2s, background-color 0.2s;
 }
 :checked + .ml-switch {
-    background-color: #1a6fb8;
+    background-color: var(--ml-accent-fill);
 }
 :checked + .ml-switch::after {
     transform: translateX(20px);
@@ -5295,7 +5354,7 @@ html.ml-android #addNewVersePreview.ui-page-active {
     box-shadow: none;
 }
 .ml-pref-page .ml-ref-field:has(:focus-visible) {
-    box-shadow: inset 0 0 0 2px #1a6fb8;
+    box-shadow: inset 0 0 0 2px var(--ml-accent);
 }
 
 html.ml-android .ml-pref-page {
@@ -5303,7 +5362,7 @@ html.ml-android .ml-pref-page {
 }
 html.ml-android .ml-pref-heading {
     padding: 1.5rem 0 4px;
-    color: #1a6fb8;
+    color: var(--ml-accent);
     font-weight: 500;
 }
 html.ml-android .ml-pref-page .ml-ref-field {
@@ -5319,7 +5378,7 @@ html.ml-android .ml-pref-page .ml-ref-field:focus-within {
     box-shadow: none;
 }
 html.ml-android .ml-pref-page .ml-ref-field:has(:focus-visible) {
-    box-shadow: 0 0 0 2px #1a6fb8;
+    box-shadow: 0 0 0 2px var(--ml-accent);
 }
 html.ml-android .ml-pref-page .ml-ref-label,
 html.ml-android .ml-pref-page .ml-ref-field:focus-within > .ml-ref-label {
@@ -5327,14 +5386,14 @@ html.ml-android .ml-pref-page .ml-ref-field:focus-within > .ml-ref-label {
     flex: none;
     padding: 0;
     background-color: transparent;
-    color: #1b1b1f;
+    color: var(--ml-md-text);
     font-size: inherit;
     line-height: 1.3;
     transform: none;
 }
 html.ml-android .ml-pref-page .ml-ref-value {
     margin-top: 2px;
-    color: #5f6268;
+    color: var(--ml-md-text-hint);
     font-size: 0.85em;
 }
 html.ml-android .ml-pref-page .ml-ref-value:empty,
@@ -5347,20 +5406,20 @@ html.ml-android .ml-switch {
     right: 0;
     width: 52px;
     height: 32px;
-    border: 2px solid #74777f;
-    background-color: #e3e3e6;
+    border: 2px solid var(--ml-md-outline);
+    background-color: var(--ml-md-disabled-bg);
 }
 html.ml-android .ml-switch::after {
     top: 6px;
     left: 6px;
     width: 16px;
     height: 16px;
-    background-color: #74777f;
+    background-color: var(--ml-md-outline);
     box-shadow: none;
 }
 html.ml-android :checked + .ml-switch {
-    border-color: #1a6fb8;
-    background-color: #1a6fb8;
+    border-color: var(--ml-accent);
+    background-color: var(--ml-accent-fill);
 }
 html.ml-android :checked + .ml-switch::after {
     background-color: #ffffff;
@@ -5397,7 +5456,7 @@ html.ml-android :checked + .ml-switch::after {
 .ml-account-help {
     margin: 0;
     padding: 6px 16px 0;
-    color: #6c6c70;
+    color: var(--ml-text-muted);
     line-height: 1.35;
 }
 .ml-account-help > span {
@@ -5409,7 +5468,7 @@ html.ml-android :checked + .ml-switch::after {
 .ml-account-delete {
     width: 100%;
     margin-top: 2.5rem;
-    color: #c5221f;
+    color: var(--ml-danger);
 }
 
 html.ml-android .ml-account-page {
@@ -5426,7 +5485,7 @@ html.ml-android .ml-account-page .ml-topic-input {
 }
 html.ml-android .ml-account-delete {
     width: auto;
-    border: 1px solid #74777f;
+    border: 1px solid var(--ml-md-outline);
 }
 
 /* Sign In page. Uses the Account page styles above. */
@@ -5439,7 +5498,7 @@ html.ml-android .ml-account-delete {
 }
 .ml-signin-error {
     padding: 8px 16px 0;
-    color: #c5221f;
+    color: var(--ml-danger);
     line-height: 1.35;
 }
 .ml-signin-error:empty {
@@ -5453,17 +5512,17 @@ html.ml-android .ml-account-delete {
     border: 0;
     border-radius: 12px;
     background-color: transparent;
-    color: #1a6fb8;
+    color: var(--ml-accent);
 }
 .ml-signin-link:active {
     opacity: 0.7;
 }
 .ml-signin-link:focus-visible {
-    outline: 2px solid #1a6fb8;
+    outline: 2px solid var(--ml-accent);
 }
 .ml-signin-new {
     margin: 2rem 0 8px;
-    color: #6c6c70;
+    color: var(--ml-text-muted);
     line-height: 1.35;
     text-align: center;
 }
@@ -5483,13 +5542,13 @@ html.ml-android .ml-signin-page .ml-signin-show:focus-within {
     box-shadow: none;
 }
 html.ml-android .ml-signin-page .ml-signin-show:has(:focus-visible) {
-    box-shadow: 0 0 0 2px #1a6fb8;
+    box-shadow: 0 0 0 2px var(--ml-accent);
 }
 html.ml-android .ml-signin-page .ml-signin-show > .ml-ref-label {
     position: static;
     padding: 0;
     background-color: transparent;
-    color: #1b1b1f;
+    color: var(--ml-md-text);
     font-size: inherit !important;
     line-height: 1.3;
     transform: none;
@@ -5507,7 +5566,7 @@ html.ml-android .ml-signin-link {
     font-weight: 500;
 }
 html.ml-android .ml-signin-create {
-    border: 1px solid #74777f;
+    border: 1px solid var(--ml-md-outline);
 }
 
 /* Add/Remove User page. Uses the Account page styles above.
@@ -5518,12 +5577,12 @@ html.ml-android .ml-signin-create {
 }
 .ml-users-about {
     padding: 1.25rem 16px 0;
-    color: #3c3c43;
+    color: var(--ml-text-soft);
     line-height: 1.5;
     text-align: center;
 }
 .ml-users-app {
-    color: #000000;
+    color: var(--ml-text);
     font-weight: 600;
 }
 .ml-users-page .ml-signin-error {
@@ -5567,7 +5626,7 @@ html.ml-android .ml-signin-create {
     outline: none;
 }
 .ml-user-remove:focus-visible {
-    outline: 2px solid #1a6fb8;
+    outline: 2px solid var(--ml-accent);
     outline-offset: -2px;
 }
 .ml-user-row:focus-within {
@@ -5575,17 +5634,17 @@ html.ml-android .ml-signin-create {
 }
 
 html.ml-android .ml-users-about {
-    color: #44474e;
+    color: var(--ml-md-text-muted);
 }
 html.ml-android .ml-users-app {
-    color: #1b1b1f;
+    color: var(--ml-md-text);
     font-weight: 500;
 }
 html.ml-android .ml-ref-field.ml-user-row {
     margin-top: 0;
     padding: 4px 0;
     border: 0;
-    border-bottom: 1px solid #c7c7ca;
+    border-bottom: 1px solid var(--ml-md-line);
     border-radius: 0;
 }
 html.ml-android .ml-ref-field.ml-user-row:focus-within {
@@ -5607,7 +5666,7 @@ html.ml-android .ml-user-remove {
 .ml-welcome-heading {
     margin: 0;
     padding: 0 16px;
-    color: #000000;
+    color: var(--ml-text);
     font-family: inherit;
     font-weight: 600;
     line-height: 1.3;
@@ -5619,7 +5678,7 @@ html.ml-android .ml-user-remove {
 .ml-welcome-text {
     margin: 0;
     padding: 6px 16px 0;
-    color: #3c3c43;
+    color: var(--ml-text-soft);
     line-height: 1.4;
     text-align: center;
 }
@@ -5630,14 +5689,14 @@ html.ml-android .ml-user-remove {
 }
 
 html.ml-android .ml-welcome-heading {
-    color: #1b1b1f;
+    color: var(--ml-md-text);
     font-weight: 500;
 }
 html.ml-android .ml-welcome-text {
-    color: #44474e;
+    color: var(--ml-md-text-muted);
 }
 html.ml-android .ml-welcome-page .ml-ref-btn:not(.ml-ref-btn-filled) {
-    border: 1px solid #74777f;
+    border: 1px solid var(--ml-md-outline);
 }
 
 /* Account Set-Up pages (Create Account). Use the Select Verse(s), Assign A Topic, Account, Sign In
@@ -5661,7 +5720,7 @@ html.ml-android .ml-welcome-page .ml-ref-btn:not(.ml-ref-btn-filled) {
 }
 .ml-setup-edition {
     display: block;
-    color: #6c6c70;
+    color: var(--ml-text-muted);
     font-size: 0.85em;
 }
 .ml-setup-email {
@@ -5681,8 +5740,8 @@ html.ml-android .ml-welcome-page .ml-ref-btn:not(.ml-ref-btn-filled) {
 .ml-setup-footer {
     flex: none;
     padding: 10px 15px calc(env(safe-area-inset-bottom) + 10px);
-    border-top: 1px solid #d1d1d6;
-    background-color: #ffffff;
+    border-top: 1px solid var(--ml-separator);
+    background-color: var(--ml-page);
 }
 .ml-setup-footer > .ml-account-page {
     padding-bottom: 0;
@@ -5699,18 +5758,18 @@ html.ml-android .ml-setup-page .ml-signin-show {
     margin-top: 16px;
 }
 html.ml-android .ml-setup-edition {
-    color: #5f6268;
+    color: var(--ml-md-text-hint);
 }
 html.ml-android .ml-setup-email {
     font-weight: 500;
 }
 html.ml-android .ml-setup-page .ml-ref-btn:not(.ml-ref-btn-filled),
 html.ml-android .ml-setup-footer .ml-ref-btn {
-    border: 1px solid #74777f;
+    border: 1px solid var(--ml-md-outline);
 }
 html.ml-android .ml-setup-footer {
     padding-bottom: 10px;
-    border-color: #c7c7ca;
+    border-color: var(--ml-md-line);
 }
 
 /* Home page after sign-in. Uses the Select Verse(s), Account, Sign In and Welcome page styles above.
@@ -5721,17 +5780,17 @@ html.ml-android .ml-setup-footer {
     text-align: center;
 }
 .ml-home-name {
-    color: #000000;
+    color: var(--ml-text);
     font-weight: 600;
     line-height: 1.4;
 }
 .ml-home-details {
     padding: 6px 16px 0;
-    color: #3c3c43;
+    color: var(--ml-text-soft);
     line-height: 1.5;
 }
 .ml-home-page .ml-home-offline {
-    color: #c5221f;
+    color: var(--ml-danger);
 }
 .ml-home-upgrade {
     display: flex;
@@ -5775,7 +5834,7 @@ html.ml-android .ml-setup-footer {
 }
 .ml-home-not-name {
     margin-top: 1.5rem;
-    color: #6c6c70;
+    color: var(--ml-text-muted);
     line-height: 1.35;
     text-align: center;
 }
@@ -5787,11 +5846,11 @@ html.ml-android .ml-setup-footer {
 }
 
 html.ml-android .ml-home-name {
-    color: #1b1b1f;
+    color: var(--ml-md-text);
     font-weight: 500;
 }
 html.ml-android .ml-home-details {
-    color: #44474e;
+    color: var(--ml-md-text-muted);
 }
 html.ml-android .ml-home-page .ml-ref-group {
     margin-top: 12px;
@@ -5802,7 +5861,7 @@ html.ml-android .ml-home-page .ml-home-row {
     margin-top: 12px;
     padding: 8px 24px;
     border-radius: 24px;
-    color: #1a6fb8;
+    color: var(--ml-accent);
     font-weight: 500;
     text-align: center;
 }
@@ -5810,7 +5869,7 @@ html.ml-android .ml-home-row::after {
     content: none;
 }
 html.ml-android .ml-home-row:focus:not(:focus-visible) {
-    border-color: #74777f;
+    border-color: var(--ml-md-outline);
     box-shadow: none;
 }
 
@@ -5820,13 +5879,13 @@ html.ml-android .ml-home-row:focus:not(:focus-visible) {
 }
 .ml-add-card-or {
     margin-top: 1rem;
-    color: #6c6c70;
+    color: var(--ml-text-muted);
     line-height: 1.35;
     text-align: center;
 }
 
 html.ml-android .ml-add-card-or {
-    color: #44474e;
+    color: var(--ml-md-text-muted);
 }
 
 /* Card Deck page. Uses the Select Verse(s), Assign A Topic and Choose an Image styles above.
@@ -5874,7 +5933,7 @@ html.ml-android .ml-add-card-or {
 .ml-deck-help > span {
     display: block;
     margin-top: 4px;
-    color: #6c6c70;
+    color: var(--ml-text-muted);
     font-size: 0.85em;
 }
 .ml-deck-sort {
@@ -5884,12 +5943,12 @@ html.ml-android .ml-add-card-or {
     display: flex;
     align-items: center;
     padding: 8px 0 8px 16px;
-    background-color: #ffffff;
+    background-color: var(--ml-page);
 }
 .ml-deck-sort-label {
     flex: none;
     margin-right: 12px;
-    color: #6c6c70;
+    color: var(--ml-text-muted);
     font-size: 0.85em;
 }
 .ml-deck-sort > .ml-segments {
@@ -5912,7 +5971,7 @@ html.ml-android .ml-add-card-or {
     padding: 8px 8px 8px 16px;
     border: 0;
     background-color: transparent;
-    color: #000000;
+    color: var(--ml-text);
     font-size: inherit;
     font-weight: 600;
     line-height: inherit;
@@ -5931,17 +5990,17 @@ html.ml-android .ml-add-card-or {
 }
 .ml-deck-reference:active,
 .ml-deck-often:active {
-    background-color: #e5e5ea;
+    background-color: var(--ml-pressed);
 }
 .ml-deck-page button:focus:not(:focus-visible) {
     outline: 0;
 }
 .ml-deck-reference:focus-visible {
-    outline: 2px solid #1a6fb8;
+    outline: 2px solid var(--ml-accent);
     outline-offset: -2px;
 }
 .ml-deck-often:has(:focus-visible) {
-    box-shadow: inset 0 0 0 2px #1a6fb8;
+    box-shadow: inset 0 0 0 2px var(--ml-accent);
 }
 
 html.ml-android .ml-deck-page {
@@ -5953,7 +6012,7 @@ html.ml-android .ml-deck-help {
 }
 html.ml-android .ml-deck-help > span,
 html.ml-android .ml-deck-sort-label {
-    color: #44474e;
+    color: var(--ml-md-text-muted);
 }
 html.ml-android .ml-deck-sort {
     padding-left: 0;
@@ -5966,18 +6025,18 @@ html.ml-android .ml-deck-row:active {
 }
 html.ml-android .ml-deck-reference {
     padding-left: 0;
-    color: #1b1b1f;
+    color: var(--ml-md-text);
     font-weight: 500;
 }
 html.ml-android .ml-deck-often {
     padding-right: 0;
 }
 html.ml-android .ml-deck-often > .ml-ref-value {
-    color: #44474e;
+    color: var(--ml-md-text-muted);
 }
 html.ml-android .ml-deck-reference:active,
 html.ml-android .ml-deck-often:active {
-    background-color: #f0f4f9;
+    background-color: var(--ml-md-pressed);
 }
 
 /* Word Search page. Uses the Select Verse(s), Assign A Topic and Choose an Image styles above.
@@ -6006,18 +6065,18 @@ html.ml-android .ml-deck-often:active {
     min-width: 0;
     padding: 0 12px;
     border-radius: 12px;
-    background-color: #f2f2f7;
+    background-color: var(--ml-group);
 }
 .ml-search-bar .ml-image-icon {
     margin-right: 8px;
-    stroke: #6c6c70;
+    stroke: var(--ml-text-muted);
 }
 .ml-search-bar .ml-topic-input {
     -webkit-appearance: none;
     appearance: none;
     align-self: stretch;
     padding: 0;
-    color: #000000;
+    color: var(--ml-text);
     font-size: max(1em, 16px) !important; /* iPhones zoom in on a field with smaller text */
     text-align: left;
 }
@@ -6052,7 +6111,7 @@ html.ml-android .ml-deck-often:active {
     max-width: 540px;
     margin: 0 auto;
     padding: 1.5rem 16px;
-    color: #6c6c70;
+    color: var(--ml-text-muted);
     line-height: 1.35;
     text-align: center;
 }
@@ -6064,7 +6123,7 @@ html.ml-android .ml-deck-often:active {
     height: auto !important; /* setAppHeight() makes the list very tall when an iPhone is on its side */
     margin: 0 auto;
     border-radius: 12px;
-    background-color: #f2f2f7;
+    background-color: var(--ml-group);
 }
 .ml-verse-list:has(> .ml-search-message) {
     background-color: transparent;
@@ -6089,7 +6148,7 @@ html.ml-android .ml-deck-often:active {
     clear: left;
 }
 .ml-verse-list p.text-btn-paragraph:has(> .HTMLManSays4) {
-    color: #6c6c70;
+    color: var(--ml-text-muted);
     font-weight: 400;
 }
 .ml-verse-list .HTMLAddButton {
@@ -6098,7 +6157,7 @@ html.ml-android .ml-deck-often:active {
     margin-top: 8px;
     border: 0;
     border-radius: 10px;
-    background-color: #1a6fb8;
+    background-color: var(--ml-accent-fill);
     color: #ffffff !important;
     line-height: 32px;
 }
@@ -6114,7 +6173,7 @@ html.ml-android .ml-deck-often:active {
     float: right;
     width: 44px;
     height: 44px;
-    color: #1a6fb8;
+    color: var(--ml-accent);
     font-size: 20px !important;
     line-height: 44px;
     text-align: center;
@@ -6124,7 +6183,7 @@ html.ml-android .ml-deck-often:active {
 .ml-verse-list [id$="verseAssist4"] {
     margin: 0 !important;
     padding: 12px 16px 0;
-    color: #6c6c70;
+    color: var(--ml-text-muted);
     font-size: 1em !important;
 }
 .ml-verse-list p:has(> .verse-icon-btn) {
@@ -6141,13 +6200,13 @@ html.ml-android .ml-deck-often:active {
     padding: 0;
     border: 0;
     border-radius: 10px;
-    background-color: #ffffff;
+    background-color: var(--ml-raised);
 }
 .ml-verse-list .verse-icon-btn:not(.custom-card-reference-text) {
-    color: #1a6fb8 !important;
+    color: var(--ml-accent) !important;
 }
 .ml-verse-list .verse-icon-btn:active {
-    background-color: #e5e5ea;
+    background-color: var(--ml-pressed);
 }
 .ml-verse-list .verse-status-icon {
     flex: 1 1 0;
@@ -6158,7 +6217,7 @@ html.ml-android .ml-deck-often:active {
 }
 .ml-verse-list hr {
     margin: 16px -16px 0 0;
-    border-top: 1px solid #d1d1d6;
+    border-top: 1px solid var(--ml-separator);
 }
 .ml-verse-list .verseBox:last-child {
     padding-bottom: 16px;
@@ -6177,13 +6236,13 @@ html.ml-android .ml-search-bar > .ml-ref-field {
     padding: 0 16px;
     border: 0;
     border-radius: 28px;
-    background-color: #e9eef6;
+    background-color: var(--ml-md-search);
 }
 html.ml-android .ml-search-bar > .ml-ref-field:focus-within {
     border-radius: 28px;
 }
 html.ml-android .ml-search-bar .ml-image-icon {
-    stroke: #44474e;
+    stroke: var(--ml-md-text-muted);
 }
 html.ml-android .ml-search-bar > .ml-ref-btn {
     border-radius: 28px;
@@ -6193,7 +6252,7 @@ html.ml-android .ml-search-form .ml-segment-on::before {
     content: none;
 }
 html.ml-android .ml-search-message {
-    color: #44474e;
+    color: var(--ml-md-text-muted);
 }
 html.ml-android .ml-verse-list {
     border-radius: 0;
@@ -6208,13 +6267,13 @@ html.ml-android .ml-verse-list [id$="verseAssist3"],
 html.ml-android .ml-verse-list [id$="verseAssist4"] {
     padding-left: 0;
     padding-right: 0;
-    color: #44474e;
+    color: var(--ml-md-text-muted);
 }
 html.ml-android .ml-verse-list p[data-verse-select].text-btn-paragraph {
     font-weight: 500;
 }
 html.ml-android .ml-verse-list p.text-btn-paragraph:has(> .HTMLManSays4) {
-    color: #44474e;
+    color: var(--ml-md-text-muted);
     font-weight: 400;
 }
 html.ml-android .ml-verse-list .HTMLAddButton {
@@ -6222,17 +6281,17 @@ html.ml-android .ml-verse-list .HTMLAddButton {
 }
 html.ml-android .ml-verse-list .verse-icon-btn {
     border-radius: 22px;
-    background-color: #e9eef6;
+    background-color: var(--ml-md-search);
 }
 html.ml-android .ml-verse-list .verse-icon-btn:active {
-    background-color: #d3e4f7;
+    background-color: var(--ml-md-tint);
 }
 html.ml-android .ml-verse-list .verse-status-icon {
     border-radius: 22px;
 }
 html.ml-android .ml-verse-list hr {
     margin-right: 0;
-    border-color: #c4c6d0;
+    border-color: var(--ml-md-separator);
 }
 
 /* Custom Cards page. Uses the Select Verse(s), Word Search and verse list styles above.
@@ -6243,7 +6302,7 @@ html.ml-android .ml-verse-list hr {
 }
 .ml-custom-form > .ml-ref-field {
     border-radius: 12px;
-    background-color: #f2f2f7;
+    background-color: var(--ml-group);
 }
 .ml-custom-sort {
     display: flex;
@@ -6260,7 +6319,7 @@ html.ml-android .ml-verse-list hr {
 }
 .ml-verse-list .ml-verse-detail {
     margin-bottom: 8px;
-    color: #6c6c70;
+    color: var(--ml-text-muted);
     line-height: 1.4;
 }
 /* A wide picture still leaves room for the verse */
@@ -6277,7 +6336,7 @@ html.ml-android .ml-verse-list hr {
 }
 .ml-verse-list .verse-icon-btn.deleteThisVerse,
 .ml-verse-list .verse-icon-btn.ml-verse-remove {
-    color: #c62828 !important;
+    color: var(--ml-danger-icon) !important;
 }
 
 html.ml-android .ml-custom-form > .ml-ref-field {
@@ -6290,7 +6349,7 @@ html.ml-android .ml-custom-sort {
 }
 html.ml-android .ml-custom-sort > .ml-deck-sort-label,
 html.ml-android .ml-verse-list .ml-verse-detail {
-    color: #44474e;
+    color: var(--ml-md-text-muted);
 }
 
 @media (max-width: 340px) {
@@ -6342,7 +6401,7 @@ html.ml-android #waitingList .explainText {
 }
 .ml-share-heading {
     margin: 0;
-    color: #6c6c70;
+    color: var(--ml-text-muted);
     font-family: inherit;
     font-weight: 400;
     line-height: 1.35;
@@ -6362,7 +6421,7 @@ html.ml-android #waitingList .explainText {
     border-radius: 50%;
 }
 .ml-share-color[aria-pressed="true"] {
-    box-shadow: 0 0 0 3px #ffffff, 0 0 0 5px #1a6fb8;
+    box-shadow: 0 0 0 3px var(--ml-page), 0 0 0 5px var(--ml-accent);
 }
 .ml-share-color[aria-pressed="true"]::before {
     content: "";
@@ -6377,7 +6436,7 @@ html.ml-android #waitingList .explainText {
     outline: 0;
 }
 .ml-share-color:focus-visible {
-    outline: 2px solid #1a6fb8;
+    outline: 2px solid var(--ml-accent);
     outline-offset: 6px;
 }
 .ml-share-card {
@@ -6391,13 +6450,13 @@ html.ml-android #waitingList .explainText {
 }
 
 html.ml-android .ml-share-heading {
-    color: #44474e;
+    color: var(--ml-md-text-muted);
 }
 html.ml-android .ml-share-page .ml-ref-btn {
     flex: 1 1 0;
 }
 html.ml-android .ml-share-page .ml-ref-btn:not(.ml-ref-btn-filled) {
-    border: 1px solid #74777f;
+    border: 1px solid var(--ml-md-outline);
 }
 
 /* Games page and the pages it opens: Phrases, Words, Blanks, First Letter, No Letter and No Length.
@@ -6444,7 +6503,7 @@ html.ml-android .ml-share-page .ml-ref-btn:not(.ml-ref-btn-filled) {
     flex: none;
 }
 .ml-game-time > :last-child {
-    color: #6c6c70;
+    color: var(--ml-text-muted);
     text-align: right;
 }
 
@@ -6462,7 +6521,7 @@ html.ml-android .ml-share-page .ml-ref-btn:not(.ml-ref-btn-filled) {
     padding: 0;
     border: 0;
     border-radius: 50%;
-    background: #f2f2f7 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231a6fb8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z' fill='%231a6fb8'/%3E%3Cpath d='M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11'/%3E%3C/svg%3E") center / 24px no-repeat;
+    background: var(--ml-group) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231a6fb8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z' fill='%231a6fb8'/%3E%3Cpath d='M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11'/%3E%3C/svg%3E") center / 24px no-repeat;
 }
 .ml-game-sound-off {
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236c6c70' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z' fill='%236c6c70'/%3E%3Cpath d='m16 9.5 5 5m0-5-5 5'/%3E%3C/svg%3E");
@@ -6472,14 +6531,14 @@ html.ml-android .ml-share-page .ml-ref-btn:not(.ml-ref-btn-filled) {
 }
 .ml-game-sound:focus-visible,
 .ml-game-word:focus-visible {
-    outline: 2px solid #1a6fb8;
+    outline: 2px solid var(--ml-accent);
     outline-offset: 2px;
 }
 
 .ml-game-help {
     margin: 0;
     padding: 12px 16px 0;
-    color: #6c6c70;
+    color: var(--ml-text-muted);
     line-height: 1.35;
     text-align: center;
 }
@@ -6490,8 +6549,8 @@ html.ml-android .ml-share-page .ml-ref-btn:not(.ml-ref-btn-filled) {
     margin-top: 12px;
     padding: 12px 16px;
     border-radius: 12px;
-    background-color: #f2f2f7;
-    color: #000000;
+    background-color: var(--ml-group);
+    color: var(--ml-text);
     line-height: 1.55;
     overflow-wrap: anywhere;
 }
@@ -6504,7 +6563,7 @@ html.ml-android .ml-share-page .ml-ref-btn:not(.ml-ref-btn-filled) {
     bottom: 0;
     margin-top: 0;
     padding: 1rem 0 calc(env(safe-area-inset-bottom) + 1rem);
-    background-color: #ffffff;
+    background-color: var(--ml-page);
 }
 .ml-game-actions > .ml-ref-btn {
     padding: 8px;
@@ -6522,17 +6581,17 @@ html.ml-android .ml-share-page .ml-ref-btn:not(.ml-ref-btn-filled) {
     padding: 6px 14px;
     border: 1px solid transparent;
     border-radius: 10px;
-    background-color: #e9e9ee;
-    color: #000000;
+    background-color: var(--ml-button);
+    color: var(--ml-text);
     font-weight: 500;
 }
 .ml-game-word:active {
-    background-color: #d1d1d6;
+    background-color: var(--ml-button-pressed);
 }
 /* A used word leaves its place empty, so the others don't move */
 .ml-game-word-used,
 .ml-game-word-used:active {
-    border-color: #e5e5ea;
+    border-color: var(--ml-pressed);
     background-color: transparent;
     color: transparent;
 }
@@ -6561,12 +6620,12 @@ html.ml-android .ml-share-page .ml-ref-btn:not(.ml-ref-btn-filled) {
     background: none;
 }
 .bootstrap-dialog.ml-game-finished .bootstrap-dialog-title {
-    color: #000000;
+    color: var(--ml-text);
     font-weight: 600 !important;
 }
 .ml-game-finished .modal-body {
     padding: 0 16px 20px;
-    color: #000000;
+    color: var(--ml-text);
     text-align: center;
 }
 .bootstrap-dialog.ml-game-finished .bootstrap-dialog-message {
@@ -6575,7 +6634,7 @@ html.ml-android .ml-share-page .ml-ref-btn:not(.ml-ref-btn-filled) {
 .ml-game-finished .modal-footer {
     display: block;
     padding: 0;
-    border-top: 1px solid #d1d1d6;
+    border-top: 1px solid var(--ml-separator);
 }
 .bootstrap-dialog.ml-game-finished .bootstrap-dialog-footer-buttons .btn {
     flex: 1 1 auto;
@@ -6584,14 +6643,14 @@ html.ml-android .ml-share-page .ml-ref-btn:not(.ml-ref-btn-filled) {
     border-radius: 0;
     background: none;
     box-shadow: none;
-    color: #1a6fb8;
+    color: var(--ml-accent);
     font-family: inherit !important;
     font-size: 18px;
     font-weight: 600;
     text-shadow: none;
 }
 .bootstrap-dialog.ml-game-finished .bootstrap-dialog-footer-buttons .btn:active {
-    background-color: #e5e5ea;
+    background-color: var(--ml-pressed);
 }
 
 html.ml-android .ml-games-list {
@@ -6606,7 +6665,7 @@ html.ml-android .ml-games-list > .ml-home-row {
     margin-top: 0;
     padding: 8px 16px;
     border-radius: 24px;
-    color: #1a6fb8;
+    color: var(--ml-accent);
     font-weight: 500;
     text-align: center;
 }
@@ -6618,16 +6677,16 @@ html.ml-android .ml-ref-field.ml-game-time {
     margin-top: 0;
     padding: 8px 0;
     border: 0;
-    border-bottom: 1px solid #c7c7ca;
+    border-bottom: 1px solid var(--ml-md-line);
     border-radius: 0;
-    color: #1b1b1f;
+    color: var(--ml-md-text);
 }
 html.ml-android .ml-game-time > :last-child,
 html.ml-android .ml-game-help {
-    color: #44474e;
+    color: var(--ml-md-text-muted);
 }
 html.ml-android .ml-game-times-order {
-    color: #44474e;
+    color: var(--ml-md-text-muted);
     font-weight: 400;
 }
 html.ml-android .ml-game-sound {
@@ -6636,9 +6695,9 @@ html.ml-android .ml-game-sound {
     background-color: transparent;
 }
 html.ml-android .ml-game-verse {
-    border: 1px solid #c7c7ca;
-    background-color: #ffffff;
-    color: #1b1b1f;
+    border: 1px solid var(--ml-md-line);
+    background-color: var(--ml-page);
+    color: var(--ml-md-text);
 }
 html.ml-android .ml-game-reference {
     font-weight: 500;
@@ -6647,20 +6706,20 @@ html.ml-android .ml-game-actions > .ml-ref-btn {
     flex: 1 1 0;
 }
 html.ml-android .ml-game-actions > .ml-ref-btn:not(.ml-ref-btn-filled) {
-    border: 1px solid #74777f;
+    border: 1px solid var(--ml-md-outline);
 }
 html.ml-android .ml-game-word {
-    border-color: #74777f;
+    border-color: var(--ml-md-outline);
     border-radius: 8px;
-    background-color: #ffffff;
-    color: #1b1b1f;
+    background-color: var(--ml-page);
+    color: var(--ml-md-text);
 }
 html.ml-android .ml-game-word:active {
-    background-color: #e3e3e6;
+    background-color: var(--ml-md-disabled-bg);
 }
 html.ml-android .ml-game-word-used,
 html.ml-android .ml-game-word-used:active {
-    border-color: #e3e3e6;
+    border-color: var(--ml-md-disabled-bg);
     background-color: transparent;
     color: transparent;
 }
@@ -6676,13 +6735,13 @@ html.ml-android .bootstrap-dialog.ml-game-finished .modal-header {
 }
 html.ml-android .bootstrap-dialog.ml-game-finished .bootstrap-dialog-title {
     justify-content: flex-start !important;
-    color: #1b1b1f;
+    color: var(--ml-md-text);
     font-size: 24px !important;
     font-weight: 400 !important;
 }
 html.ml-android .ml-game-finished .modal-body {
     padding: 0 24px 16px;
-    color: #44474e;
+    color: var(--ml-md-text-muted);
     text-align: left;
 }
 html.ml-android .ml-game-finished .modal-footer {

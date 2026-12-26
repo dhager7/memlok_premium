@@ -1,0 +1,142 @@
+/* Dark mode. js/theme.js puts ml-dark on <html> when the phone is in dark mode, or when Dark is
+   chosen on the Preferences page. The colors here replace the light ones at the top of memlok.css.
+   Below them are the few things that a color alone can't change. */
+html.ml-dark {
+    color-scheme: dark; /* scroll bars, text cursors and the phone's own controls */
+
+    /* A deeper orange than in light mode, so the bar doesn't glare */
+    --ml-bar: #9c4a14;
+    --ml-bar-body: #9c4a14;
+
+    --ml-page: #000000;
+    --ml-group: #1c1c1e;
+    --ml-raised: #2c2c2e;
+    --ml-pressed: #3a3a3c;
+    --ml-button: #2c2c2e;
+    --ml-button-pressed: #48484a;
+    --ml-segment-on: #636366;
+    --ml-switch-off: #636366;
+    --ml-tint: #14324d;
+    --ml-md-pressed: #262a31;
+    --ml-md-search: #282a2f;
+    --ml-md-empty: #1e2025;
+    --ml-md-tint: #1f4568;
+    --ml-md-disabled-bg: #33353a;
+
+    --ml-text: #ffffff;
+    --ml-text-soft: #d1d1d6;
+    --ml-text-muted: #a1a1a8;
+    --ml-disabled-text: #8e8e93;
+    --ml-tint-text: #8cc4f5;
+    --ml-md-text: #e3e2e6;
+    --ml-md-text-muted: #c4c6d0;
+    --ml-md-text-hint: #a9abb3;
+    --ml-md-disabled-text: #7d7f86;
+    --ml-md-disabled-text-2: #8c8e95;
+    --ml-md-tint-text: #d3e4f7;
+
+    --ml-accent: #6cb2f0;
+    --ml-link: #6cb2f0;
+    --ml-link-dark: #6cb2f0;
+
+    --ml-danger: #ff8a80;
+    --ml-danger-icon: #ff8a80;
+    --ml-error: #ff6b61;
+    --ml-missed: #ff8a80;
+    --ml-custom: #5fd07a;
+
+    --ml-separator: #38383a;
+    --ml-line: #38383a;
+    --ml-line-mid: #808080;
+    --ml-line-strong: #8e8e93;
+    --ml-md-separator: #44474e;
+    --ml-md-line: #44474e;
+    --ml-md-outline: #8e9099;
+}
+/* Android's own dark background, which its navigation bar uses too */
+html.ml-dark.ml-android {
+    --ml-page: #121318;
+    --ml-group: #1e2025;
+    --ml-raised: #282a2f;
+}
+
+/* Bootstrap */
+html.ml-dark body {
+    color: var(--ml-text);
+}
+html.ml-dark .modal-content,
+html.ml-dark .dropdown-menu {
+    background-color: var(--ml-group);
+    color: var(--ml-text);
+}
+html.ml-dark .form-control {
+    border-color: var(--ml-line-strong);
+    background-color: var(--ml-group);
+    color: var(--ml-text);
+}
+html.ml-dark .modal-footer {
+    border-top-color: var(--ml-separator);
+}
+html.ml-dark .card {
+    background-color: var(--ml-page);
+}
+
+/* The side menu, a little lighter than the page it slides over */
+html.ml-dark .sidenav {
+    background-color: var(--ml-group);
+}
+
+/* The curved orange bar at the bottom of the review, preview and game pages */
+html.ml-dark .stickyFooter,
+html.ml-dark .stickyFooterS {
+    background-image: url(../assets/footer-dark.png);
+}
+html.ml-dark .stickyFooterX {
+    background-image: url(../assets/footerx-dark.png);
+}
+html.ml-dark .stickyFooter-normal {
+    background-image: url(../assets/footer-normal-dark.png);
+}
+
+/* Most card pictures are drawn in black on a see-through background, so they need a white one */
+html.ml-dark .verseImageLayout,
+html.ml-dark .gameVerseImageLayout,
+html.ml-dark .selectImageChoose,
+html.ml-dark .ml-image-box > img {
+    border-radius: 12px;
+    background-color: #ffffff;
+}
+
+/* Icons drawn as pictures, in lighter colors */
+html.ml-dark .ml-ref-arrow {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 18' fill='none' stroke='%23a1a1a8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 6.5 6 2.5l4 4M2 11.5l4 4 4-4'/%3E%3C/svg%3E");
+}
+html.ml-dark .ml-browse-arrow,
+html.ml-dark .ml-pref-page .ml-pref-link,
+html.ml-dark .ml-home-row::after {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 18' fill='none' stroke='%23a1a1a8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3 4 5 5-5 5'/%3E%3C/svg%3E");
+}
+html.ml-dark .ml-image-row::after {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18' fill='none' stroke='%23a1a1a8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 7 5 5 5-5'/%3E%3C/svg%3E");
+}
+html.ml-dark .ml-topic-row > :checked ~ .ml-topic-mark {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%236cb2f0' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3.5 10.5 4.5 5 8.5-11'/%3E%3C/svg%3E");
+}
+html.ml-dark .ml-game-sound {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236cb2f0' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z' fill='%236cb2f0'/%3E%3Cpath d='M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11'/%3E%3C/svg%3E");
+}
+html.ml-dark .ml-game-sound-off {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a1a1a8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z' fill='%23a1a1a8'/%3E%3Cpath d='m16 9.5 5 5m0-5-5 5'/%3E%3C/svg%3E");
+}
+html.ml-dark.ml-android .ml-ref-arrow {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23c4c6d0'%3E%3Cpath d='m7 10 5 5 5-5z'/%3E%3C/svg%3E");
+}
+html.ml-dark.ml-android .ml-topic-row > :checked ~ .ml-topic-mark {
+    background-image: radial-gradient(circle, var(--ml-accent) 5px, transparent 5.5px);
+}
+html.ml-dark.ml-android .ml-segment-on::before {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23d3e4f7'%3E%3Cpath d='M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z'/%3E%3C/svg%3E");
+}
+html.ml-dark.ml-android .ml-user-remove {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ff8a80' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 7h16M10 3h4M6 7l1 13h10l1-13M10 11v6M14 11v6'/%3E%3C/svg%3E");
+}
