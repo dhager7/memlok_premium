@@ -3619,6 +3619,56 @@ hr {
     padding: 0 10px 0 40px !important;
 }
 
+/* Side menu sections that open and close (toggleMenuSection in index.js). */
+.sidenav .menu-section-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+}
+/* iPhone and iPad: points right when closed, down when open. */
+.menu-section-arrow {
+    flex: none;
+    width: 0.5em;
+    height: 0.5em;
+    margin: 0 0.4em;
+    border: solid currentColor;
+    border-width: 0 2px 2px 0;
+    transform: rotate(-45deg);
+    transition: transform 0.25s;
+}
+.menu-section-toggle[aria-expanded="true"] > .menu-section-arrow {
+    transform: rotate(45deg);
+}
+/* Android: points down when closed, up when open. */
+html.ml-android .menu-section-arrow {
+    transform: translateY(-25%) rotate(45deg);
+}
+html.ml-android .menu-section-toggle[aria-expanded="true"] > .menu-section-arrow {
+    transform: translateY(25%) rotate(225deg);
+}
+.menu-section {
+    display: grid;
+    grid-template-rows: 0fr;
+    visibility: hidden;
+    transition: grid-template-rows 0.25s, visibility 0.25s;
+}
+.menu-section-open {
+    grid-template-rows: 1fr;
+    visibility: visible;
+}
+.menu-section-items {
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+}
+@media (prefers-reduced-motion: reduce) {
+    .menu-section,
+    .menu-section-arrow {
+        transition: none;
+    }
+}
+
 .p-margin {
     margin-top: -10px;
 }

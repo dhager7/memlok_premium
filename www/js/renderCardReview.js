@@ -151,6 +151,7 @@ function renderSidebar(data) {
     var source = $(data.template).html();
     var template = Handlebars.compile(source);
     $(data.location).empty().html(template());
+    showMenuSections();
     setFontSizeInHTML();
     displayHelps();
     localizeHTMLReplace(HTMLProperties);

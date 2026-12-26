@@ -1593,6 +1593,24 @@ function stopEvent() {
     event.stopPropagation();
 }
 
+// Open or close a section of the side menu. The menu itself stays open.
+function toggleMenuSection(heading) {
+    stopEvent();
+    var section = heading.getAttribute('data-section');
+    app.openMenuSections = _.xor(app.openMenuSections, [section]);
+    showMenuSections();
+}
+
+// The menu is rendered again with each card, so the open sections are kept in app.
+function showMenuSections() {
+    $('.menu-section-toggle').each(function () {
+        var section = this.getAttribute('data-section');
+        var isOpen = _.includes(app.openMenuSections, section);
+        this.setAttribute('aria-expanded', isOpen);
+        $(this).next('.menu-section').toggleClass('menu-section-open', isOpen);
+    });
+}
+
 function setOffline() {
     app.online = false;
     $('.jsElOnline').hide();

@@ -3117,31 +3117,46 @@
         <a class="menu-level-0 userFontSize jsBooks HTMLBibleBooksBtn"></a>
         <a class="menu-level-0 userFontSize jsWordSelect HTMLBibleWordBtn"></a>
 
-        <a class="menu-level-0 userFontSize jsShowSidebar" onclick="stopEvent();">My Memory Cards</a>
-        <a class="menu-level-1 userFontSize  jsMyReviewVerses" tabindex="0">Card Deck</a>
-        <a class="menu-level-1 userFontSize HTMLPrintCardsMenu" onclick="closeNav(); showPrintCards();"
-           tabindex="0"></a>
-        <a class="menu-level-1 userFontSize  " onclick="showSeldomVerses(); $('#flipcard').removeClass();
-	$('#flipcard').addClass('btn-header');" tabindex="0">Review Seldom Verses</a>
-        <a class="menu-level-1 userFontSize jsElLicensed jsElOffline jsElOnline waitingListMenu  "
-           href="javascript:void(0)" onclick="closeNav('{{this.menu}}'); showWaitingListPage()" tabindex="0">Waiting
-            List</a>
-        <a class="d-none menu-level userFontSize-1 jsElLicensed  jsShowGiftCards HTMLGiftCards" tabindex="0"></a>
-        <a class="menu-level-1 userFontSize jsElLicensed jsEditUserNewVerse jsElOnline HTMLEditCardMenu"
-           tabindex="0"></a>
-        <a class="  menu-level-1 userFontSize jsElLicensed jsElOffline jsElOnline HTMLCreateCardMenu"
-           onclick="createCustomCard();" tabindex="0"></a>
-        <a class=" d-none menu-level-1 userFontSize jsElLicensed jsElOffline jsElOnline  " tabindex="0"
-           onclick="closeNav('{{this.menu}}'); createEditCards()">Create/Edit</a>
+        <a class="menu-level-0 userFontSize menu-section-toggle" data-section="cards" role="button"
+           aria-expanded="false" onclick="toggleMenuSection(this);" tabindex="0">My Memory Cards<span class="menu-section-arrow"></span></a>
+        <div class="menu-section" data-section="cards">
+            <div class="menu-section-items">
+                <a class="menu-level-1 userFontSize  jsMyReviewVerses" tabindex="0">Card Deck</a>
+                <a class="menu-level-1 userFontSize HTMLPrintCardsMenu" onclick="closeNav(); showPrintCards();"
+                   tabindex="0"></a>
+                <a class="menu-level-1 userFontSize  " onclick="showSeldomVerses(); $('#flipcard').removeClass();
+                   $('#flipcard').addClass('btn-header');" tabindex="0">Review Seldom Verses</a>
+                <a class="menu-level-1 userFontSize jsElLicensed jsElOffline jsElOnline waitingListMenu  "
+                   href="javascript:void(0)" onclick="closeNav('{{this.menu}}'); showWaitingListPage()" tabindex="0">Waiting
+                    List</a>
+                <a class="d-none menu-level userFontSize-1 jsElLicensed  jsShowGiftCards HTMLGiftCards" tabindex="0"></a>
+                <a class="menu-level-1 userFontSize jsElLicensed jsEditUserNewVerse jsElOnline HTMLEditCardMenu"
+                   tabindex="0"></a>
+                <a class="  menu-level-1 userFontSize jsElLicensed jsElOffline jsElOnline HTMLCreateCardMenu"
+                   onclick="createCustomCard();" tabindex="0"></a>
+                <a class=" d-none menu-level-1 userFontSize jsElLicensed jsElOffline jsElOnline  " tabindex="0"
+                   onclick="closeNav('{{this.menu}}'); createEditCards()">Create/Edit</a>
 
-        <a class="menu-level-0 userFontSize jsElOnline jsShowSidebar" onclick="stopEvent();">Settings</a>
-        <a class="menu-level-1 userFontSize jsElOnline jsPreference mainFeature HTMLEditPreferencesrMenu"
-           tabindex="0"></a>
-        <a class="menu-level-1 userFontSize jsElOffline jsElOnline jsUpdateUser mainFeature  " tabindex="0">Account</a>
-        <a class="menu-level-0 userFontSize jsShowSidebar" onclick="stopEvent();">Help</a>
-        <a class="menu-level-1 userFontSize jsQuestion ">Tutorial</a>
-        <a class="menu-level-1 userFontSize mainFeature jsOverviewDisplay HTMLOverview" tabindex="0"></a>
-        <a class="  menu-level-1 userFontSize" onclick="mlShowPage('contact')" tabindex="0">Contact Support</a>
+            </div>
+        </div>
+        <a class="menu-level-0 userFontSize jsElOnline menu-section-toggle" data-section="settings" role="button"
+           aria-expanded="false" onclick="toggleMenuSection(this);" tabindex="0">Settings<span class="menu-section-arrow"></span></a>
+        <div class="menu-section" data-section="settings">
+            <div class="menu-section-items">
+                <a class="menu-level-1 userFontSize jsElOnline jsPreference mainFeature HTMLEditPreferencesrMenu"
+                   tabindex="0"></a>
+                <a class="menu-level-1 userFontSize jsElOffline jsElOnline jsUpdateUser mainFeature  " tabindex="0">Account</a>
+            </div>
+        </div>
+        <a class="menu-level-0 userFontSize menu-section-toggle" data-section="help" role="button"
+           aria-expanded="false" onclick="toggleMenuSection(this);" tabindex="0">Help<span class="menu-section-arrow"></span></a>
+        <div class="menu-section" data-section="help">
+            <div class="menu-section-items">
+                <a class="menu-level-1 userFontSize jsQuestion ">Tutorial</a>
+                <a class="menu-level-1 userFontSize mainFeature jsOverviewDisplay HTMLOverview" tabindex="0"></a>
+                <a class="  menu-level-1 userFontSize" onclick="mlShowPage('contact')" tabindex="0">Contact Support</a>
+            </div>
+        </div>
         <a class=" menu-level-0 userFontSize jsElOnline jsPolicyDisplay jsElOffline " tabindex="0">Privacy
             Policy</a>
         <a class="jsSyncUserToCloud menu-level-0 userFontSize jsElOnline jsElOffline HTMLSyncUser" tabindex="0"></a>
@@ -3162,32 +3177,47 @@
         <a class="menu-level-0 userFontSize jsBooks HTMLBibleBooksBtn"></a>
         <a class="menu-level-0 userFontSize jsWordSelect HTMLBibleWordBtn"></a>
 
-        <a class="menu-level-0 userFontSize jsShowSidebar" onclick="stopEvent();">My Memory Cards</a>
-        <a class="menu-level-1 userFontSize  jsMyReviewVerses" tabindex="0">Card Deck</a>
-        <a class="menu-level-1 userFontSize HTMLPrintCardsMenu" onclick="closeNav(); showPrintCards();"
-           tabindex="0"></a>
-        <a class="menu-level-1 userFontSize " onclick="showSeldomVerses(); $('#flipcard').removeClass();
-	$('#flipcard').addClass('btn-header');" tabindex="0">Review Seldom Verses</a>
-        <a class="menu-level-1 userFontSize jsElLicensed waitingListMenu jsElOffline jsElOnline jsWaitingList "
-           onclick="closeNav('{{this.menu}}');" tabindex="0">Waiting List</a>
-        <a class="d-none menu-level-1 userFontSize jsElLicensed  jsShowGiftCards HTMLGiftCards" tabindex="0"></a>
-        <a class="menu-level-1 userFontSize jsElLicensed jsEditUserNewVerse jsElOnline HTMLEditCardMenu"
-           tabindex="0"></a>
-        <a class=" menu-level-1 userFontSize jsElLicensed jsElOffline jsElOnline  HTMLCreateCardMenu"
-           onclick="createCustomCard();"></a>
-        <a class="d-none menu-level-1 userFontSize jsElLicensed jsElOffline jsElOnline  HTMLCreateCardMenu"
-           onclick="setupNewImages(); mlShowPage('addNewVerseImage')" tabindex="0"></a>
-        <a class=" d-none menu-level-1 userFontSize jsElLicensed jsElOffline jsElOnline  "
-           onclick="closeNav('{{this.menu}}'); createEditCards()">Create/Edit</a>
+        <a class="menu-level-0 userFontSize menu-section-toggle" data-section="cards" role="button"
+           aria-expanded="false" onclick="toggleMenuSection(this);" tabindex="0">My Memory Cards<span class="menu-section-arrow"></span></a>
+        <div class="menu-section" data-section="cards">
+            <div class="menu-section-items">
+                <a class="menu-level-1 userFontSize  jsMyReviewVerses" tabindex="0">Card Deck</a>
+                <a class="menu-level-1 userFontSize HTMLPrintCardsMenu" onclick="closeNav(); showPrintCards();"
+                   tabindex="0"></a>
+                <a class="menu-level-1 userFontSize " onclick="showSeldomVerses(); $('#flipcard').removeClass();
+                   $('#flipcard').addClass('btn-header');" tabindex="0">Review Seldom Verses</a>
+                <a class="menu-level-1 userFontSize jsElLicensed waitingListMenu jsElOffline jsElOnline jsWaitingList "
+                   onclick="closeNav('{{this.menu}}');" tabindex="0">Waiting List</a>
+                <a class="d-none menu-level-1 userFontSize jsElLicensed  jsShowGiftCards HTMLGiftCards" tabindex="0"></a>
+                <a class="menu-level-1 userFontSize jsElLicensed jsEditUserNewVerse jsElOnline HTMLEditCardMenu"
+                   tabindex="0"></a>
+                <a class=" menu-level-1 userFontSize jsElLicensed jsElOffline jsElOnline  HTMLCreateCardMenu"
+                   onclick="createCustomCard();"></a>
+                <a class="d-none menu-level-1 userFontSize jsElLicensed jsElOffline jsElOnline  HTMLCreateCardMenu"
+                   onclick="setupNewImages(); mlShowPage('addNewVerseImage')" tabindex="0"></a>
+                <a class=" d-none menu-level-1 userFontSize jsElLicensed jsElOffline jsElOnline  "
+                   onclick="closeNav('{{this.menu}}'); createEditCards()">Create/Edit</a>
 
-        <a class="menu-level-0 userFontSize jsElOnline jsShowSidebar" onclick="stopEvent();">Settings</a>
-        <a class="menu-level-1 userFontSize jsElOnline jsPreference mainFeature HTMLEditPreferencesrMenu"
-           tabindex="0"></a>
-        <a class="menu-level-1 userFontSize jsElOffline jsElOnline jsUpdateUser mainFeature  " tabindex="0">Account</a>
-        <a class="menu-level-0 userFontSize jsShowSidebar" onclick="stopEvent();">Help</a>
-        <a class="menu-level-1 userFontSize jsQuestion ">Tutorial</a>
-        <a class="menu-level-1 userFontSize mainFeature jsOverviewDisplay HTMLOverview" tabindex="0"></a>
-        <a class="  menu-level-1 userFontSize" onclick="mlShowPage('contact')" tabindex="0">Contact Support</a>
+            </div>
+        </div>
+        <a class="menu-level-0 userFontSize jsElOnline menu-section-toggle" data-section="settings" role="button"
+           aria-expanded="false" onclick="toggleMenuSection(this);" tabindex="0">Settings<span class="menu-section-arrow"></span></a>
+        <div class="menu-section" data-section="settings">
+            <div class="menu-section-items">
+                <a class="menu-level-1 userFontSize jsElOnline jsPreference mainFeature HTMLEditPreferencesrMenu"
+                   tabindex="0"></a>
+                <a class="menu-level-1 userFontSize jsElOffline jsElOnline jsUpdateUser mainFeature  " tabindex="0">Account</a>
+            </div>
+        </div>
+        <a class="menu-level-0 userFontSize menu-section-toggle" data-section="help" role="button"
+           aria-expanded="false" onclick="toggleMenuSection(this);" tabindex="0">Help<span class="menu-section-arrow"></span></a>
+        <div class="menu-section" data-section="help">
+            <div class="menu-section-items">
+                <a class="menu-level-1 userFontSize jsQuestion ">Tutorial</a>
+                <a class="menu-level-1 userFontSize mainFeature jsOverviewDisplay HTMLOverview" tabindex="0"></a>
+                <a class="  menu-level-1 userFontSize" onclick="mlShowPage('contact')" tabindex="0">Contact Support</a>
+            </div>
+        </div>
         <a class=" menu-level-0 userFontSize jsPolicyDisplay jsElOnline jsElOffline " tabindex="0">Privacy
             Policy</a>
         <a class="jsSyncUserToCloud menu-level-0 userFontSize jsElOnline jsElOffline mainFeature HTMLSyncUser"
