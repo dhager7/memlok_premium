@@ -3194,14 +3194,6 @@ hr {
 }
 
 
-.stickyFooterI {
-    bottom:0;
-    width: 100%;
-    overflow: hidden;
-    height: 80px;
-    position: fixed;
-}
-
 .stickyFooterS {
     bottom:0;
     width: 100%;
@@ -3715,11 +3707,6 @@ textarea::-webkit-input-placeholder {
     font-style: italic;
 }
 
-.input-onboard {
-    padding-top: .1rem;
-    padding-bottom: .1rem;
-}
-
 .error {
     color: red;
 }
@@ -3925,10 +3912,6 @@ body.modal-open div.modal-backdrop {
 
 .finished-review-margin {
     margin-top: 4rem;
-}
-.btn-pref-intro {
-    width: 50px !important;
-    height: 2.5rem !important;
 }
 .bottom-verse-margin {
     height: 100px;
@@ -4181,7 +4164,6 @@ body [data-role="page"].ui-page-active {
 /* Fixed bars and the Assign A Topic panel are placed against the screen, not the page,
    so keep them between the side safe areas too. */
 .header-sticky-two,
-.stickyFooterI,
 .stickyFooterS,
 .stickyFooter,
 .stickyFooterX,
@@ -4189,12 +4171,6 @@ body [data-role="page"].ui-page-active {
     left: env(safe-area-inset-left);
     right: env(safe-area-inset-right);
     width: auto;
-}
-/* Create Account: the fields fill their block. */
-#create-account input.input-onboard {
-    width: 100%;
-    border: 1px solid #EE7D31;
-    border-radius: 5px;
 }
 
 /* Android: the app is already drawn between the status bar and the navigation
@@ -4634,7 +4610,9 @@ html.ml-android .ml-topic-row > :checked ~ .ml-topic-mark {
 #wordSelect.ui-page-active,
 #topicVerses.ui-page-active,
 #editUserNewVerse.ui-page-active,
-#waitingList.ui-page-active {
+#waitingList.ui-page-active,
+#introPrefs-4.ui-page-active,
+#booksIntro.ui-page-active {
     position: fixed;
     top: env(safe-area-inset-top);
     right: env(safe-area-inset-right);
@@ -4701,7 +4679,9 @@ html.ml-android #books.ui-page-active,
 html.ml-android #wordSelect.ui-page-active,
 html.ml-android #topicVerses.ui-page-active,
 html.ml-android #editUserNewVerse.ui-page-active,
-html.ml-android #waitingList.ui-page-active {
+html.ml-android #waitingList.ui-page-active,
+html.ml-android #introPrefs-4.ui-page-active,
+html.ml-android #booksIntro.ui-page-active {
     top: 0;
 }
 html.ml-android .ml-browse-page {
@@ -5750,6 +5730,79 @@ html.ml-android .ml-welcome-text {
 }
 html.ml-android .ml-welcome-page .ml-ref-btn:not(.ml-ref-btn-filled) {
     border: 1px solid #74777f;
+}
+
+/* Account Set-Up pages (Create Account). Use the Select Verse(s), Assign A Topic, Account, Sign In
+   and Welcome page styles above. */
+.ml-setup-page {
+    padding-top: 2rem;
+}
+.ml-setup-page .ml-topic-list,
+.ml-setup-page .ml-ref-group {
+    margin-top: 1.25rem;
+}
+.ml-setup-page .ml-ref-actions {
+    margin-top: 2rem;
+}
+/* Keeps "Create Account" on one line on a small iPhone */
+.ml-setup-page .jsElValidateUser {
+    flex-grow: 1.6;
+}
+.ml-setup-next {
+    margin-top: 2.5rem;
+}
+.ml-setup-edition {
+    display: block;
+    color: #6c6c70;
+    font-size: 0.85em;
+}
+.ml-setup-email {
+    padding: 4px 16px 0;
+    font-weight: 600;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+    text-align: center;
+}
+.ml-setup-logo {
+    display: block;
+    width: 60%;
+    max-width: 280px;
+    margin: 1.5rem auto 1rem;
+}
+/* The Back button under the list of topics or books */
+.ml-setup-footer {
+    flex: none;
+    padding: 10px 15px calc(env(safe-area-inset-bottom) + 10px);
+    border-top: 1px solid #d1d1d6;
+    background-color: #ffffff;
+}
+.ml-setup-footer > .ml-account-page {
+    padding-bottom: 0;
+}
+.ml-setup-footer .ml-ref-btn {
+    display: block;
+    width: 100%;
+}
+
+html.ml-android .ml-setup-page .ml-ref-group {
+    margin-top: 0;
+}
+html.ml-android .ml-setup-page .ml-signin-show {
+    margin-top: 16px;
+}
+html.ml-android .ml-setup-edition {
+    color: #5f6268;
+}
+html.ml-android .ml-setup-email {
+    font-weight: 500;
+}
+html.ml-android .ml-setup-page .ml-ref-btn:not(.ml-ref-btn-filled),
+html.ml-android .ml-setup-footer .ml-ref-btn {
+    border: 1px solid #74777f;
+}
+html.ml-android .ml-setup-footer {
+    padding-bottom: 10px;
+    border-color: #c7c7ca;
 }
 
 /* Home page after sign-in. Uses the Select Verse(s), Account, Sign In and Welcome page styles above.

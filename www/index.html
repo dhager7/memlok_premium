@@ -2046,46 +2046,24 @@
 
     <div id="introPrefs-1-header"></div>
 
-
-    <div class="container pt-4 pb-4">
-
-        <div class="px-2  text-center font-weight-bold">
-            Select your preferred
-        </div>
-        <div class="  text-center font-weight-bold">
-            Bible Version
-        </div>
-        <div class="  text-center small ">
-            *No credit card required
-        </div>
-
-
-    </div>
-    <div class="container-fluid h3">
-
-        <!-- Or let Bootstrap automatically handle the layout -->
-        <div class="row pt-3 mb-3" onclick="jsSelectVersion('KJ');">
-
-            <div id="bibleKJ" class="col-1 radio-font icomoonFont icon-circles"
-                 data-version="KJ" data-version-selected="false"
-            ></div>
-            <div class="col-3 font-weight-bold">KJ</div>
-            <div class="col-7">Basic Edition (FREE)</div>
-        </div>
-
-        <div class="d-flex justify-content-between ">
-            <div class="w-40 jsHistoryBack px-2 vertical-align justify-content-center
-			text-center ui-btn-small ui-btn-border">
-                BACK
+    <div class="container">
+        <div class="ml-account-page ml-signin-page ml-setup-page">
+            <h2 class="ml-welcome-heading userFontSize"><span class="HTMLSelectVersion"></span></h2>
+            <p class="ml-welcome-text userFontSize HTMLNoCreditCard"></p>
+            <div class="ml-topic-list userFontSize" role="radiogroup">
+                <div class="ml-topic-row">
+                    <input type="radio" class="ml-ref-select" name="introVersion" id="bibleKJ"
+                           aria-labelledby="bibleKJLabel" checked onchange="jsSelectVersion('KJ');">
+                    <span class="ml-topic-mark" aria-hidden="true"></span>
+                    <span id="bibleKJLabel" class="ml-topic-name">KJ <span class="ml-setup-edition HTMLBasicEdition"></span></span>
+                </div>
             </div>
-            <div class="w-40   px-2 vertical-align justify-content-center
-			text-center ui-btn-small ui-btn-border"
-                 onclick="jsNext('welcome-tutorial')">
-                NEXT
+            <div class="ml-ref-actions">
+                <button type="button" class="ml-ref-btn userFontSize jsHistoryBack HTMLBack"></button>
+                <button type="button" class="ml-ref-btn ml-ref-btn-filled userFontSize HTMLNext" onclick="jsNext('welcome-tutorial');"></button>
             </div>
         </div>
     </div>
-
 
 </section>
 
@@ -2093,148 +2071,81 @@
 
     <div id="introPrefs-2-header"></div>
 
-
-    <div class="container pt-4 pb-5">
-
-        <div class="px-2 mb-4  text-center font-weight-bold">
-            How frequent would you like to be prompted to add a new Bible verse?
-        </div>
-        <div class=" container d-flex justify-content-center">
-            <div class="pt-2 mx-3">EVERY</div>
-            <div class="" data-toggle="dropdown">
-                <div id="introNumberOfReviewDaysText"
-                     class="fix-font-btn  btn-prefs  btn-group btn-pref-intro ml-all-center userFontSize">
-
+    <!-- Each row shows its value in a *Text span; the see-through list lying over the row takes the tap. -->
+    <div class="container">
+        <div class="ml-account-page ml-signin-page ml-setup-page">
+            <h2 class="ml-welcome-heading userFontSize"><span class="HTMLIntroReviewDays"></span></h2>
+            <div class="ml-ref-group">
+                <div class="ml-ref-field userFontSize">
+                    <span id="introNumberOfReviewDaysLabel" class="ml-ref-label HTMLIntroReviewDaysField"></span>
+                    <span id="introNumberOfReviewDaysText" class="ml-ref-value" aria-hidden="true"></span>
+                    <span class="ml-ref-arrow" aria-hidden="true"></span>
+                    <select id="introNumberOfReviewDaysSelect" class="ml-ref-select" aria-labelledby="introNumberOfReviewDaysLabel"
+                            onchange="introRenderReviewDays(this.value);"></select>
                 </div>
-                <a id="introNumberOfReviewDays" onclick="introRenderReviewDays();"
-                   class=" fix-text-btn jsElLicensed jsElOnline"></a>
-                <ul id="introNumberOfReviewDaysSelect" class="scrollable-menu dropdown-menu">
-                </ul>
             </div>
-            <div class="pt-2 mx-3">DAYS</div>
-        </div>
-        <div class="  text-center small pt-3">
-            5 is a good start for beginners
-        </div>
+            <p class="ml-account-help userFontSize"><span class="HTMLIntroReviewDaysHelp"></span></p>
 
-
-    </div>
-    <div class="container  pt-2 pb-4">
-
-        <div class="px-2 mb-3 text-center font-weight-bold">
-            What's the maximum number of Bible verses you'd like to review daily?
-        </div>
-        <div class=" container d-flex justify-content-center">
-            <div class="" data-toggle="dropdown">
-                <div id="introMaximumCardsPDText"
-                     class="fix-font-btn btn-prefs btn-group btn-pref-intro ml-all-center userFontSize">
-
+            <h2 class="ml-welcome-heading ml-setup-next userFontSize"><span class="HTMLIntroMaximumCards"></span></h2>
+            <div class="ml-ref-group">
+                <div class="ml-ref-field userFontSize">
+                    <span id="introMaximumCardsPDLabel" class="ml-ref-label HTMLIntroMaximumCardsField"></span>
+                    <span id="introMaximumCardsPDText" class="ml-ref-value" aria-hidden="true"></span>
+                    <span class="ml-ref-arrow" aria-hidden="true"></span>
+                    <select id="introMaximumCardsPDSelect" class="ml-ref-select" aria-labelledby="introMaximumCardsPDLabel"
+                            onchange="introRenderMaximumCardsPD(this.value);"></select>
                 </div>
-                <a id="introMaximumCardsPD" onclick="introRenderMaximumCardsPD();"
-                   class="  fix-text-btn jsElLicensed jsElOnline"></a>
-                <ul id="introMaximumCardsPDSelect" class="scrollable-menu dropdown-menu">
-                </ul>
             </div>
-            <div class="pt-2 mx-3">PER DAY</div>
-        </div>
-        <div class="  text-center small pt-3">
-            12 is a good start for beginners
-        </div>
-        <div class="d-flex justify-content-between ">
-            <div class="w-40  px-2 vertical-align justify-content-center
-			text-center ui-btn-small ui-btn-border"
-                 onclick="mlShowPage(browserHistoryBack());mlShowPage(browserHistoryBack());">
-                BACK
-            </div>
-            <div class=" w-40  px-2 vertical-align justify-content-center
-			text-center ui-btn-small ui-btn-border"
-                 onclick="jsNext('introPrefs-3')">
-                NEXT
+            <p class="ml-account-help userFontSize"><span class="HTMLIntroMaximumCardsHelp"></span></p>
+            <div class="ml-ref-actions">
+                <button type="button" class="ml-ref-btn userFontSize HTMLBack"
+                        onclick="mlShowPage(browserHistoryBack());mlShowPage(browserHistoryBack());"></button>
+                <button type="button" class="ml-ref-btn ml-ref-btn-filled userFontSize HTMLNext" onclick="jsNext('introPrefs-3');"></button>
             </div>
         </div>
-
-        <div class="container userFontSize">
-
-        </div>
-
-
-        <div class="container userFontSize">
-
-        </div>
-
-
     </div>
-
 
 </section>
 <section id="introPrefs-3" data-role="page" class="ui-page-review userFontSize ">
 
     <div id="introPrefs-3-header"></div>
 
-
-    <div class="container pt-4 pb-5">
-
-        <div class="px-2  text-center font-weight-bold">
-            Card Rotation
-        </div>
-
-        <div class="  text-center pt-4 ">
-            This feature allows you to add memory cards to your card deck while keeping the cards you've already
-            reviewed. Memorize new verse and keep all of the other verses you've memorized fresh in your mind.
-        </div>
-        <div class="  text-center pt-4">
-            <div class="input-append btn-group">
-                <input class="span4 text-center" id="useRotate" onClick="toggleOnOff(event);" readonly type="text">
+    <div class="container">
+        <div class="ml-account-page ml-signin-page ml-setup-page">
+            <h2 class="ml-welcome-heading userFontSize"><span class="HTMLIntroRotation"></span></h2>
+            <p class="ml-welcome-text userFontSize HTMLIntroRotationText"></p>
+            <div class="ml-ref-group">
+                <div class="ml-ref-field ml-signin-show userFontSize">
+                    <span id="useRotateLabel" class="ml-ref-label HTMLPrefRotateCards"></span>
+                    <input type="checkbox" role="switch" id="useRotate" class="ml-ref-select"
+                           aria-labelledby="useRotateLabel" checked>
+                    <span class="ml-switch" aria-hidden="true"></span>
+                </div>
+            </div>
+            <p class="ml-account-help userFontSize"><span class="HTMLIntroRotationHelp"></span></p>
+            <div class="ml-ref-actions">
+                <button type="button" class="ml-ref-btn userFontSize jsHistoryBack HTMLBack"></button>
+                <button type="button" class="ml-ref-btn ml-ref-btn-filled userFontSize HTMLNext" onclick="jsNext('introPrefs-4');"></button>
             </div>
         </div>
-
-        <div class="  text-center pt-1 ">
-            ON is the recommended setting
-        </div>
-        <div class="d-flex justify-content-between ">
-            <div class="w-40 jsHistoryBack px-2 vertical-align justify-content-center
-			text-center ui-btn-small ui-btn-border">
-                BACK
-            </div>
-            <div class=" w-40  px-2 vertical-align justify-content-center
-			text-center ui-btn-small ui-btn-border"
-                 onclick="jsNext('introPrefs-4')">
-                NEXT
-            </div>
-        </div>
-
     </div>
-
 
 </section>
 <section id="introPrefs-4" data-role="page" class="ui-page-review userFontSize ">
-    <div id="introPrefs4scrolling">
-        <div id="introPrefs-4-header"></div>
 
+    <div id="introPrefs-4-header"></div>
 
-        <div id="topcisIntroContainer" class="topic-scroll container pt-4 pb-5 ">
-
-            <div class="px-2  text-center font-weight-bold">
-                Select a Topic
-            </div>
-
-            <div class="  text-center pt-4 ">
-                Let's get you started by selecting your first verse for our list of topics below.
-            </div>
-            <div id="introTopics" class=" container bottom-element-margin"></div>
+    <div class="ml-browse-scroll">
+        <div class="ml-browse-page">
+            <h2 class="h2 text-center HTMLIntroTopicTitle"></h2>
+            <p class="userFontSize text-center HTMLIntroTopicHelp"></p>
+            <div id="introTopics" class="ml-topic-list userFontSize"></div>
         </div>
     </div>
-    <div class=" ">
 
-        <div class="stickyFooterI solid-white">
-
-            <div class="d-flex justify-content-between ">
-                <div class="w-40 jsHistoryBack px-2 vertical-align justify-content-center
-			text-center ui-btn-small ui-btn-border">
-                    BACK
-                </div>
-
-            </div>
+    <div class="ml-setup-footer">
+        <div class="ml-account-page">
+            <button type="button" class="ml-ref-btn userFontSize jsHistoryBack HTMLBack"></button>
         </div>
     </div>
 </section>
@@ -2242,123 +2153,79 @@
 <section id="create-account" data-role="page" class="ui-page-review  ">
 
     <div id="create-account-header"></div>
-    <div class="container userFontSize ">
-        <div id="hasLicense" class="px-2 pt-4 text-center font-weight-bold">
-            You have purchased MemLok but you need to create an account.
-        </div>
-        <div class="px-2 pt-4 text-center font-weight-bold">
-            Your Info
-        </div>
 
-        <div class="  text-center pt-4 ">
-            This information is always kept private.
-        </div>
-        <div id="licenseCheck" class="input-onboard  userFontSize error">
-        </div>
-        <div class="input-onboard pt-2">
-            <input class="input-onboard userFontSize" type="text" name="user" id="userName"
-                   value="" placeholder="Enter your first name"
-            />
-        </div>
-        <div id="firstNameCheck" class="input-onboard  userFontSize error">
+    <div class="container">
+        <div class="ml-account-page ml-signin-page ml-setup-page">
+            <h2 id="hasLicense" class="ml-welcome-heading userFontSize"><span class="HTMLHasLicense"></span></h2>
+            <h2 class="ml-welcome-heading userFontSize"><span class="HTMLYourInfo"></span></h2>
+            <p class="ml-welcome-text userFontSize HTMLYourInfoHelp"></p>
+            <div id="licenseCheck" class="ml-signin-error userFontSize" role="alert"></div>
 
-        </div>
-        <div class="input-onboard pt-2">
-            <input class="input-onboard userFontSize" type="email" name="user" id="startupEmail"
-                   value=""
-            />
-        </div>
-
-        <div class="input-onboard pt-2">
-            <input class="input-onboard userFontSize" type="email" name="user" id="startupEmail2"
-                   value=""
-            />
-        </div>
-        <div id="emailCheck" class="input-onboard  userFontSize error">
-
-        </div>
-
-
-        <div class="input-onboard pt-2">
-            <input class="input-onboard userFontSize" type="password" name="user" id="newUserPassword1"
-                   value="" placeholder="Create a password"
-            />
-        </div>
-
-        <div class="input-onboard pt-2">
-            <input class="input-onboard userFontSize" type="password" name="user" id="newUserPassword2"
-                   value="" placeholder="Create a password (enter it again)"
-            />
-        </div>
-        <div id="passwordCheck" class="input-onboard  userFontSize error">
-
-        </div>
-        <div class=" btn-group" style="padding-top: 10px !important; margin-left: 1rem">
-
-            <input onclick="showPasswordAccount()" type="checkbox" id="passwordCheck2" value=""> <span class="ml-5"> Show Password </span>
-
-
-        </div>
-        <!--		<div>
---			<a data-theme="b" data-role="button" data-inline="true" id="submitStartupLogin"
-					   class="aright">
-						<span id="jsStartupLoginContinue" class="ui-btn-text jsStartupLoginContinue HTMLContinue"></span>
-					</a>
-				</div>-->
-        <div class="d-flex  jsElOthers">
-            <div class=" jsElOthers col-4 mx-2 ui-btn-small ui-btn-border" onclick="resetAndStartAgain();">
-                CANCEL
+            <div class="ml-ref-group">
+                <div class="ml-ref-field userFontSize">
+                    <label for="userName" class="ml-ref-label HTMLFirstName"></label>
+                    <input class="ml-topic-input" type="text" name="user" id="userName" value=""
+                           autocomplete="given-name" placeholder=""/>
+                </div>
             </div>
-            <div class="  jsElOthers jsElValidateUser col-7 text-center ui-btn-small ui-btn-border-multi">
-                CREATE ACCOUNT
+            <div id="firstNameCheck" class="ml-signin-error userFontSize" role="alert"></div>
+
+            <div class="ml-ref-group">
+                <div class="ml-ref-field userFontSize">
+                    <label for="startupEmail" class="ml-ref-label HTMLEmail"></label>
+                    <input class="ml-topic-input" type="email" name="user" id="startupEmail" value=""
+                           autocomplete="email" autocapitalize="none" placeholder=""/>
+                </div>
+                <div class="ml-ref-field userFontSize">
+                    <label for="startupEmail2" class="ml-ref-label HTMLConfirmEmail"></label>
+                    <input class="ml-topic-input" type="email" name="user" id="startupEmail2" value=""
+                           autocomplete="email" autocapitalize="none" placeholder=""/>
+                </div>
             </div>
+            <div id="emailCheck" class="ml-signin-error userFontSize" role="alert"></div>
 
+            <div class="ml-ref-group">
+                <div class="ml-ref-field userFontSize">
+                    <label for="newUserPassword1" class="ml-ref-label HTMLSignInPassword"></label>
+                    <input class="ml-topic-input" type="password" name="user" id="newUserPassword1" value=""
+                           autocomplete="new-password" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder=""/>
+                </div>
+                <div class="ml-ref-field userFontSize">
+                    <label for="newUserPassword2" class="ml-ref-label HTMLConfirmPassword"></label>
+                    <input class="ml-topic-input" type="password" name="user" id="newUserPassword2" value=""
+                           autocomplete="new-password" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder=""/>
+                </div>
+                <div class="ml-ref-field ml-signin-show userFontSize">
+                    <span id="passwordCheck2Label" class="ml-ref-label HTMLShowPassword"></span>
+                    <input type="checkbox" role="switch" id="passwordCheck2" class="ml-ref-select" value=""
+                           aria-labelledby="passwordCheck2Label" onclick="showPasswordAccount()">
+                    <span class="ml-switch" aria-hidden="true"></span>
+                </div>
+            </div>
+            <div id="passwordCheck" class="ml-signin-error userFontSize" role="alert"></div>
+            <div class="ml-ref-actions">
+                <button type="button" class="ml-ref-btn userFontSize HTMLCancelBtn" onclick="resetAndStartAgain();"></button>
+                <button type="button" class="ml-ref-btn ml-ref-btn-filled userFontSize jsElValidateUser HTMLCreateAccount"></button>
+            </div>
         </div>
-
     </div>
-
 
 </section>
 <section id="all-set" data-role="page" class="ui-page-review userFontSize ">
 
     <div id="all-set-header"></div>
-    <div class="container ">
 
-        <div class="pt-4 text-center font-weight-bold">
-            Your account
+    <div class="container">
+        <div class="ml-account-page ml-welcome-page ml-setup-page">
+            <h2 class="ml-welcome-heading userFontSize"><span class="HTMLAllSet"></span></h2>
+            <p class="ml-welcome-text userFontSize HTMLAccountCreated"></p>
+            <div id="createdAccountId" class="ml-setup-email userFontSize"></div>
+            <img class="ml-setup-logo" src="images/memlok4-main.png" alt="MemLok">
+            <p class="ml-welcome-text userFontSize HTMLAllSetHelp"></p>
+            <p class="ml-welcome-text userFontSize HTMLWelcomeFamily"></p>
+            <button type="button" class="ml-ref-btn ml-ref-btn-filled userFontSize HTMLStart"
+                    onclick="jsNext('welcome-user');"></button>
         </div>
-
-        <div class="pt-1 text-center font-weight-bold">
-            <span id="createdAccountId"></span>
-        </div>
-
-        <div class="pt-1 text-center font-weight-bold">
-            has been created.
-        </div>
-
-
-        <div class="pt-4 text-center font-weight-bold">
-            You're All Set
-        </div>
-
-        <div class=" px-4  text-center pt-4 ">
-            Tap the START button to SIGN IN and begin memorizing your first 2 verses.
-        </div>
-
-        <div class=" px-4  text-center pt-4 ">
-            Welcome to the MemLok family!
-        </div>
-
-        <div class="pt-5 text-center">
-            <img src="images/memlok4-main.png" style="width: 70%">
-        </div>
-        <div class="row px-2 justify-content-center">
-            <div class=" col-7 mx-3
-			text-center ui-btn-small ui-btn-border" onclick="jsNext('welcome-user');">
-                START
-            </div>
-        </div>
-
     </div>
 
 </section>
@@ -3691,102 +3558,53 @@
 
     <div id="introPrefs-1a-header"></div>
 
-
-    <div class="container pt-4 pb-4">
-
-        <div class="px-2  text-center font-weight-bold">
-            Select your preferred
-        </div>
-        <div class="  text-center font-weight-bold">
-            Bible Version
-        </div>
-
-    </div>
-    <div class="container-fluid h3">
-
-        <!-- Or let Bootstrap automatically handle the layout -->
-
-        <div class="row pt-3 mb-3" onclick="jsSelectVersion('KJE', 'a');">
-
-            <div id="bibleKJEa" class="col-1 radio-font icomoonFont icon-radio-unchecked"
-                 data-version="KJ" data-version-selected="false"
-            ></div>
-            <div class="col-3 font-weight-bold">KJ</div>
-            <div class="col-7">Forever
-                Edition
+    <div class="container">
+        <div class="ml-account-page ml-signin-page ml-setup-page">
+            <h2 class="ml-welcome-heading userFontSize"><span class="HTMLSelectVersion"></span></h2>
+            <div class="ml-topic-list userFontSize" role="radiogroup">
+                <div class="ml-topic-row">
+                    <input type="radio" class="ml-ref-select" name="introVersiona" id="bibleKJEa"
+                           aria-labelledby="bibleKJEaLabel" onchange="jsSelectVersion('KJE', 'a');">
+                    <span class="ml-topic-mark" aria-hidden="true"></span>
+                    <span id="bibleKJEaLabel" class="ml-topic-name">KJ <span class="ml-setup-edition HTMLForeverEdition"></span></span>
+                </div>
+                <div class="ml-topic-row">
+                    <input type="radio" class="ml-ref-select" name="introVersiona" id="bibleNASa"
+                           aria-labelledby="bibleNASaLabel" onchange="jsSelectVersion('NAS', 'a');">
+                    <span class="ml-topic-mark" aria-hidden="true"></span>
+                    <span id="bibleNASaLabel" class="ml-topic-name">NASB <span class="ml-setup-edition HTMLForeverEdition"></span></span>
+                </div>
+                <div class="ml-topic-row">
+                    <input type="radio" class="ml-ref-select" name="introVersiona" id="bibleNIVa"
+                           aria-labelledby="bibleNIVaLabel" onchange="jsSelectVersion('NIV', 'a');">
+                    <span class="ml-topic-mark" aria-hidden="true"></span>
+                    <span id="bibleNIVaLabel" class="ml-topic-name">NIV <span class="ml-setup-edition HTMLForeverEdition"></span></span>
+                </div>
+                <div class="ml-topic-row">
+                    <input type="radio" class="ml-ref-select" name="introVersiona" id="bibleNKJa"
+                           aria-labelledby="bibleNKJaLabel" onchange="jsSelectVersion('NKJ', 'a');">
+                    <span class="ml-topic-mark" aria-hidden="true"></span>
+                    <span id="bibleNKJaLabel" class="ml-topic-name">NKJ <span class="ml-setup-edition HTMLForeverEdition"></span></span>
+                </div>
+                <div class="ml-topic-row">
+                    <input type="radio" class="ml-ref-select" name="introVersiona" id="bibleESVa"
+                           aria-labelledby="bibleESVaLabel" onchange="jsSelectVersion('ESV', 'a');">
+                    <span class="ml-topic-mark" aria-hidden="true"></span>
+                    <span id="bibleESVaLabel" class="ml-topic-name">ESV <span class="ml-setup-edition HTMLForeverEdition"></span></span>
+                </div>
+                <div class="ml-topic-row">
+                    <input type="radio" class="ml-ref-select" name="introVersiona" id="bibleNLTa"
+                           aria-labelledby="bibleNLTaLabel" onchange="jsSelectVersion('NLT', 'a');">
+                    <span class="ml-topic-mark" aria-hidden="true"></span>
+                    <span id="bibleNLTaLabel" class="ml-topic-name">NLT <span class="ml-setup-edition HTMLForeverEdition"></span></span>
+                </div>
             </div>
-        </div>
-
-        <!-- Or let Bootstrap automatically handle the layout -->
-        <div class="row  pt-1 mb-3" onclick="jsSelectVersion('NAS', 'a');">
-
-            <div id="bibleNASa" class="col-1 radio-font icomoonFont icon-radio-unchecked"
-                 data-version="NAS" data-version-selected="false"
-            ></div>
-            <div class="col-3 font-weight-bold">NASB</div>
-            <div class="col-7">Forever
-                Edition
-            </div>
-        </div>
-
-        <!-- Or let Bootstrap automatically handle the layout -->
-        <div class="row  pt-1 mb-3" onclick="jsSelectVersion('NIV', 'a');">
-
-            <div id="bibleNIVa" class="col-1 radio-font icomoonFont icon-radio-unchecked"
-                 data-version="NIV" data-version-selected="false"
-            ></div>
-            <div class="col-3 font-weight-bold">NIV</div>
-            <div class="col-7">Forever
-                Edition
-            </div>
-        </div>
-
-        <!-- Or let Bootstrap automatically handle the layout -->
-        <div class="row  pt-1 mb-3" onclick="jsSelectVersion('NKJ', 'a');">
-
-            <div id="bibleNKJa" class="col-1 radio-font icomoonFont icon-radio-unchecked"
-                 data-version="NKJ" data-version-selected="false"
-            ></div>
-            <div class="col-3 font-weight-bold">NKJ</div>
-            <div class="col-7">Forever
-                Edition
-            </div>
-        </div>
-
-        <!-- Or let Bootstrap automatically handle the layout -->
-        <div class="row pt-1 mb-3" onclick="jsSelectVersion('ESV', 'a');">
-
-            <div id="bibleESVa" class="col-1 radio-font icomoonFont icon-radio-unchecked"
-                 data-version="ESV" data-version-selected="false"
-            ></div>
-            <div class="col-3 font-weight-bold">ESV</div>
-            <div class="col-7">Forever
-                Edition
-            </div>
-        </div>
-        <div class="row pt-1 mb-3" onclick="jsSelectVersion('NLT', 'a');">
-
-            <div id="bibleNLTa" class="col-1 radio-font icomoonFont icon-radio-unchecked"
-                 data-version="NLT" data-version-selected="false"
-            ></div>
-            <div class="col-3 font-weight-bold">NLT</div>
-            <div class="col-7">Forever
-                Edition
-            </div>
-        </div>
-        <div class="d-flex justify-content-between ">
-            <div class="w-40 jsHistoryBack px-2 vertical-align justify-content-center
-			text-center ui-btn-small ui-btn-border">
-                BACK
-            </div>
-            <div class="w-40   px-2 vertical-align justify-content-center
-			text-center ui-btn-small ui-btn-border"
-                 onclick="jsNext('welcome-tutorial')">
-                NEXT
+            <div class="ml-ref-actions">
+                <button type="button" class="ml-ref-btn userFontSize jsHistoryBack HTMLBack"></button>
+                <button type="button" class="ml-ref-btn ml-ref-btn-filled userFontSize HTMLNext" onclick="jsNext('welcome-tutorial');"></button>
             </div>
         </div>
     </div>
-
 
 </section>
 <section id="tutorial" data-role="page" class="ui-page-review userFontSize carousel-background">
@@ -4494,56 +4312,21 @@
     {{/testaments}}
 </script>
 
-<!-- Used by the booksIntro page -->
-<script id="book-buttons-template" type="text/x-handlebars-template">
-    {{#books}}
-        <div class="text-center ui-btn-border-list ui-btn-text-list " style="font-size: {{this.size}}rem"
-             onclick="readBibleBookList('{{this.book}}');">
-            {{this.book}}
-        </div>
-    {{/books}}
-</script>
-
 <section id="booksIntro" data-role="page" class="userFontSize ui-page-theme-b">
 
-    <div id="booksIntroHeader" class="template-nav-header"></div>
+    <div id="booksIntroHeader"></div>
 
-
-    <div class="px-2  pt-4 text-center font-weight-bold">
-        Select a Book
-    </div>
-
-    <div class="  text-center pt-4 ">
-        Now that you've selected a verse from our list of topics, let's select a second verse from one of the Books of
-        the Bible.
-    </div>
-
-
-    <script id="book-buttons-intro-template" type="text/x-handlebars-template">
-        {{#books}}
-            <div class="text-center ui-btn-border-list ui-btn-text-list " style="font-size: {{this.size}}rem"
-                 onclick="readBibleBookListIntro('{{this.book}}');">
-                {{this.book}}
-            </div>
-        {{/books}}
-    </script>
-
-    <div>
-        <div id="myBooksIntro" class=" list-button-style container bottom-element-margin ">
-            dummy books
+    <div class="ml-browse-scroll">
+        <div class="ml-browse-page">
+            <h2 class="h2 text-center HTMLIntroBookTitle"></h2>
+            <p class="userFontSize text-center HTMLIntroBookHelp"></p>
+            <div id="myBooksIntro" class="userFontSize"></div>
         </div>
     </div>
-    <div class=" ">
 
-        <div class="stickyFooterI solid-white">
-
-            <div class="d-flex justify-content-between ">
-                <div class="w-40 jsHistoryBack px-2 vertical-align justify-content-center
-			text-center ui-btn-small ui-btn-border">
-                    BACK
-                </div>
-
-            </div>
+    <div class="ml-setup-footer">
+        <div class="ml-account-page">
+            <button type="button" class="ml-ref-btn userFontSize jsHistoryBack HTMLBack"></button>
         </div>
     </div>
 </section>
@@ -4569,16 +4352,6 @@
                     <span class="ml-topic-name">{{this.topic}}</span>
                     <span class="ml-browse-arrow" aria-hidden="true"></span>
                 </button>
-
-            {{/topics}}
-        </script>
-
-        <script id="topic-buttons-intro-template" type="text/x-handlebars-template">
-            {{#topics}}
-                <div class="text-center ui-btn-border-list ui-btn-text-list" style=" font-size: {{this.size}}rem"
-                     onclick="readTopicList('{{this.topic}}');">
-                    {{this.topic}}
-                </div>
 
             {{/topics}}
         </script>

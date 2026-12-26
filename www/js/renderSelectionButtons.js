@@ -31,7 +31,7 @@ function createTopicList (topics) {
 	updateAppCSS();
 }
 function createTopicListIntro (topics) {
-	var source = $("#topic-buttons-intro-template").html();
+	var source = $("#topic-buttons-template").html();
 	var template = Handlebars.compile(source);
 
 	var topicList = [];
@@ -50,7 +50,7 @@ function createTopicListIntro (topics) {
 
 
 // books is in Bible order, so the New Testament starts at Matthew.
-function createBookList (books) {
+function createBookList (books, listId) {
 	var source = $("#book-list-template").html();
 	var template = Handlebars.compile(source);
 	var newTestament = books.indexOf('Matthew');
@@ -62,26 +62,13 @@ function createBookList (books) {
 		]
 	};
 
-	$('#myBooks').empty().html(template(data));
+	$(listId || '#myBooks').empty().html(template(data));
 	updateAppCSS();
 
 }
 
 function createBookListIntro (books) {
-	var source = $("#book-buttons-template").html();
-	var template = Handlebars.compile(source);
-
-	var booksList = [];
-	_.forEach(books, function(book){
-		booksList.push({book: book, size: app.btnTopicSize * app.iPadScale} );
-	});
-	var data = {
-		books: booksList
-	};
-
-	$('#myBooksIntro').empty().html(template(data));
-	updateAppCSS();
-
+	createBookList(books, '#myBooksIntro');
 }
 
 

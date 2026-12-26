@@ -255,8 +255,11 @@ function setFormPlaceHolders() {
     $("#licenseList").attr('placeholder', placeHolders.multiText);
     $("#addUserToLicense").attr('placeholder', placeHolders.newUserId);
     $("#verseInput").attr('placeholder', placeHolders.verseInput);
-    $("#startupEmail").attr('placeholder', placeHolders.templateUserId);
-    $("#startupEmail2").attr('placeholder', placeHolders.templateUserIdAgain);
+    $("#startupEmail").attr('placeholder', placeHolders.email);
+    $("#startupEmail2").attr('placeholder', placeHolders.email);
+    $("#userName").attr('placeholder', placeHolders.yourName);
+    $("#newUserPassword1").attr('placeholder', placeHolders.newUpdatePassword);
+    $("#newUserPassword2").attr('placeholder', placeHolders.newUpdatePassword2);
     $("#newUserId").attr('placeholder', placeHolders.newUserId);
     $("#newPassword").attr('placeholder', placeHolders.newPassword);
     $("#newPassword2").attr('placeholder', placeHolders.newPassword2);

@@ -1,54 +1,33 @@
+// The lists show their values in the *Text spans, which jsNext() reads.
+function showIntroSelect(name, optionsHTML) {
+    fillReferenceSelect('#' + name + 'Select', optionsHTML);
+    $('#' + name + 'Select').val($('#' + name + 'Text').text());
+}
+
 function introMaximumCardsHtml(start) {
-    var numberOfCards = '';
-    var pos = parseInt(start) + 6;
-    var posStart = pos;
-    var posEnd = pos + 30, daysText = '';
-    while (pos < posEnd) {
-        pos++;
-        numberOfCards += '<li onclick="introRenderMaximumCardsPD(event);"><a ' + dropDownStyle + '>' + pos + '</a></li>';
+    var posStart = parseInt(start) + 6;
+    var daysText = $('#introMaximumCardsPDText').text();
 
+    if (_.trim(daysText) === '' || mlConstants.maximumCardsPD <= posStart) {
+        $('#introMaximumCardsPDText').text(posStart + 1);
     }
-
-    $('#introMaximumCardsPDSelect').html(numberOfCards);
-    daysText = $('#introMaximumCardsPDText').html();
-    if (_.trim(daysText) === '') {
-        $("#introMaximumCardsPDText").html(posStart + 1);
-    }
-
-    var count = mlConstants.maximumCardsPD;
-    if (parseInt(count) <= posStart) {
-
-        $("#introMaximumCardsPDText").html(posStart + 1);
-    }
-
+    showIntroSelect('introMaximumCardsPD', numberOptions(posStart + 1, posStart + 30));
 }
 
 function introNumberOfReviewDaysHtml() {
-
-    var daysHTML = '', daysText = '';
-    var pos = 0;
-    while (pos < 10) {
-        pos++;
-        daysHTML += '<li onclick="introRenderReviewDays(event);"><a ' + dropDownStyle + '>' + pos + '</a></li>';
-
+    if (_.trim($('#introNumberOfReviewDaysText').text()) === '') {
+        $('#introNumberOfReviewDaysText').text(5);
     }
-    daysText = $('#introNumberOfReviewDaysText').html();
-    if (_.trim(daysText) === '') {
-        $('#introNumberOfReviewDaysText').html(5);
-    }
-    $('#introNumberOfReviewDaysSelect').html(daysHTML);
+    showIntroSelect('introNumberOfReviewDays', numberOptions(1, 10));
 }
 
-function introRenderReviewDays(event) {
-    $("#introNumberOfReviewDaysText").html(event.target.innerHTML);
-
-    introMaximumCardsHtml(parseInt(event.target.innerHTML));
-
-
+function introRenderReviewDays(days) {
+    $('#introNumberOfReviewDaysText').text(days);
+    introMaximumCardsHtml(days);
 }
 
-function introRenderMaximumCardsPD(event) {
-    $("#introMaximumCardsPDText").html(event.target.innerHTML);
+function introRenderMaximumCardsPD(count) {
+    $('#introMaximumCardsPDText').text(count);
 }
 
 
@@ -275,7 +254,7 @@ function jsSelectVersion(version, page) {
     });
     $('#bible' + 'KJE' + page).removeClass('icon-circles');
     $('#bible' + 'KJE' + page).addClass('icon-radio-unchecked');
-    $('#bible' + version + page).addClass('icon-circles');
+    $('#bible' + version + page).addClass('icon-circles').prop('checked', true); // Account Set-Up uses radio buttons
 
     if (page === '') {
         if (version === 'KJE') {
@@ -317,9 +296,6 @@ function jsPreferences3() {
     data.location = '#introPrefs-3-header';
     renderNavHeader(data);
     iosDeviceFixes();
-    if ($('#useRotate').val() === '') {
-        $('#useRotate').val('ON');
-    }
 }
 
 function jsPreferences4() {
@@ -334,6 +310,7 @@ function jsPreferences4() {
     mlShowPage('introPrefs-4');
     iosDeviceFixes();
     createTopicListIntro(memlokDB.getStockTopics());
+    $('#introPrefs-4 .ml-browse-scroll').scrollTop(0);
 }
 
 function jsPreferences5() {
@@ -347,6 +324,7 @@ function jsPreferences5() {
     mlShowPage('booksIntro');
     iosDeviceFixes();
     createBookListIntro(mlConstants.booksOfBible);
+    $('#booksIntro .ml-browse-scroll').scrollTop(0);
 }
 
 function resetErrorFieldsCreateAccount() {
@@ -480,17 +458,6 @@ function jsLoginRestore() {
 //    memlokServer.restorePurchases();
 }
 
-function toggleOnOff(event) {
-    event.preventDefault();
-    if ($('#useRotate').val() === 'ON') {
-        $('#useRotate').val('OFF');
-    } else if ($('#useRotate').val() === 'OFF') {
-        $('#useRotate').val('ON');
-    } else {
-        $('#useRotate').val('ON');
-    }
-}
-
 function welcomeTutorial() {
     var data = {};
     data.title = "TUTORIAL";
@@ -546,13 +513,7 @@ function jsNext(page) {
     }
     if (page === 'introPrefs-4') {
 
-        var rotate = $('#useRotate').val();
-        if (rotate === 'ON') {
-            rotate = true;
-        } else {
-            rotate = false;
-        }
-        app.newUserObj.rotation = rotate;
+        app.newUserObj.rotation = $('#useRotate').prop('checked');
         jsPreferences4();
         mlShowPage(page);
     }
@@ -574,9 +535,7 @@ function jsNext(page) {
     if (page === 'all-set') {
         $('#selectVersion').show();
         jsAllSet();
-        let span = document.getElementById("createdAccountId");
-        let txt = document.createTextNode(app.userPreferences.userId);
-        span.appendChild(txt);
+        $('#createdAccountId').text(app.userPreferences.userId);
         mlShowPage(page);
     }
 }
@@ -742,7 +701,7 @@ function resetAndStartAgain() {
     app.tutorial = false;
     $('#howManyDays').val('5');
     $('#cardsPerDay').val('12');
-    $('#useRotate').val('ON');
+    $('#useRotate').prop('checked', true);
     $("#userName").val('');
 
     $('#firstNameCheck').html('');
