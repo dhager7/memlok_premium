@@ -5652,6 +5652,46 @@ html.ml-android .ml-signin-create {
     border: 1px solid #74777f;
 }
 
+/* Welcome page before sign-in. Uses the Select Verse(s) and Account page styles above. */
+.ml-welcome-choice {
+    padding-top: 2rem;
+}
+.ml-welcome-heading {
+    margin: 0;
+    padding: 0 16px;
+    color: #000000;
+    font-family: inherit;
+    font-weight: 600;
+    line-height: 1.3;
+    text-align: center;
+}
+.ml-welcome-heading > span {
+    font-size: 1.1em;
+}
+.ml-welcome-text {
+    margin: 0;
+    padding: 6px 16px 0;
+    color: #3c3c43;
+    line-height: 1.4;
+    text-align: center;
+}
+.ml-welcome-page .ml-ref-btn {
+    display: block;
+    width: 100%;
+    margin-top: 1rem;
+}
+
+html.ml-android .ml-welcome-heading {
+    color: #1b1b1f;
+    font-weight: 500;
+}
+html.ml-android .ml-welcome-text {
+    color: #44474e;
+}
+html.ml-android .ml-welcome-page .ml-ref-btn:not(.ml-ref-btn-filled) {
+    border: 1px solid #74777f;
+}
+
 /* Card Deck page. Uses the Select Verse(s), Assign A Topic and Choose an Image styles above.
    The cards scroll under the header, and the sort buttons stay at the top of the list.
    iPhone, iPad and desktop: a rounded list, as in iOS Settings.

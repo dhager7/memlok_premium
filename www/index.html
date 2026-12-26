@@ -2456,35 +2456,26 @@
     <div id="intro-welcome"></div>
 
 
-    <div class="container pt-3">
-        <div class="px-5 text-center font-weight-bold">
-            If this is your first time opening MemLok, you must press the button "Create Account" not "Sign in". (Even
-            if you just purchased.)
-
-        </div>
-
-        <div class="w-50 hint-margin text-center  ui-btn-normal ui-btn-border" onclick="jsPreferences();">
-            CREATE ACCOUNT
-        </div>
-
-    </div>
-    <div class="container pt-3">
-        <div class="px-5 text-center font-weight-bold">
-            Tap the button below to Sign In to your account.
-        </div>
-        <div class="w-50 hint-margin  text-center ui-btn-normal ui-btn-border" onclick="jsLogin();">
-            SIGN IN
-        </div>
-    </div>
-    <div class="container pt-3 jsElApple">
-        <div class="jsElApple px-5 text-center font-weight-bold">
-            Already purchased MemLok from the Apple Store? Tap to restore your MemLok Apple account.
-        </div>
-        <div class="jsElApple w-50 hint-margin  text-center ui-btn-normal ui-btn-border" onclick="jsLoginRestore();">
-            RESTORE APPLE ACCOUNT
+    <div class="container">
+        <div class="ml-account-page ml-welcome-page">
+            <div class="ml-welcome-choice">
+                <h2 class="ml-welcome-heading userFontSize"><span class="HTMLFirstTime"></span></h2>
+                <p class="ml-welcome-text userFontSize HTMLFirstTimeHelp"></p>
+                <button type="button" class="ml-ref-btn ml-ref-btn-filled userFontSize HTMLCreateAccount"
+                        onclick="jsPreferences();"></button>
+            </div>
+            <div class="ml-welcome-choice">
+                <h2 class="ml-welcome-heading userFontSize"><span class="HTMLHaveAccount"></span></h2>
+                <button type="button" class="ml-ref-btn userFontSize HTMLSignIn" onclick="jsLogin();"></button>
+            </div>
+            <div class="ml-welcome-choice jsElApple">
+                <h2 class="ml-welcome-heading userFontSize"><span class="HTMLApplePurchase"></span></h2>
+                <p class="ml-welcome-text userFontSize HTMLApplePurchaseHelp"></p>
+                <button type="button" class="ml-ref-btn userFontSize HTMLRestoreApple"
+                        onclick="jsLoginRestore();"></button>
+            </div>
         </div>
     </div>
-
 
     <!--
 		<div class="d-flex jsElApplea ">
