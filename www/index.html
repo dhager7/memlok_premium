@@ -2002,41 +2002,16 @@
 
     <div id="welcome-tutorial-header"></div>
 
-
-    <div class="container pt-4 pb-5">
-
-        <div class="px-2 ml-text-color h1 text-center font-weight-bold">
-            Quick Start Tutorial
-        </div>
-
-        <p class=" h2 text-center  ">
-            How to use the
-        </p>
-        <p class=" h2 text-center  ">
-            MemLok Mobile App
-        </p>
-        <p class=" h2 text-center ">
-            and quickly begin
-        </p>
-        <p class=" h2 text-center  ">
-            memorizing Bible
-        </p>
-        <p class=" h2 text-center  ">
-            Bible verses.
-        </p>
-
-        <div class="d-flex justify-content-between ">
-            <div class="w-40 jsHistoryBack px-2 vertical-align justify-content-center
-			text-center ui-btn-small ui-btn-border">
-                BACK
-            </div>
-            <div class="w-40  px-2 vertical-align justify-content-center
-			text-center ui-btn-small ui-btn-border"
-                 onclick="setupInitialTutorial(); jsNext('tutorial')">
-                START
+    <div class="container">
+        <div class="ml-account-page ml-signin-page ml-setup-page">
+            <h2 class="ml-welcome-heading userFontSize"><span class="HTMLQuickStart"></span></h2>
+            <p class="ml-welcome-text userFontSize HTMLQuickStartHelp"></p>
+            <div class="ml-ref-actions">
+                <button type="button" class="ml-ref-btn userFontSize jsHistoryBack HTMLBack"></button>
+                <button type="button" class="ml-ref-btn ml-ref-btn-filled userFontSize HTMLStart"
+                        onclick="setupInitialTutorial(); jsNext('tutorial');"></button>
             </div>
         </div>
-
     </div>
 
 </section>
@@ -2753,7 +2728,7 @@
                     {{this.title}}
                 </h1>
             </div>
-            <div class="mt-1" style="visibility: hidden; width: 0">
+            <div class="mt-1" style="visibility: hidden; width: 0; overflow: hidden">
                 <span class=" nav-header-menu-img nav-back-img  header-arrow icomoonFont icon-arrow-left"></span>
             </div>
         </div>
@@ -2770,7 +2745,7 @@
             <div class="ml-nav-header-single text-center">
                 {{this.title}}
             </div>
-            <div class="mt-1" style="visibility: hidden; width: 0">
+            <div class="mt-1" style="visibility: hidden; width: 0; overflow: hidden">
                 <span class=" nav-header-menu-img nav-back-img  header-arrow icomoonFont icon-arrow-left"></span>
             </div>
         </div>

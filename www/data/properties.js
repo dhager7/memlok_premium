@@ -600,6 +600,8 @@ var HTMLProperties = {
 	HTMLNoCreditCard: 'No credit card required.',
 	HTMLBasicEdition: 'Basic Edition (FREE)',
 	HTMLForeverEdition: 'Forever Edition',
+	HTMLQuickStart: 'Quick Start Tutorial',
+	HTMLQuickStartHelp: 'How to use the MemLok mobile app and quickly begin memorizing Bible verses.',
 	HTMLIntroReviewDays: 'How often would you like to be prompted to add a new Bible verse?',
 	HTMLIntroReviewDaysField: 'Days Between New Verses',
 	HTMLIntroReviewDaysHelp: '5 is a good start for beginners.',
