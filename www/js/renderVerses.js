@@ -803,7 +803,8 @@ function renderVerses(verseListIn, displayListIn, doPrint) {
         $('.jsElCoreSave').attr('disabled', 'disabled');
         setupUpSearchArray()
         var id = e.currentTarget.id.slice(1);
-        setupVerseToEdit(id);
+        var fromTopicList = app.currentPage === 'topicVerses' && app.currentSelection.collection === 'topic';
+        setupVerseToEdit(id, fromTopicList ? app.currentSelection.list : '');
     });
 
     $('.jsRevertThisVerseCore').unbind().bind('click', function (e) {

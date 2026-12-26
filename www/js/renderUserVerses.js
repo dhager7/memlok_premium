@@ -328,11 +328,17 @@ function updatedVerseToLocalStorage(verse) {
 	window.localStorage.setItem('userVerses', JSON.stringify(storedUserVerses));
 }
 
-function setupVerseToEdit(verseId) {
+// listTopic is the topic whose card list the edit was started from, if any.
+function setupVerseToEdit(verseId, listTopic) {
 	app.uiReferenceModified = false;
 	var verse = getVerseById(verseId);
 	if (parseInt(verse.id) < 100000) {
 		verse.coreId = verse.id;
+		// A stock card can be in several topics but carries only one of them, so keep the one
+		// it was opened from. A card the user has already changed keeps the topic saved with it.
+		if (listTopic && !verse.userModified) {
+			verse.topic = listTopic;
+		}
 	}
 	clearSelectedImage();
 	setupVerseEditForm(verse);
