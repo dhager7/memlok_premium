@@ -481,10 +481,7 @@ function revertFromTopicHeader() {
         $('.verse-select-header-6').css('height', '40px');
     }
     if (app.currentPage === 'wordSelect') {
-        if (app.os === 'android') {
-            $('.verse-select-header').css('height', '80px');
-            $('.word-select-list').css('padding-top', '80px');
-        } else if (app.device && app.device.model && (app.device.model.search('iPad') >= 0)) {
+        if (app.device && app.device.model && (app.device.model.search('iPad') >= 0)) {
             $('.ml-nav-header-b6').css('height', '100px');
             $('.verse-select-header-6').css('height', '100px');
         } else if (app.device && app.device.model && (notchiPhones.search(app.device.model) >= 0)) {
@@ -540,11 +537,6 @@ function iosDeviceFixes() {
 }
 
 function androidFix() {
-    if (app.os === 'android' && app.currentPage === 'wordSelect') {
-        $('.verse-select-header').css('height', '80px');
-        $('.word-select-list').css('padding-top', '100px');
-
-    }
     if (app.os === 'android') {
         $('.add-edit-user').css('padding-top', '4rem');
         $('.header-img').css('margin-top', '-5px');
@@ -563,11 +555,6 @@ function iphoneNoGapFix() {
         $('.sticky-top').css('margin-top', '40px');
         $('.game-margin').css('margin-top', '6rem');
         $('.add-edit-user').css('padding-top', '2rem');
-        if (app.currentPage === 'wordSelect') {
-            $('.word-search-header').css('padding-top', '20px');
-            $('.verse-select-header').css('height', '100px');
-            $('.word-select-list').css('padding-top', '100px');
-        }
 
     }
 }
@@ -612,10 +599,6 @@ function iphone15fix() {
             $('.ipad-nav-review').css('padding-top', '40px');
 
         }
-        if (app.currentPage === 'wordSelect') {
-            $('.verse-select-header').css('height', '130px');
-            $('.word-select-list').css('padding-top', '50px');
-        }
 
     }
 
@@ -643,11 +626,6 @@ function iPadFix() {
         $('.verse-select-header-6').css('height', '65px');
         $('.waiting-verses-list').css('margin-top', '80px');
         $('.add-edit-user').css('padding-top', '2rem');
-        if (app.currentPage === 'wordSelect') {
-            $('.word-search-header').css('padding-top', '20px');
-            $('.verse-select-header').css('height', '100px');
-            $('.word-select-list').css('padding-top', '100px');
-        }
         if (screen.orientation.type.search('portrait') >= 0) {
             $('.verseImageLayout').css('height', '30rem');
             $('.verseImageLayout').css('width', '45rem');
@@ -669,7 +647,6 @@ function iphone10fix() {
         $('.top-element-margin').css('padding-top', 'env(safe-area-inset-top');
         $('.ml-nav-header-b6').css('padding-top', 'env(safe-area-inset-top');
         $('.ml-nav-header-b6').css('height', '125px');
-        $('.verse-select-header').css('height', '290px');
         $('.sticky-top').css('margin-top', '15px');
         $('.waiting-verses-list').css('margin-top', '140px');
         $('.custom-cards-page').css('margin-top', '140px');
@@ -691,7 +668,6 @@ function iphone10VersionFix() {
         //			StatusBar.hide();
         $('.ml-nav-header-b6').css('padding-top', 'env(safe-area-inset-top');
         $('.ml-nav-header-b6').css('height', '125px');
-        $('.verse-select-header').css('height', '290px');
         $('.tutorial-closebtn').css('top', '40px');
         $('#topicVerses').css('margin-top', '60px');
     }
@@ -1188,38 +1164,26 @@ function prepareWaitingList() {
 }
 
 function searchInput(value) {
-    if (value.length > 0) {
-        $('#searchButton').removeClass('button-not-selectable');
-        $('#searchButton').addClass('button-selectable');
-    } else {
-        $('#searchButton').removeClass('button-selectable');
-        $('#searchButton').addClass('button-not-selectable');
-
-    }
+    $('#searchButton').prop('disabled', _.trim(value).length === 0);
+    $('#clearSearchWords').toggleClass('ml-topic-clear-hidden', value.length === 0);
 }
 
+function clearWordSearch() {
+    $('#containsWords').val('').focus();
+    searchInput('');
+}
 
+// Shows the verses that have the words, or how to search when there are no words.
 function prepareWordSearch() {
-
     var wordSearchVerses = searchVersesHaveWord();
+    $('#wordSearchHelp').toggle(wordSearchVerses === false);
     if (wordSearchVerses === false) {
-        return
+        $('#wordSelectList').empty();
+        return;
     }
-
-    $('.jsElShowWordSearch').hide();
-    if (!wordSearchVerses) {
-        wordSearchVerses = [];
-    }
-    if (wordSearchVerses.length > 0) {
-        renderVerses(wordSearchVerses, 'wordSelectList');
-    } else {
-        $('#wordSelectList').empty().html('<span class="ml-5"> No results for this version.</span>');
-
-
-        $('.jsElShowWordSearch').show();
-
-    }
-    iosDeviceFixes();
+    $('#containsWords').blur(); // closes the phone's keyboard
+    renderVerses(wordSearchVerses, 'wordSelectList');
+    $('#wordSelectScroll').scrollTop(0);
 }
 
 function createWaitingList() {
@@ -2017,10 +1981,10 @@ function showWordSelectPage() {
             subscribeExpiredAlert(property.subscriptionFeatureExpiredForever);
 
         } else {
-            $('.jsElShowWordSearch').hide();
-            $('#wordSelectList').empty();
-            let input1 = document.getElementById('containsWords');
-            input1.value = '';
+            $('#containsWords').val('');
+            searchInput('');
+            prepareWordSearch();
+            app.displayBibleVersion = app.userPreferences.version; // another page may have left a different one
             highLightVersion(app.userPreferences.version);
             mlShowPage('wordSelect');
             iosDeviceFixes();
@@ -3654,6 +3618,12 @@ app = {
         $('#verseSearchText').off('keydown').on('keydown', function (event) {
             if (event.key === 'Enter') {
                 getMemLokImages();
+            }
+        });
+
+        $('#containsWords').off('keydown').on('keydown', function (event) {
+            if (event.key === 'Enter') {
+                prepareWordSearch();
             }
         });
 

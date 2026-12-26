@@ -2968,7 +2968,7 @@
 
 <script id="nav-header-verse-search-template" type="text/x-handlebars-template">
 
-    <div class="ml-nav-header-b6 container-fluid verse-select-header header-sticky ">
+    <div class="ml-nav-header-b6 container-fluid">
         <div class="d-flex ipad-nav no-notch-header justify-content-between text-center">
             <div class=" mt-1 jsHistoryBack ">
                 <a><span class=" nav-header-menu-img nav-back-img  header-arrow icomoonFont icon-arrow-left"></span>
@@ -2983,32 +2983,6 @@
             <div class="pl-1 jsQuestion ">
                 <span class=" nav-header-img "><img class=" nav-header-img " src="assets/question2.png"></span>
             </div>
-        </div>
-        <div id="selectVersion" class="d-flex mt-2 justify-content-center">
-            <div id="" class="version-1 ui-header-btn-small mx-3 " onclick="setSearchVersion (1);">KJ</div>
-            <div id="" class="version-2 ui-header-btn-small mx-3 " onclick="setSearchVersion (2);">NASB
-            </div>
-            <div id="" class="version-3 ui-header-btn-small mx-3 " onclick="setSearchVersion (3);">NIV
-            </div>
-            <div id="" class="version-4 ui-header-btn-small mx-3 " onclick="setSearchVersion (4);">NKJ
-            </div>
-            <div id="" class="version-5 ui-header-btn-small mx-3 " onclick="setSearchVersion (5);">ESV
-            </div>
-            <div id="" class="version-6 ui-header-btn-small mx-3 " onclick="setSearchVersion (6);">NLT
-            </div>
-        </div>
-        <div class="word-search-background">
-            <div class="mt-3 header-search-button-style"> Enter the search words</div>
-            <div class=" mt-3"><input id="containsWords" oninput="searchInput(this.value);"
-                                      style="height: 4rem; font-size: 1.5rem;"
-                                      placeholder="Verse contains..."/></div>
-
-            <row>
-                <button role="button" class="ui-ml-button col-6 border border-secondary text-secondary userFontSize btn"
-                        onclick="prepareWordSearch();" style="border-width:3px !important;">
-                    <span id="searchButton" class="button-not-selectable"> Search Verses</span>
-                </button>
-            </row>
         </div>
     </div>
 
@@ -4749,18 +4723,44 @@
 </section>
 
 
-<section id="wordSelect" data-role="page" class="userFontSize ui-page-theme-b">
+<section id="wordSelect" data-role="page" class="ui-page-theme-b">
 
-    <div>
-        <div id="wordSelectHeader"></div>
+    <div id="wordSelectHeader"></div>
 
-
+    <div class="ml-search-form">
+        <div class="ml-search-bar">
+            <div class="ml-ref-field userFontSize">
+                <svg class="ml-image-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.5 15.5 20.5 20.5"/>
+                </svg>
+                <input type="search" id="containsWords" class="ml-topic-input" enterkeyhint="search" autocomplete="off"
+                       aria-label="Words to search for" oninput="searchInput(this.value);"/>
+                <button type="button" id="clearSearchWords" class="ml-search-clear ml-topic-clear-hidden"
+                        aria-label="Clear search" onclick="clearWordSearch();"></button>
+            </div>
+            <button type="button" id="searchButton" class="ml-ref-btn ml-ref-btn-filled userFontSize HTMLWordSearchButton"
+                    onclick="prepareWordSearch();" disabled></button>
+        </div>
+        <div class="ml-segments" role="group" aria-label="Bible version">
+            <button type="button" id="searchVersion1" class="ml-segment userFontSize" aria-pressed="false"
+                    onclick="setSearchVersion(1);">KJ</button>
+            <button type="button" id="searchVersion2" class="ml-segment userFontSize" aria-pressed="false"
+                    onclick="setSearchVersion(2);">NASB</button>
+            <button type="button" id="searchVersion3" class="ml-segment userFontSize" aria-pressed="false"
+                    onclick="setSearchVersion(3);">NIV</button>
+            <button type="button" id="searchVersion4" class="ml-segment userFontSize" aria-pressed="false"
+                    onclick="setSearchVersion(4);">NKJ</button>
+            <button type="button" id="searchVersion5" class="ml-segment userFontSize" aria-pressed="false"
+                    onclick="setSearchVersion(5);">ESV</button>
+            <button type="button" id="searchVersion6" class="ml-segment userFontSize" aria-pressed="false"
+                    onclick="setSearchVersion(6);">NLT</button>
+        </div>
     </div>
 
-    <div id="template-select-verse-popup"></div>
-    <div class="jsElShowWordSearch">No results for this version.</div>
-    <div class="verse-select-header"></div>
-    <div id="wordSelectList" class="userFontSize topicFont word-select-list ">
+    <div id="wordSelectScroll" class="ml-search-scroll">
+        <div id="template-select-verse-popup"></div>
+        <p id="wordSearchHelp" class="ml-search-message userFontSize HTMLWordSearchHelp"></p>
+        <div id="wordSelectList" class="userFontSize topicFont"></div>
     </div>
 
 </section>

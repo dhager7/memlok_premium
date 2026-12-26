@@ -199,7 +199,7 @@ function setTopicVersion(version, verses) {
 function setSearchVersion(version) {
 
     app.displayBibleVersion = app.displayBibleVersion || 1;
-    var bibleVersion, verses;
+    var bibleVersion;
     //todo: put this in for licensing of release
 
     if (app.intro === false) {
@@ -223,8 +223,7 @@ function setSearchVersion(version) {
     }
 
     app.displayBibleVersion = bibleVersion;
-    verses = searchVersesHaveWord();
-    renderVerses(verses, 'wordSelectList');
+    prepareWordSearch();
     highLightVersion(bibleVersion);
 
 
@@ -239,6 +238,7 @@ function highLightVersion(version) {
     }
     versionNumber = version;
     $('.version-' + versionNumber).addClass('ui-header-btn-selected');
+    chooseSegment('#searchVersion' + versionNumber);
 }
 
 function displayVersesToSelect(verses, version, heading, organization) {

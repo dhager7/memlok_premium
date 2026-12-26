@@ -1396,14 +1396,6 @@ ul.ml-navigation li a:hover {
     color: white;
 }
 
-.button-not-selectable {
-    color: lightgrey;
-}
-
-.button-selectable {
-    color: black;
-}
-
 
 .icon-menu-font-review {
 
@@ -1462,24 +1454,6 @@ ul.ml-navigation li a:hover {
 .verse-select-header-6 {
     height: 60px;
 }
-.word-search-header {
-
-}
-.word-search-background {
-    background-color: white;
-    width: 102%;
-    margin-left: -5px;
-    margin-top: -3px;
-}
-.word-select-list {
-    margin-top: 130px;
-}
-
-
-.verse-select-header {
-    height: 260px;
-}
-
 
 .header-description {
     margin-top: 0;
@@ -1549,10 +1523,6 @@ header p {
 .search-button-style {
     font-size: .8rem;
     border-bottom-color: black;
-}
-
-.header-search-button-style {
-    font-size: 2rem;
 }
 
 
@@ -4270,8 +4240,7 @@ body [data-role="page"].ui-page-active {
     padding-left: calc(env(safe-area-inset-left) + 15px) !important;
     padding-right: calc(env(safe-area-inset-right) + 15px) !important;
 }
-/* Version buttons: spread evenly so the row fits the width instead of overflowing.
-   "> div" covers the word search row too, whose buttons have no versionSelect class. */
+/* Version buttons: spread evenly so the row fits the width instead of overflowing. */
 #selectVersion {
     justify-content: space-evenly !important;
 }
@@ -4306,12 +4275,6 @@ body [data-role="page"].ui-page-active {
 .verse-select-header-6:not(.ml-nav-header-b6) {
     min-height: 100px;
 }
-/* Word Search results: the full-height (260px) spacer already clears the search form, so
-   drop the list's extra top margin. Devices where index.js shortens the spacer keep it. */
-.verse-select-header:not([style*="height"]) + .word-select-list {
-    margin-top: 0;
-}
-
 /* Sign In and Create Account: the fields fill their block (75% of the page on Sign In). */
 #profileLogin #userid,
 #profileLogin #password,
@@ -4630,7 +4593,8 @@ html.ml-android .ml-ref-btn-filled:disabled {
     font-style: normal;
     opacity: 1;
 }
-.ml-topic-clear {
+.ml-topic-clear,
+.ml-search-clear {
     flex: none;
     width: 44px;
     height: 44px;
@@ -4753,7 +4717,8 @@ html.ml-android .ml-topic-row > :checked ~ .ml-topic-mark {
    iPhone, iPad and desktop: a rounded list with an arrow on each row, as in iOS Settings.
    Android: a Material list. */
 #topics.ui-page-active,
-#books.ui-page-active {
+#books.ui-page-active,
+#wordSelect.ui-page-active {
     position: fixed;
     top: env(safe-area-inset-top);
     right: env(safe-area-inset-right);
@@ -4816,7 +4781,8 @@ html.ml-android .ml-topic-row > :checked ~ .ml-topic-mark {
 }
 
 html.ml-android #topics.ui-page-active,
-html.ml-android #books.ui-page-active {
+html.ml-android #books.ui-page-active,
+html.ml-android #wordSelect.ui-page-active {
     top: 0;
 }
 html.ml-android .ml-browse-page {
@@ -5805,4 +5771,231 @@ html.ml-android .ml-deck-often > .ml-ref-value {
 html.ml-android .ml-deck-reference:active,
 html.ml-android .ml-deck-often:active {
     background-color: #f0f4f9;
+}
+
+/* Word Search page. Uses the Select Verse(s), Assign A Topic and Choose an Image styles above.
+   The search field and Bible versions stay in view, and the verses scroll under them.
+   iPhone, iPad and desktop: an iOS search field and segmented control, and verses in a rounded
+   group.
+   Android: a Material search bar and segmented buttons, and verses in a plain list. */
+.ml-search-form {
+    flex: none;
+    width: 100%;
+    max-width: 570px;
+    margin: 0 auto;
+    padding: 12px 15px;
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+}
+.ml-search-form button {
+    font-family: inherit !important; /* mobiledevice.js sets a font on every button */
+}
+.ml-search-bar {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+.ml-search-bar > .ml-ref-field {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding: 0 12px;
+    border-radius: 12px;
+    background-color: #f2f2f7;
+}
+.ml-search-bar .ml-image-icon {
+    margin-right: 8px;
+    stroke: #6c6c70;
+}
+.ml-search-bar .ml-topic-input {
+    -webkit-appearance: none;
+    appearance: none;
+    align-self: stretch;
+    padding: 0;
+    color: #000000;
+    font-size: max(1em, 16px) !important; /* iPhones zoom in on a field with smaller text */
+    text-align: left;
+}
+.ml-search-bar .ml-topic-input::-webkit-search-cancel-button {
+    display: none;
+}
+.ml-search-clear {
+    margin: 0 -12px 0 0;
+}
+.ml-search-clear.ml-topic-clear-hidden {
+    display: none;
+}
+.ml-search-bar > .ml-ref-btn {
+    flex: none;
+}
+.ml-search-form .ml-segment {
+    padding: 4px 2px;
+}
+.ml-search-form button:focus:not(:focus-visible) {
+    outline: 0;
+}
+.ml-search-scroll {
+    flex: 1 1 auto;
+    min-height: 0;
+    padding: 4px 15px calc(env(safe-area-inset-bottom) + 2rem);
+    overflow-x: hidden;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+}
+.ml-search-message {
+    max-width: 540px;
+    margin: 0 auto;
+    padding: 1.5rem 16px;
+    color: #6c6c70;
+    line-height: 1.35;
+    text-align: center;
+}
+
+/* The verses. verses-template is shared with the Bible Topics and Bible Verses lists, so
+   these rules only reach the ones on this page. */
+#wordSelectList {
+    max-width: 540px;
+    height: auto !important; /* setAppHeight() makes the list very tall when an iPhone is on its side */
+    margin: 0 auto;
+    border-radius: 12px;
+    background-color: #f2f2f7;
+}
+#wordSelectList:has(> .ml-search-message) {
+    background-color: transparent;
+}
+#wordSelectList .verseBox {
+    padding: 16px 16px 0;
+}
+#wordSelectList .verse {
+    font-family: inherit;
+    line-height: 1.4;
+}
+#wordSelectList .selectImageChoose {
+    margin: 0 12px 8px 0;
+    padding: 0;
+    border-radius: 8px;
+}
+#wordSelectList p[data-verse-select].text-btn-paragraph {
+    clear: left;
+    font-weight: 600;
+}
+#wordSelectList .verse-small-img {
+    margin: 0 0 0 4px;
+}
+/* The hint button sits in the corner of its verse */
+#wordSelectList .explainText {
+    margin: 0 !important;
+    padding: 0 !important;
+}
+#wordSelectList .explainText:has(.icon-question-circle) {
+    float: right;
+    width: 44px;
+    height: 44px;
+    color: #1a6fb8;
+    font-size: 20px !important;
+    line-height: 44px;
+    text-align: center;
+}
+#wordSelectList [id$="verseAssist3"] {
+    margin: 0 !important;
+    padding: 12px 16px 0;
+    color: #6c6c70;
+    font-size: 1em !important;
+}
+#wordSelectList p:has(> .verse-icon-btn) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px !important;
+}
+#wordSelectList .verse-icon-btn {
+    flex: 1 1 0;
+    min-width: 44px;
+    max-width: 72px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 10px;
+    background-color: #ffffff;
+}
+#wordSelectList .verse-icon-btn:not(.custom-card-reference-text) {
+    color: #1a6fb8 !important;
+}
+#wordSelectList .verse-icon-btn:active {
+    background-color: #e5e5ea;
+}
+#wordSelectList .verse-status-icon {
+    flex: 1 1 0;
+    min-width: 44px;
+    max-width: 72px;
+    margin: 0;
+    border-radius: 10px;
+}
+#wordSelectList hr {
+    margin: 16px -16px 0 0;
+    border-top: 1px solid #d1d1d6;
+}
+#wordSelectList .verseBox:last-child {
+    padding-bottom: 16px;
+}
+#wordSelectList .verseBox:last-child > hr,
+#wordSelectList .chooseVerseButtons {
+    display: none;
+}
+
+html.ml-android .ml-search-form,
+html.ml-android .ml-search-scroll {
+    font-family: Roboto, sans-serif;
+}
+html.ml-android .ml-search-bar > .ml-ref-field {
+    margin: 0;
+    padding: 0 16px;
+    border: 0;
+    border-radius: 28px;
+    background-color: #e9eef6;
+}
+html.ml-android .ml-search-bar > .ml-ref-field:focus-within {
+    border-radius: 28px;
+}
+html.ml-android .ml-search-bar .ml-image-icon {
+    stroke: #44474e;
+}
+html.ml-android .ml-search-bar > .ml-ref-btn {
+    border-radius: 28px;
+}
+/* Six versions leave no room for the check mark */
+html.ml-android .ml-search-form .ml-segment-on::before {
+    content: none;
+}
+html.ml-android .ml-search-message {
+    color: #44474e;
+}
+html.ml-android #wordSelectList {
+    border-radius: 0;
+    background-color: transparent;
+}
+html.ml-android #wordSelectList .verseBox {
+    padding-left: 0;
+    padding-right: 0;
+}
+html.ml-android #wordSelectList [id$="verseAssist3"] {
+    padding-left: 0;
+    padding-right: 0;
+    color: #44474e;
+}
+html.ml-android #wordSelectList p[data-verse-select].text-btn-paragraph {
+    font-weight: 500;
+}
+html.ml-android #wordSelectList .verse-icon-btn {
+    border-radius: 22px;
+    background-color: #e9eef6;
+}
+html.ml-android #wordSelectList .verse-icon-btn:active {
+    background-color: #d3e4f7;
+}
+html.ml-android #wordSelectList .verse-status-icon {
+    border-radius: 22px;
+}
+html.ml-android #wordSelectList hr {
+    margin-right: 0;
+    border-color: #c4c6d0;
 }

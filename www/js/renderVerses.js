@@ -736,7 +736,7 @@ function renderVerses(verseListIn, displayListIn, doPrint) {
 
     if (verseList.length === 0) {
         if (displayList === '#wordSelectList') {
-            $('#wordSelectList').empty().html('<div class="position-absolute top-50 start-50 translate-middle px-5 mt-10">No results for this version.</div>');
+            $('#wordSelectList').empty().html('<p class="ml-search-message userFontSize">' + property.noWordSearchResults + '</p>');
         } else {
             $(displayList).empty().html('<div class="px-5 mt-10 position-absolute top-50 start-50 translate-middle">' + property.noVersesAvailable + '</div>');
         }

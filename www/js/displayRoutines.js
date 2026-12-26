@@ -269,6 +269,7 @@ function setFormPlaceHolders() {
     $("#verseSeparator").attr('placeholder', placeHolders.verseSeparator);
     $("#verseEndText").attr('placeholder', placeHolders.verseEndText);
 //	$("#manSaysInput").attr('placeholder', placeHolders.verseEndText);
+    $("#containsWords").attr('placeholder', placeHolders.containsWords);
     $("#topicText").attr('placeholder', placeHolders.topicText);
     $('#startupPasswordField1').attr('placeholder', placeHolders.newPassword);
     $('#startupPasswordField2').attr('placeholder', placeHolders.newPassword2);
