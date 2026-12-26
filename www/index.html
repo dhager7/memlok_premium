@@ -1544,71 +1544,41 @@
     <div id="profileLoginHeader">
     </div>
 
-    <div id="loginUser" class="mainContent ui-content container top-element-margin " data-role="content">
+    <div class="container">
+        <div class="ml-account-page ml-signin-page">
+            <form novalidate onsubmit="event.preventDefault(); userLoginSubmit();">
+                <h2 class="ml-pref-heading userFontSize HTMLSignInHeading"></h2>
+                <div class="ml-ref-group">
+                    <div class="ml-ref-field userFontSize">
+                        <label for="userid" class="ml-ref-label HTMLEmail"></label>
+                        <input class="ml-topic-input" type="email" name="username" id="userid"
+                               autocomplete="username" autocapitalize="none" placeholder="" value=""/>
+                    </div>
+                    <div class="ml-ref-field userFontSize">
+                        <label for="password" class="ml-ref-label HTMLSignInPassword"></label>
+                        <input class="ml-topic-input" type="password" name="password" id="password"
+                               autocomplete="current-password" autocapitalize="none" autocorrect="off"
+                               spellcheck="false" placeholder=""/>
+                    </div>
+                    <div class="ml-ref-field ml-signin-show userFontSize">
+                        <span id="passwordCheck1Label" class="ml-ref-label HTMLShowPassword"></span>
+                        <input type="checkbox" role="switch" id="passwordCheck1" class="ml-ref-select" value=""
+                               aria-labelledby="passwordCheck1Label" onclick="showPassword()">
+                        <span class="ml-switch" aria-hidden="true"></span>
+                    </div>
+                </div>
+                <p class="ml-account-help userFontSize"><span class="HTMLPasswordCaseHelp"></span></p>
+                <div id="login-error" class="ml-signin-error userFontSize" role="alert"></div>
+                <div class="ml-ref-actions">
+                    <button type="submit" class="ml-ref-btn ml-ref-btn-filled userFontSize HTMLSignIn"></button>
+                </div>
+            </form>
+            <button type="button" class="ml-signin-link userFontSize jsRecoverPasswordWrapper HTMLForgotPassword"></button>
 
-        <div>
-            <h2 class="centerText bold-header pt-4">Please enter your user email and password below.</h2>
-
+            <p class="ml-signin-new userFontSize"><span class="HTMLNoAccount"></span></p>
+            <button type="button" class="ml-ref-btn ml-signin-create userFontSize HTMLCreateFreeAccount"
+                    onclick="jsPreferences();"></button>
         </div>
-        <h3 class="w-75 text-center">
-            <div class="pt-4  text-center">
-                <input class=" pt-2" type="email" name="user" id="userid"
-                       value="" placeholder="Enter your email address"
-                />
-            </div>
-            <div id="login-error" class="error userFontSize"></div>
-            <div class="pt-4 text-center">
-                <input class=" pt-2" type="password" name="name"
-                       id="password" placeholder="Enter your case sensitive password"
-                />
-            </div>
-            <div class=" btn-group" style="padding-top: 10px !important; margin-left: -7rem">
-
-                <input onclick="showPassword()" type="checkbox" id="passwordCheck1" value=""> <span class="ml-5"> Show Password </span>
-
-
-            </div>
-        </h3>
-
-        <h3 class="pt-1 text-right-sign-in jsRecoverPasswordWrapper">
-
-
-            <a style="color: blue; font-size: 1.5rem; font-weight: 500">
-                Forgot password
-            </a>
-
-        </h3>
-
-
-        <div class="text-right-sign-in d-flex align-items-end flex-column">
-            <div class="pt-1 text-right w-50">
-                <button type="button" class=" userFontSize btn btn-outline-memlok"
-                        onclick="userLoginSubmit();">
-                    SIGN IN
-                </button>
-
-            </div>
-            <div class="pt-1 text-right-sign-in">
-
-
-                <a style="color: black; font-weight: 500">
-                    Don't have a MemLok account?
-                </a>
-
-
-            </div>
-
-            <div class="pt-1 text-right">
-                <button type="button" class="btn btn-outline-memlok  userFontSize" id="loginHome"
-                        onclick="jsPreferences();">
-                    CREATE FREE ACCOUNT
-                </button>
-            </div>
-
-
-        </div>
-    </div>
-
     </div>
 </section>
 

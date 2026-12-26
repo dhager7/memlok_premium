@@ -264,6 +264,8 @@ function setFormPlaceHolders() {
     $("#userPassword").attr('placeholder', placeHolders.oldPassword);
     $("#newUpdatePassword").attr('placeholder', placeHolders.newUpdatePassword);
     $("#newUpdatePassword2").attr('placeholder', placeHolders.newUpdatePassword2);
+    $("#userid").attr('placeholder', placeHolders.email);
+    $("#password").attr('placeholder', placeHolders.oldPassword);
     $("#newEmail").attr('placeholder', placeHolders.newEmail);
 //	$("#versionText").attr('placeholder',placeHolders.versionText);
     $("#verseSeparator").attr('placeholder', placeHolders.verseSeparator);
