@@ -812,10 +812,9 @@ function setupChooseTopicPage() {
         var data = {topics: topicList};
         $('#topic_input').empty().html(template(data));
         fillSuggestedTopic(inTopics);
+        showChosenTopic(true);
     });
-    /*	$('#topic_input li > a').click(function () {
-			setTopicTextValue(this);
-		});*/
+    showChosenTopic();
 }
 
 function resetTranslationText() {
@@ -889,6 +888,25 @@ function fillSuggestedTopic(topics) {
 
 function setTopicTextValue(inThis) {
     $('#topicText').val(inThis);
+    showChosenTopic();
+}
+
+// Marks the topic held in #topicText in the list. A topic the user typed may not be in it.
+function showChosenTopic(scrollToTopic) {
+    var topic = $('#topicText').val();
+    var list = $('#topic_input');
+    var row;
+
+    list.find('input').each(function () {
+        this.checked = this.value === topic;
+        if (this.checked) {
+            row = $(this).closest('.ml-topic-row')[0];
+        }
+    });
+    $('.ml-topic-clear').toggleClass('ml-topic-clear-hidden', topic === '');
+    if (scrollToTopic) {
+        list.scrollTop(row ? row.offsetTop - (list.height() - row.offsetHeight) / 2 : 0);
+    }
 }
 
 
@@ -3748,6 +3766,23 @@ app = {
 
         $('.jsGetImage').unbind().bind('click', function () {
             getImportImage();
+        });
+
+        $('#topicText').unbind().bind('input', function () {
+            showChosenTopic();
+        }).bind('keydown', function (event) {
+            if (event.key === 'Enter') {
+                this.blur();
+            }
+        });
+
+        $('#topic_input').unbind().bind('change', function (event) {
+            setTopicTextValue(event.target.value);
+        });
+
+        $('.ml-topic-clear').unbind().bind('click', function () {
+            setTopicTextValue('');
+            $('#topicText').focus();
         });
 
         $('.jsCheckTopic').unbind().bind('click', function () {

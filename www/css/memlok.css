@@ -2670,14 +2670,6 @@ input[type=radio] {
 }
 
 
-.scrollable-topic-menu {
-
-    overflow-x: hidden;
-    overflow-y: scroll;
-}
-
-
-
 .scrollable-user-images {
     height: auto;
     max-height: 200px;
@@ -3089,16 +3081,6 @@ input[type=radio] {
     border-width: thin !important;
     border: solid;
     margin: .5rem;
-    border-radius: 10px;
-    margin-right: auto !important;
-    margin-left: auto !important;
-    background-color: white !important;
-}
-
-.ui-btn-border-list-input {
-    border-width: thin !important;
-    border: solid;
-    margin-bottom: 1rem;
     border-radius: 10px;
     margin-right: auto !important;
     margin-left: auto !important;
@@ -3550,10 +3532,6 @@ hr {
     margin-left: -2.5rem;
     color: #ed7d31;
 }
-.topic-menu-button {
-    margin-left: 0 !important;
-}
-
 .ml-text-color {
 
     color: #ed7d31;
@@ -3706,22 +3684,6 @@ textarea {
     position: absolute;
     margin-top: 35rem;
     margin-left: 1rem;
-}
-
-.topic-textarea {
-    width: 100%;
-    margin-left: auto;
-    margin-right: auto;
-    font-size: 2rem !important;
-    font-family: 'Helvetica Neue', Helvetica, Roboto, Arial, sans-serif;
-    font-weight: 500 !important;
-}
-
-.topic-text-input {
-    font-size: 24px !important;
-    font-family: 'Helvetica Neue', Helvetica, Roboto, Arial, sans-serif;
-    font-weight: 400 !important;
-    max-height: 36px !important;
 }
 
 .topic-scroll, .verse-scroll {
@@ -4337,14 +4299,8 @@ header {
 #addNewVerseTopic .header-sticky-two > * {
     flex-shrink: 0;
 }
-#addNewVerseTopic .header-sticky-two > .container-fluid {
+#addNewVerseTopic .header-sticky-two > .ml-topic-page {
     flex: 1 1 auto;
-    min-height: 0;
-    display: flex;
-    flex-direction: column;
-}
-#addNewVerseTopic .scrollable-topic-menu {
-    flex: 0 1 auto;
     min-height: 0;
 }
 
@@ -4699,4 +4655,169 @@ html.ml-android .ml-ref-btn-filled {
 html.ml-android .ml-ref-btn-filled:disabled {
     background-color: #e3e3e6;
     color: #8c8c90;
+}
+
+/* Assign A Topic page (CREATE CARD and EDIT CARD). Uses the Select Verse(s) styles above, plus
+   a scrolling list of topics. A see-through radio button covers each row.
+   iPhone, iPad and desktop: a rounded list with a checkmark on the chosen topic.
+   Android: a Material list with radio buttons. */
+.ml-topic-page {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 540px;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 0 15px;
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+}
+.ml-topic-page > * {
+    flex-shrink: 0;
+}
+.ml-topic-page > p {
+    margin-bottom: 0;
+}
+.ml-topic-page .ml-ref-group {
+    margin: 1rem 0;
+}
+.ml-topic-page .ml-ref-label {
+    margin-bottom: 0;
+    font-family: inherit;
+    font-weight: 400;
+    font-size: inherit !important; /* index.js and utils.js set sizes on every label and input */
+}
+.ml-topic-input {
+    flex: 1 1 auto;
+    width: 0;
+    padding: 0 0 0 12px;
+    border: 0;
+    outline: 0;
+    background-color: transparent;
+    color: #1a6fb8;
+    font-family: inherit !important;
+    font-size: inherit !important;
+    font-weight: 400;
+    text-align: right;
+}
+.ml-topic-input::placeholder {
+    color: #6c6c70;
+    font-style: normal;
+    opacity: 1;
+}
+.ml-topic-clear {
+    flex: none;
+    width: 44px;
+    height: 44px;
+    margin: -6px -14px -6px 0;
+    padding: 0;
+    border: 0;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='9' fill='%238e8e93'/%3E%3Cpath d='m7 7 6 6m0-6-6 6' stroke='%23fff' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E") center / 20px no-repeat;
+}
+.ml-topic-clear-hidden {
+    display: none;
+}
+.ml-topic-list {
+    position: relative;
+    flex: 0 1 auto;
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    border-radius: 12px;
+    background-color: #f2f2f7;
+    text-align: left;
+}
+.ml-topic-row {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 50px;
+    padding: 8px 16px;
+    line-height: 1.3;
+    color: #000000;
+}
+.ml-topic-row + .ml-topic-row::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 16px;
+    right: 0;
+    border-top: 1px solid #d1d1d6;
+}
+.ml-topic-row:active {
+    background-color: #e5e5ea;
+}
+/* memlok.css sizes every radio button at 30px; this one must cover its row. */
+.ml-topic-row > .ml-ref-select {
+    width: 100%;
+    height: 100%;
+}
+.ml-topic-name {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow-wrap: break-word;
+}
+.ml-topic-mark {
+    order: 1;
+    flex: none;
+    width: 20px;
+    height: 20px;
+    margin-left: 12px;
+}
+.ml-topic-row > :checked ~ .ml-topic-mark {
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%231a6fb8' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3.5 10.5 4.5 5 8.5-11'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.ml-topic-row > :focus-visible ~ .ml-topic-name {
+    outline: 2px solid #1a6fb8;
+    outline-offset: 2px;
+}
+.ml-topic-page .ml-ref-actions {
+    margin-top: 1rem;
+}
+@media (min-width: 768px) {
+    .ml-topic-page {
+        padding-top: 1rem;
+    }
+}
+
+html.ml-android .ml-topic-page {
+    font-family: Roboto, sans-serif;
+}
+html.ml-android .ml-topic-page .ml-ref-group {
+    margin: 0 0 12px;
+}
+html.ml-android .ml-topic-page .ml-ref-label {
+    font-size: 0.75em !important;
+}
+html.ml-android .ml-topic-input {
+    padding-left: 0;
+    color: #1b1b1f;
+    text-align: left;
+}
+html.ml-android .ml-topic-input::placeholder {
+    color: #5f6268;
+}
+html.ml-android .ml-topic-list {
+    border-radius: 0;
+    background-color: transparent;
+}
+html.ml-android .ml-topic-row {
+    min-height: 56px;
+    color: #1b1b1f;
+}
+html.ml-android .ml-topic-row::before {
+    content: none;
+}
+html.ml-android .ml-topic-row:active {
+    background-color: #f0f4f9;
+}
+html.ml-android .ml-topic-mark {
+    order: 0;
+    margin: 0 16px 0 0;
+    border: 2px solid #44474e;
+    border-radius: 50%;
+}
+html.ml-android .ml-topic-row > :checked ~ .ml-topic-mark {
+    border-color: #1a6fb8;
+    background: radial-gradient(circle, #1a6fb8 5px, transparent 5.5px);
 }

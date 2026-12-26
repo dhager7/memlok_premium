@@ -33,7 +33,6 @@ var mobileDevice = {
 
 
     pageSetup: function () {
-        app.topicMarginPercent = 0.55;
         app.device = {};
         app.model = '';
         app.verseHeight = '6rem';
@@ -265,20 +264,12 @@ var mobileDevice = {
                 app.selectImageHeight = 200;
                 app.sideBarMenuWidth = app.sideBarMenuWidth * app.iPadScale;
                 app.gameBtn = app.gameBtn * 3;
-                app.topicMarginPercent = 0.75;
             } else {
                 app.btnTextSize = app.btnSize;
             }
         } else {
             app.btnTextSize = app.btnSize;
         }
-
-        tempFont = innerHeight * app.topicMarginPercent + "px";
-        $('.scrollable-topic-menu').css({
-            "overflow-x": "hidden",
-            "overflow-y": "scroll",
-            "max-height": tempFont,
-        });
 
         tempFont = 1 * app.iPadScale + 'rem !important';
 

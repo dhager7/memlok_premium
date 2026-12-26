@@ -18,7 +18,7 @@ var placeHolders = {
 	verseEndText: "(Optional)",
 	yourName: "Enter user's first name*",
 	manSaysInput: "(Optional)",
-	topicText: "ADD NEW TOPIC",
+	topicText: "Add new topic",
 	multiText: "Enter or paste a comma delimited list of email addresses that you want added or removed from your license"
 
 }
@@ -456,6 +456,8 @@ var HTMLProperties = {
 	HTMLReference: 'Reference',
 	HTMLTopic: 'Select or Enter Topic',
 	HTMLTopicsHeader: 'Topics',
+	HTMLTopicField: 'Topic',
+	HTMLTopicInstructions: 'Choose a topic or type your own.',
 	HTMLManSays: 'Man Says',
 	HTMLVersion: 'Translation',
 	HTMLBooksHeader: 'Books',

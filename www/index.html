@@ -256,29 +256,22 @@
 
     <div class="mainContent ui-content container-fluid header-sticky-two" style="background-color: white">
         <div id="addNewVerseTopicHeader"></div>
-        <div class="mt-10 h2 text-center">Assign A Topic</div>
-        <div class="userFontSize text-center">
-            <p>Assign a topic for your verse.</p>
-            <p class="p-margin">Create your own topic or select</p>
-            <p class="p-margin"> from our list of topics.</p>
-        </div>
-
-        <div class="container">
-            <div class="  topic-textarea">
-                <input class=" userFontSize text-center topic-text-input" type="text" name="topicText" id="topicText"
-                       value=""/>
+        <div class="ml-topic-page mt-10">
+            <h2 class="h2 text-center">Assign A Topic</h2>
+            <p class="userFontSize text-center HTMLTopicInstructions"></p>
+            <div class="ml-ref-group">
+                <div class="ml-ref-field userFontSize">
+                    <label for="topicText" class="ml-ref-label HTMLTopicField"></label>
+                    <input class="ml-topic-input" type="text" name="topicText" id="topicText"
+                           autocomplete="off" enterkeyhint="done" value=""/>
+                    <button type="button" class="ml-topic-clear" aria-label="Clear topic"></button>
+                </div>
             </div>
-        </div>
-        <div class="container-fluid ">
-
-            <ul id="topic_input" class=" container-fluid mt-3 scrollable-topic-menu ">
-            </ul>
-
-        </div>
-
-        <div class="d-flex justify-content-between w-100">
-            <button class=" btn btn-primary  userFontSize jsCancelNewcard ">CANCEL</button>
-            <button class=" btn btn-primary jsCheckTopic  userFontSize ">NEXT</button>
+            <div id="topic_input" class="ml-topic-list userFontSize" role="radiogroup" aria-label="Topics"></div>
+            <div class="ml-ref-actions">
+                <button type="button" class="ml-ref-btn userFontSize jsCancelNewcard">Cancel</button>
+                <button type="button" class="ml-ref-btn ml-ref-btn-filled userFontSize jsCheckTopic">Next</button>
+            </div>
         </div>
 
     </div>
@@ -303,9 +296,11 @@
 <script id="topic-input-template" type="text/x-handlebars-template">
     {{#topics}}
 
-        <div class="topic-menu-button text-center ui-btn-border-list-input ui-btn-text-list "
-             style="font-size: {{this.size}}rem" onclick='setTopicTextValue("{{this.topic}}");'>
-            {{this.topic}}
+        <div class="ml-topic-row">
+            <input type="radio" class="ml-ref-select" name="topicChoice" value="{{this.topic}}"
+                   aria-label="{{this.topic}}"/>
+            <span class="ml-topic-mark" aria-hidden="true"></span>
+            <span class="ml-topic-name" aria-hidden="true">{{this.topic}}</span>
         </div>
 
     {{/topics}}
