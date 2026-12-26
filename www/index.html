@@ -2932,7 +2932,7 @@
 
 <script id="nav-header-verse-template" type="text/x-handlebars-template">
 
-    <div class="ml-nav-header-b6 container-fluid verse-select-header-6 header-sticky">
+    <div class="ml-nav-header-b6 container-fluid">
         <div class="d-flex ipad-nav no-notch-header justify-content-between text-center">
             <div class=" mt-1 jsHistoryBack ">
                 <a><span class=" nav-header-menu-img nav-back-img  header-arrow icomoonFont icon-arrow-left"></span>
@@ -2952,16 +2952,6 @@
                 </div>
             </div>
         </div>
-        <div id="selectVersion" class="d-flex mt-2 justify-content-center">
-            <div id="" class="version-1 ui-header-btn-small mx-3 versionSelect" onclick="setTopicVersion (1);">KJ</div>
-            <div id="" class="version-2 ui-header-btn-small mx-3 versionSelect" onclick="setTopicVersion (2);">NASB
-            </div>
-            <div id="" class="version-3 ui-header-btn-small mx-3 versionSelect" onclick="setTopicVersion (3);">NIV</div>
-            <div id="" class="version-4 ui-header-btn-small mx-3 versionSelect" onclick="setTopicVersion (4);">NKJ</div>
-            <div id="" class="version-5 ui-header-btn-small mx-3 versionSelect" onclick="setTopicVersion (5);">ESV</div>
-            <div id="" class="version-6 ui-header-btn-small mx-3 versionSelect" onclick="setTopicVersion (6);">NLT</div>
-        </div>
-
     </div>
 
 </script>
@@ -4760,19 +4750,35 @@
     <div id="wordSelectScroll" class="ml-search-scroll">
         <div id="template-select-verse-popup"></div>
         <p id="wordSearchHelp" class="ml-search-message userFontSize HTMLWordSearchHelp"></p>
-        <div id="wordSelectList" class="userFontSize topicFont"></div>
+        <div id="wordSelectList" class="ml-verse-list userFontSize topicFont"></div>
     </div>
 
 </section>
 
-<section id="topicVerses" data-role="page" class="userFontSize ui-page-theme-b">
+<section id="topicVerses" data-role="page" class="ui-page-theme-b">
 
     <div id="topicVersesHeader"></div>
 
+    <div id="selectVersion" class="ml-search-form">
+        <div class="ml-segments" role="group" aria-label="Bible version">
+            <button type="button" id="topicVersion1" class="ml-segment userFontSize versionSelect" aria-pressed="false"
+                    onclick="setTopicVersion(1);">KJ</button>
+            <button type="button" id="topicVersion2" class="ml-segment userFontSize versionSelect" aria-pressed="false"
+                    onclick="setTopicVersion(2);">NASB</button>
+            <button type="button" id="topicVersion3" class="ml-segment userFontSize versionSelect" aria-pressed="false"
+                    onclick="setTopicVersion(3);">NIV</button>
+            <button type="button" id="topicVersion4" class="ml-segment userFontSize versionSelect" aria-pressed="false"
+                    onclick="setTopicVersion(4);">NKJ</button>
+            <button type="button" id="topicVersion5" class="ml-segment userFontSize versionSelect" aria-pressed="false"
+                    onclick="setTopicVersion(5);">ESV</button>
+            <button type="button" id="topicVersion6" class="ml-segment userFontSize versionSelect" aria-pressed="false"
+                    onclick="setTopicVersion(6);">NLT</button>
+        </div>
+    </div>
 
-    <div id="template-add-verse-popup"></div>
-    <div class="verse-select-header-6"></div>
-    <div id="topicVersesList" class="pt-4 userFontSize topicFont">
+    <div id="topicVersesScroll" class="ml-search-scroll">
+        <div id="template-add-verse-popup"></div>
+        <div id="topicVersesList" class="ml-verse-list userFontSize topicFont"></div>
     </div>
 
 </section>

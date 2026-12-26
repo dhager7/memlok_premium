@@ -230,15 +230,10 @@ function setSearchVersion(version) {
     return bibleVersion;
 }
 
+// Marks the chosen version on the Word Search page and on the verse lists.
 function highLightVersion(version) {
-    var versionNumber = 1, totalVersions = 6;
-    while (versionNumber <= totalVersions) {
-        $('.version-' + versionNumber).removeClass('ui-header-btn-selected');
-        versionNumber++;
-    }
-    versionNumber = version;
-    $('.version-' + versionNumber).addClass('ui-header-btn-selected');
-    chooseSegment('#searchVersion' + versionNumber);
+    chooseSegment('#searchVersion' + version);
+    chooseSegment('#topicVersion' + version);
 }
 
 function displayVersesToSelect(verses, version, heading, organization) {
@@ -267,14 +262,15 @@ function displayVersesToSelect(verses, version, heading, organization) {
     renderNavHeader(data);
 
     version = setTopicVersion(version, verses);
-    if (app.intro === true) {
-        $('#selectVersion').hide();
-    }
+    $('#selectVersion').toggle(app.intro !== true);
     highLightVersion(version);
     addVerseEventHandlers(organization);
-    mlShowPage('topicVerses');
+    if (app.currentPage !== 'topicVerses') {
+        mlShowPage('topicVerses');
+        $('#topicVersesScroll').scrollTop(0); // the list keeps its place only for the Back button
+    }
     if (data.title.length > 15) {
-        $('#navTitle').css('font-size', '1rem');
+        $('#topicVersesHeader h1').css('font-size', '1rem');
     }
     iosDeviceFixes();
     if (app.intro === true) {
@@ -284,36 +280,22 @@ function displayVersesToSelect(verses, version, heading, organization) {
             app.device.model.search('iPhone8,4') >= 0 ||
             app.device.model.search('iPhone12,8') >= 0)) {
             $('.ml-nav-header-b6').css('height', '40px');
-            $('.verse-select-header-6').css('height', '10px');
         }
         if (app.device && app.device.model && (notchiPhones.search(app.device.model) >= 0)) {
             $('.ml-nav-header-b6').css('height', '100px');
             $('.game-margin').css('top-margin', '8rem');
-            $('.verse-select-header-6').css('height', '10px');
         }
     } else {
         if (app.device.model && app.device.model.search('iPad') >= 0) {
-            $('#topicVerses').css('margin-top', '40px');
             $('.ml-nav-header-b6').css('height', '120px');
 
-        } else {
-            $('#topicVerses').css('margin-top', '0');
         }
 
     }
 
     if (app.os === 'android') {
         $('.ml-nav-header-b6').css('height', '80px');
-        $('.verse-select-header-6').css('height', '100px');
 
-    }
-
-    // The spacer clears the fixed header. The intro header is not fixed and already
-    // takes up its own room, so on every device it only needs a small gap.
-    // minHeight: memlok.css keeps the spacer at least 100px tall for the fixed header.
-    $('.verse-select-header-6').css('min-height', app.intro === true ? '0' : '');
-    if (app.intro === true) {
-        $('.verse-select-header-6').css('height', '10px');
     }
 
 }

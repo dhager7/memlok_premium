@@ -1451,10 +1451,6 @@ ul.ml-navigation li a:hover {
     padding-top: .5rem;
 }
 
-.verse-select-header-6 {
-    height: 60px;
-}
-
 .header-description {
     margin-top: 0;
     font-size: 1rem;
@@ -3102,26 +3098,6 @@ input[type=radio] {
 }
 
 
-.ui-header-btn-small {
-    font-size: 17px;
-    font-weight: 700;
-    color: white;
-    background-color: #ed7d31 ;
-    padding: .25rem;
-    display:flex;
-    align-items: center;
-    justify-content:center;
-    border-width: thin !important;
-    border: solid;
-    border-radius: 10px;
-    border-color: white !important;
-}
-
-.ui-header-btn-selected {
-    color: #ed7d31 !important;
-    background-color: white !important;
-
-}
 .ui-btn-dialog-small {
     font-weight: 500;
     color: #ed7d31;
@@ -4240,15 +4216,6 @@ body [data-role="page"].ui-page-active {
     padding-left: calc(env(safe-area-inset-left) + 15px) !important;
     padding-right: calc(env(safe-area-inset-right) + 15px) !important;
 }
-/* Version buttons: spread evenly so the row fits the width instead of overflowing. */
-#selectVersion {
-    justify-content: space-evenly !important;
-}
-#selectVersion > div {
-    margin-left: 2px !important;
-    margin-right: 2px !important;
-}
-
 /* Dialogs (BootstrapDialog / Bootstrap modals) stay inside the safe area,
    e.g. clear of the iPhone Duo's side status bar and the notch. */
 .modal {
@@ -4269,11 +4236,6 @@ body [data-role="page"].ui-page-active {
     left: env(safe-area-inset-left);
     right: env(safe-area-inset-right);
     width: auto;
-}
-/* Verse page: the empty spacer below the fixed header must clear the version buttons.
-   Devices where index.js sets a taller spacer are not affected. */
-.verse-select-header-6:not(.ml-nav-header-b6) {
-    min-height: 100px;
 }
 /* Sign In and Create Account: the fields fill their block (75% of the page on Sign In). */
 #profileLogin #userid,
@@ -4718,7 +4680,8 @@ html.ml-android .ml-topic-row > :checked ~ .ml-topic-mark {
    Android: a Material list. */
 #topics.ui-page-active,
 #books.ui-page-active,
-#wordSelect.ui-page-active {
+#wordSelect.ui-page-active,
+#topicVerses.ui-page-active {
     position: fixed;
     top: env(safe-area-inset-top);
     right: env(safe-area-inset-right);
@@ -4782,7 +4745,8 @@ html.ml-android .ml-topic-row > :checked ~ .ml-topic-mark {
 
 html.ml-android #topics.ui-page-active,
 html.ml-android #books.ui-page-active,
-html.ml-android #wordSelect.ui-page-active {
+html.ml-android #wordSelect.ui-page-active,
+html.ml-android #topicVerses.ui-page-active {
     top: 0;
 }
 html.ml-android .ml-browse-page {
@@ -5850,43 +5814,60 @@ html.ml-android .ml-deck-often:active {
     text-align: center;
 }
 
-/* The verses. verses-template is shared with the Bible Topics and Bible Verses lists, so
-   these rules only reach the ones on this page. */
-#wordSelectList {
+/* The verses, on the Word Search page and in the lists that open from Bible Topics and Bible
+   Verses. A new user picks their first card from the same list. */
+.ml-verse-list {
     max-width: 540px;
     height: auto !important; /* setAppHeight() makes the list very tall when an iPhone is on its side */
     margin: 0 auto;
     border-radius: 12px;
     background-color: #f2f2f7;
 }
-#wordSelectList:has(> .ml-search-message) {
+.ml-verse-list:has(> .ml-search-message) {
     background-color: transparent;
 }
-#wordSelectList .verseBox {
+.ml-verse-list .verseBox {
     padding: 16px 16px 0;
 }
-#wordSelectList .verse {
+.ml-verse-list .verse {
     font-family: inherit;
     line-height: 1.4;
 }
-#wordSelectList .selectImageChoose {
+.ml-verse-list .selectImageChoose {
     margin: 0 12px 8px 0;
     padding: 0;
     border-radius: 8px;
 }
-#wordSelectList p[data-verse-select].text-btn-paragraph {
-    clear: left;
+.ml-verse-list p[data-verse-select].text-btn-paragraph {
     font-weight: 600;
 }
-#wordSelectList .verse-small-img {
+/* What follows the verse goes below the picture. For new users the reference comes first. */
+.ml-verse-list .verse:not(.text-btn-paragraph) ~ p {
+    clear: left;
+}
+.ml-verse-list p.text-btn-paragraph:has(> .HTMLManSays4) {
+    color: #6c6c70;
+    font-weight: 400;
+}
+.ml-verse-list .HTMLAddButton {
+    min-width: 88px;
+    min-height: 44px;
+    margin-top: 8px;
+    border: 0;
+    border-radius: 10px;
+    background-color: #1a6fb8;
+    color: #ffffff !important;
+    line-height: 32px;
+}
+.ml-verse-list .verse-small-img {
     margin: 0 0 0 4px;
 }
 /* The hint button sits in the corner of its verse */
-#wordSelectList .explainText {
+.ml-verse-list .explainText {
     margin: 0 !important;
     padding: 0 !important;
 }
-#wordSelectList .explainText:has(.icon-question-circle) {
+.ml-verse-list .explainText:has(.icon-question-circle) {
     float: right;
     width: 44px;
     height: 44px;
@@ -5895,19 +5876,19 @@ html.ml-android .ml-deck-often:active {
     line-height: 44px;
     text-align: center;
 }
-#wordSelectList [id$="verseAssist3"] {
+.ml-verse-list [id$="verseAssist3"] {
     margin: 0 !important;
     padding: 12px 16px 0;
     color: #6c6c70;
     font-size: 1em !important;
 }
-#wordSelectList p:has(> .verse-icon-btn) {
+.ml-verse-list p:has(> .verse-icon-btn) {
     display: flex;
     flex-wrap: wrap;
     gap: 6px;
     margin-top: 8px !important;
 }
-#wordSelectList .verse-icon-btn {
+.ml-verse-list .verse-icon-btn {
     flex: 1 1 0;
     min-width: 44px;
     max-width: 72px;
@@ -5917,28 +5898,28 @@ html.ml-android .ml-deck-often:active {
     border-radius: 10px;
     background-color: #ffffff;
 }
-#wordSelectList .verse-icon-btn:not(.custom-card-reference-text) {
+.ml-verse-list .verse-icon-btn:not(.custom-card-reference-text) {
     color: #1a6fb8 !important;
 }
-#wordSelectList .verse-icon-btn:active {
+.ml-verse-list .verse-icon-btn:active {
     background-color: #e5e5ea;
 }
-#wordSelectList .verse-status-icon {
+.ml-verse-list .verse-status-icon {
     flex: 1 1 0;
     min-width: 44px;
     max-width: 72px;
     margin: 0;
     border-radius: 10px;
 }
-#wordSelectList hr {
+.ml-verse-list hr {
     margin: 16px -16px 0 0;
     border-top: 1px solid #d1d1d6;
 }
-#wordSelectList .verseBox:last-child {
+.ml-verse-list .verseBox:last-child {
     padding-bottom: 16px;
 }
-#wordSelectList .verseBox:last-child > hr,
-#wordSelectList .chooseVerseButtons {
+.ml-verse-list .verseBox:last-child > hr,
+.ml-verse-list .chooseVerseButtons {
     display: none;
 }
 
@@ -5969,33 +5950,40 @@ html.ml-android .ml-search-form .ml-segment-on::before {
 html.ml-android .ml-search-message {
     color: #44474e;
 }
-html.ml-android #wordSelectList {
+html.ml-android .ml-verse-list {
     border-radius: 0;
     background-color: transparent;
 }
-html.ml-android #wordSelectList .verseBox {
+html.ml-android .ml-verse-list .verseBox {
     padding-left: 0;
     padding-right: 0;
 }
-html.ml-android #wordSelectList [id$="verseAssist3"] {
+html.ml-android .ml-verse-list [id$="verseAssist3"] {
     padding-left: 0;
     padding-right: 0;
     color: #44474e;
 }
-html.ml-android #wordSelectList p[data-verse-select].text-btn-paragraph {
+html.ml-android .ml-verse-list p[data-verse-select].text-btn-paragraph {
     font-weight: 500;
 }
-html.ml-android #wordSelectList .verse-icon-btn {
+html.ml-android .ml-verse-list p.text-btn-paragraph:has(> .HTMLManSays4) {
+    color: #44474e;
+    font-weight: 400;
+}
+html.ml-android .ml-verse-list .HTMLAddButton {
+    border-radius: 22px;
+}
+html.ml-android .ml-verse-list .verse-icon-btn {
     border-radius: 22px;
     background-color: #e9eef6;
 }
-html.ml-android #wordSelectList .verse-icon-btn:active {
+html.ml-android .ml-verse-list .verse-icon-btn:active {
     background-color: #d3e4f7;
 }
-html.ml-android #wordSelectList .verse-status-icon {
+html.ml-android .ml-verse-list .verse-status-icon {
     border-radius: 22px;
 }
-html.ml-android #wordSelectList hr {
+html.ml-android .ml-verse-list hr {
     margin-right: 0;
     border-color: #c4c6d0;
 }

@@ -735,11 +735,8 @@ function renderVerses(verseListIn, displayListIn, doPrint) {
     verseList = sortVerseList(verseList);
 
     if (verseList.length === 0) {
-        if (displayList === '#wordSelectList') {
-            $('#wordSelectList').empty().html('<p class="ml-search-message userFontSize">' + property.noWordSearchResults + '</p>');
-        } else {
-            $(displayList).empty().html('<div class="px-5 mt-10 position-absolute top-50 start-50 translate-middle">' + property.noVersesAvailable + '</div>');
-        }
+        $(displayList).empty().html('<p class="ml-search-message userFontSize">' +
+            (displayList === '#wordSelectList' ? property.noWordSearchResults : property.noVersesAvailable) + '</p>');
 
         localizeHTMLReplace(addVersesProperties);
         updateAppCSS();
@@ -831,7 +828,7 @@ function renderIntroVerses(verseList) {
 
 
     if (verseList.length === 0) {
-        $('#topicVersesList').empty().html(property.noVersesAvailable);
+        $('#topicVersesList').empty().html('<p class="ml-search-message userFontSize">' + property.noVersesAvailable + '</p>');
 
         localizeHTMLReplace(addVersesProperties);
         updateAppCSS();

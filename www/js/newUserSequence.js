@@ -241,7 +241,6 @@ function jsWelcomeUser() {
         app.device.model.search('iPhone8,4') >= 0 ||
         app.device.model.search('iPhone12,8') >= 0)) {
         $('.ml-nav-header-b6').css('height', '60px');
-        $('.verse-select-header-6').css('height', '120px');
     }
 
 

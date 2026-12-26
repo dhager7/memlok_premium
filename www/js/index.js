@@ -475,53 +475,40 @@ var notchiPhones = 'iPhone10,3\n' +
 function revertFromTopicHeader() {
     if (app.os === 'ios') {
         $('.ml-nav-header-b6').css('height', '65px');
-        $('.verse-select-header-6').css('height', '65px');
     } else if (app.os === 'android') {
         $('.ml-nav-header-b6').css('height', '40px');
-        $('.verse-select-header-6').css('height', '40px');
     }
     if (app.currentPage === 'wordSelect') {
         if (app.device && app.device.model && (app.device.model.search('iPad') >= 0)) {
             $('.ml-nav-header-b6').css('height', '100px');
-            $('.verse-select-header-6').css('height', '100px');
         } else if (app.device && app.device.model && (notchiPhones.search(app.device.model) >= 0)) {
             $('.ml-nav-header-b6').css('height', '130px');
-            $('.verse-select-header-6').css('height', '130px');
             $('.game-margin').css('top-margin', '8rem');
         } else if (app.device && app.device.model && (noNotchiPhones.search(app.device.model) >= 0)) {
             $('.ml-nav-header-b6').css('height', '100px');
-            $('.verse-select-header-6').css('height', '100px');
         }
     } else if (app.currentPage === 'topicVerses') {
         if (app.os === 'android') {
             $('.ml-nav-header-b6').css('height', '90px');
-            $('.verse-select-header-6').css('height', '90px');
 
         } else if (app.device && app.device.model && (app.device.model.search('iPad') >= 0)) {
             $('.ml-nav-header-b6').css('height', '100px');
-            $('.verse-select-header-6').css('height', '100px');
         } else if (app.device && app.device.model && (notchiPhones.search(app.device.model) >= 0)) {
             $('.ml-nav-header-b6').css('height', '90px');
-            $('.verse-select-header-6').css('height', '130px');
             $('.game-margin').css('top-margin', '8rem');
         } else if (app.device && app.device.model && (noNotchiPhones.search(app.device.model) >= 0)) {
             $('.ml-nav-header-b6').css('height', '100px');
-            $('.verse-select-header-6').css('height', '100px');
         }
     } else {
         if (app.os === 'android') {
             $('.ml-nav-header-b6').css('height', '65px');
-            $('.verse-select-header-6').css('height', '65px');
         } else if (app.device && app.device.model && (app.device.model.search('iPad') >= 0)) {
             $('.ml-nav-header-b6').css('height', '90px');
-            $('.verse-select-header-6').css('height', '90px');
         } else if (app.device && app.device.model && (notchiPhones.search(app.device.model) >= 0)) {
             $('.ml-nav-header-b6').css('height', '100px');
-            $('.verse-select-header-6').css('height', '100px');
             $('.game-margin').css('top-margin', '8rem');
         } else if (app.device && app.device.model && (noNotchiPhones.search(app.device.model) >= 0)) {
             $('.ml-nav-header-b6').css('height', '65px');
-            $('.verse-select-header-6').css('height', '65px');
         }
 
     }
@@ -548,7 +535,6 @@ function androidFix() {
 function iphoneNoGapFix() {
     if (app.os === 'win' || (app.device && app.device.model && (noNotchiPhones.search(app.device.model) >= 0))) {
         $('.ml-nav-header-b6').css('height', '60px');
-        $('.verse-select-header-6').css('height', '100px');
         //    $('.header-sticky').css('padding-top', '15px');
         $('.header-sticky-two').css('padding-top', '40px');
         $('.ipad-nav').css('padding-top', '1rem');
@@ -594,7 +580,6 @@ function iphone15fix() {
 
         if (app.currentPage !== "topicVerses") {
             $('.ml-nav-header-b6').css('height', '100px');
-            $('.verse-select-header-6').css('height', '130px');
             $('.carousel-top-margin').css('margin-top', '40');
             $('.ipad-nav-review').css('padding-top', '40px');
 
@@ -623,7 +608,6 @@ function iPadFix() {
         $('.formTitleEmail').css('font-size', '2rem');
         $('input').css('font-size', '2rem');
         $('.custom-cards-page').css('margin-top', '140px');
-        $('.verse-select-header-6').css('height', '65px');
         $('.waiting-verses-list').css('margin-top', '80px');
         $('.add-edit-user').css('padding-top', '2rem');
         if (screen.orientation.type.search('portrait') >= 0) {
@@ -656,7 +640,6 @@ function iphone10fix() {
         $('.game-margin').css('margin-top', '8rem');
         $('.finished-review-margin').css('margin-top', '8rem');
         $('.tutorial-closebtn').css('top', '40px');
-        $('#topicVerses').css('margin-top', '60px');
         $('.add-edit-user').css('padding-top', '2rem');
         $('.stickyFooterX').css('padding-bottom', 'env(safe-area-inset-bottom)');
     }
@@ -669,7 +652,6 @@ function iphone10VersionFix() {
         $('.ml-nav-header-b6').css('padding-top', 'env(safe-area-inset-top');
         $('.ml-nav-header-b6').css('height', '125px');
         $('.tutorial-closebtn').css('top', '40px');
-        $('#topicVerses').css('margin-top', '60px');
     }
 }
 
