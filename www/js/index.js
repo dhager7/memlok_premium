@@ -525,7 +525,6 @@ function iosDeviceFixes() {
 
 function androidFix() {
     if (app.os === 'android') {
-        $('.add-edit-user').css('padding-top', '4rem');
         $('.header-img').css('margin-top', '-5px');
         $('.card-background').css('background-size', '100% 100%');
         $('.ipad-nav').css('padding-top', '1rem');
@@ -540,7 +539,6 @@ function iphoneNoGapFix() {
         $('.ipad-nav').css('padding-top', '1rem');
         $('.sticky-top').css('margin-top', '40px');
         $('.game-margin').css('margin-top', '6rem');
-        $('.add-edit-user').css('padding-top', '2rem');
 
     }
 }
@@ -565,7 +563,6 @@ function iphone15fix() {
         $('.game-margin').css('margin-top', '12rem');
         $('.carousel-top-margin').css('margin-top', '60');
         $('.sidenav').css('top', '4rem');
-        $('.add-edit-user').css('padding-top', '2rem');
         $('.finished-review-margin').css('margin-top', '8rem');
         app.sideNavTop = '4rem';
     }
@@ -604,7 +601,6 @@ function iPadFix() {
         $('.formLabelEmail').css('font-size', '2rem');
         $('.formTitleEmail').css('font-size', '2rem');
         $('input').css('font-size', '2rem');
-        $('.add-edit-user').css('padding-top', '2rem');
         if (screen.orientation.type.search('portrait') >= 0) {
             $('.verseImageLayout').css('height', '30rem');
             $('.verseImageLayout').css('width', '45rem');
@@ -633,7 +629,6 @@ function iphone10fix() {
         $('.game-margin').css('margin-top', '8rem');
         $('.finished-review-margin').css('margin-top', '8rem');
         $('.tutorial-closebtn').css('top', '40px');
-        $('.add-edit-user').css('padding-top', '2rem');
         $('.stickyFooterX').css('padding-bottom', 'env(safe-area-inset-bottom)');
     }
 }

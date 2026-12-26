@@ -1524,12 +1524,6 @@ function registerMySharedHandleBars() {
     });
 
 
-    Handlebars.registerHelper('addRemoveFont', function () {
-
-        return app.userSession.fontSize;
-    });
-
-
     Handlebars.registerHelper('addToWaiting', function () {
         return 'addToWaiting (' + this.id + ',' + this.bible_id + ');';
     });
@@ -2072,7 +2066,7 @@ function setAddUserItems() {
         } else {
             $('#usersFirstName').prop("disabled", true);
             $('#addUserToLicense').prop("disabled", true);
-            $('#aeuNotLicensed').html('Your have no more licenses to share.');
+            $('#aeuNotLicensed').html('You have no more licenses to share.');
             if (app.license.owner !== app.license.email) {
                 $('#aeuNotLicensed').html('Feature available with paid version.');
             }

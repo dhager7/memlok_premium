@@ -1686,25 +1686,6 @@ header p {
     padding-right: 1rem;
 }
 
-.edit-add-users {
-    font-weight: normal;
-    font-size: 1.5rem;
-    padding-top: 1rem;
-    padding-left: 1rem;
-    padding-right: 1rem;
-    margin-top: -.4rem;
-}
-
-textarea#addUserToLicense {
-    height: 2.5rem !important;
-    border: 3px solid #cccccc;
-    margin-top: -.4rem;
-    font-family: Tahoma, sans-serif;
-    overflow: hidden;
-    resize: none;
-
-}
-
 .minus-character {
     font-weight: 900 !important;
     color: red !important;
@@ -3974,12 +3955,6 @@ body.modal-open div.modal-backdrop {
     padding-top: .1rem;
 }
 
-/* Clears the fixed header on every device; !important overrides the smaller per-model
-   value set in iosDeviceFixes(). */
-.add-edit-user {
-    padding-top: 4rem !important;
-}
-
 .add-new-verse-reference {
     margin-top: 60px;
     padding-top: .1rem;
@@ -5645,6 +5620,96 @@ html.ml-android .ml-signin-link {
 }
 html.ml-android .ml-signin-create {
     border: 1px solid #74777f;
+}
+
+/* Add/Remove User page. Uses the Account page styles above.
+   iPhone, iPad and desktop: a red remove button before each user, as in iOS lists.
+   Android: a Material list with a trash can after each user. */
+.ml-users-page {
+    padding-top: calc(4rem + 10px); /* clear of the fixed header */
+}
+.ml-users-about {
+    padding: 1.25rem 16px 0;
+    color: #3c3c43;
+    line-height: 1.5;
+    text-align: center;
+}
+.ml-users-app {
+    color: #000000;
+    font-weight: 600;
+}
+.ml-users-page .ml-signin-error {
+    text-align: center;
+}
+.ml-users-page .ml-topic-input:disabled {
+    opacity: 0.4;
+}
+/* The count above the list is hidden when no one else can be added */
+.jsElLicenseCount[style*="none"] + #template-add-remove-user {
+    margin-top: 1.5rem;
+}
+.ml-ref-field.ml-user-row {
+    padding-left: 0;
+}
+.ml-ref-field.ml-user-row + .ml-user-row::before {
+    left: 50px;
+}
+.ml-ref-field.ml-user-row:active {
+    background-color: transparent;
+}
+.ml-user-email {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+.ml-user-remove {
+    flex: none;
+    width: 50px;
+    height: 44px;
+    margin: -4px 0;
+    padding: 0;
+    border: 0;
+    border-radius: 12px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='11' fill='%23d92d20'/%3E%3Cpath d='M7 12h10' stroke='%23fff' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E") center / 24px no-repeat;
+}
+.ml-user-remove:active {
+    opacity: 0.6;
+}
+.ml-user-remove:focus {
+    outline: none;
+}
+.ml-user-remove:focus-visible {
+    outline: 2px solid #1a6fb8;
+    outline-offset: -2px;
+}
+.ml-user-row:focus-within {
+    box-shadow: none;
+}
+
+html.ml-android .ml-users-about {
+    color: #44474e;
+}
+html.ml-android .ml-users-app {
+    color: #1b1b1f;
+    font-weight: 500;
+}
+html.ml-android .ml-ref-field.ml-user-row {
+    margin-top: 0;
+    padding: 4px 0;
+    border: 0;
+    border-bottom: 1px solid #c7c7ca;
+    border-radius: 0;
+}
+html.ml-android .ml-ref-field.ml-user-row:focus-within {
+    box-shadow: none;
+}
+html.ml-android .ml-user-remove {
+    order: 1;
+    width: 48px;
+    height: 48px;
+    margin: 0 -12px 0 0;
+    border-radius: 24px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23c62828' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 7h16M10 3h4M6 7l1 13h10l1-13M10 11v6M14 11v6'/%3E%3C/svg%3E");
 }
 
 /* Welcome page before sign-in. Uses the Select Verse(s) and Account page styles above. */
