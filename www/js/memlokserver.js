@@ -1398,6 +1398,33 @@ var memlokServer = {
         }
 
     },
+    getFeature: function (feature, successCB, failCB) {
+        if (app.online === true) {
+            $.ajax({
+                timeout: app.timeout,
+                url: this.serverPort + "/features/" + feature,
+                dataType: "JSON",
+                type: 'GET',
+                cache: false,
+                error: function (xhr, ajaxOptions, thrownError) {
+                    app.online = false;
+                },
+                success: function (features) {
+                    if (features) {
+                        if (successCB) {
+                            successCB(features);
+                        }
+                    } else {
+
+                        if (failCB) {
+                            failCB();
+                        }
+                    }
+                }
+            });
+        }
+
+    },
 
     getUserVerse: function (id, successCB, failCB) {
         if (app.online === true) {
