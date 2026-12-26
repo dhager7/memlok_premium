@@ -283,7 +283,6 @@ function displayVersesToSelect(verses, version, heading, organization) {
         }
         if (app.device && app.device.model && (notchiPhones.search(app.device.model) >= 0)) {
             $('.ml-nav-header-b6').css('height', '100px');
-            $('.game-margin').css('top-margin', '8rem');
         }
     } else {
         if (app.device.model && app.device.model.search('iPad') >= 0) {

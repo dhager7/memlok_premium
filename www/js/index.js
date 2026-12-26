@@ -483,7 +483,6 @@ function revertFromTopicHeader() {
             $('.ml-nav-header-b6').css('height', '100px');
         } else if (app.device && app.device.model && (notchiPhones.search(app.device.model) >= 0)) {
             $('.ml-nav-header-b6').css('height', '130px');
-            $('.game-margin').css('top-margin', '8rem');
         } else if (app.device && app.device.model && (noNotchiPhones.search(app.device.model) >= 0)) {
             $('.ml-nav-header-b6').css('height', '100px');
         }
@@ -495,7 +494,6 @@ function revertFromTopicHeader() {
             $('.ml-nav-header-b6').css('height', '100px');
         } else if (app.device && app.device.model && (notchiPhones.search(app.device.model) >= 0)) {
             $('.ml-nav-header-b6').css('height', '90px');
-            $('.game-margin').css('top-margin', '8rem');
         } else if (app.device && app.device.model && (noNotchiPhones.search(app.device.model) >= 0)) {
             $('.ml-nav-header-b6').css('height', '100px');
         }
@@ -506,7 +504,6 @@ function revertFromTopicHeader() {
             $('.ml-nav-header-b6').css('height', '90px');
         } else if (app.device && app.device.model && (notchiPhones.search(app.device.model) >= 0)) {
             $('.ml-nav-header-b6').css('height', '100px');
-            $('.game-margin').css('top-margin', '8rem');
         } else if (app.device && app.device.model && (noNotchiPhones.search(app.device.model) >= 0)) {
             $('.ml-nav-header-b6').css('height', '65px');
         }
@@ -538,7 +535,6 @@ function iphoneNoGapFix() {
         $('.header-sticky-two').css('padding-top', '40px');
         $('.ipad-nav').css('padding-top', '1rem');
         $('.sticky-top').css('margin-top', '40px');
-        $('.game-margin').css('margin-top', '6rem');
 
     }
 }
@@ -560,7 +556,6 @@ function iphone15fix() {
         $('.header-sticky').css('padding-top', '60px');
         $('.header-sticky-two').css('padding-top', '60px');
         $('.sticky-top').css('margin-top', '15px');
-        $('.game-margin').css('margin-top', '12rem');
         $('.carousel-top-margin').css('margin-top', '60');
         $('.sidenav').css('top', '4rem');
         $('.finished-review-margin').css('margin-top', '8rem');
@@ -569,7 +564,6 @@ function iphone15fix() {
     if (app.device && app.device.model && (notchiPhones.search(app.device.model) >= 0)) {
         $('.ml-nav-header-b6').css('padding-top', '50px');
         $('.add-new-verse-reference').css('margin-top', '100px');
-        $('.game-margin').css('top-margin', '8rem');
         $('.finished-review-margin').css('margin-top', '8rem');
 
         if (app.currentPage !== "topicVerses") {
@@ -592,7 +586,6 @@ function iPadFix() {
 //        $('.header-sticky').css('padding-top', '60px');
         //       $('.header-sticky-two').css('padding-top', '60px');
         $('.sticky-top').css('margin-top', '95px');
-        $('.game-margin').css('margin-top', '12rem');
         $('.sidenav').css('top', '4rem');
         $('.ipad-nav').css('padding-top', '2rem');
         $('.add-new-verse-text').css('margin-top', '80px');
@@ -626,7 +619,6 @@ function iphone10fix() {
         $('.add-new-verse-reference').css('margin-top', '140px');
         $('.add-new-verse-text').css('margin-top', '140px');
         $('.carousel-top-margin').css('margin-top', '45px');
-        $('.game-margin').css('margin-top', '8rem');
         $('.finished-review-margin').css('margin-top', '8rem');
         $('.tutorial-closebtn').css('top', '40px');
         $('.stickyFooterX').css('padding-bottom', 'env(safe-area-inset-bottom)');

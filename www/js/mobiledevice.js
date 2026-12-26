@@ -22,8 +22,6 @@ var mobileDevice = {
     innerWidth: 0,
     innerHeight: 0,
 
-    gameButtonStyle: '',
-
     device: "",
     deviceReadyFinished: false,
     deviceInfo: [{model: 'iPhone10,3', width: 375, height: 812},
@@ -41,7 +39,6 @@ var mobileDevice = {
         app.iPadScale = 1;
         app.btnTopicSize = 1.85;
         app.sideBarMenuWidth = 250;
-        app.gameBtn = 1;
         app.footerHeight = 90;
         app.headerHeight = 30;
         app.shimHeight = 15;
@@ -262,7 +259,6 @@ var mobileDevice = {
                 app.selectImageWidth = 300;
                 app.selectImageHeight = 200;
                 app.sideBarMenuWidth = app.sideBarMenuWidth * app.iPadScale;
-                app.gameBtn = app.gameBtn * 3;
             } else {
                 app.btnTextSize = app.btnSize;
             }
@@ -280,10 +276,6 @@ var mobileDevice = {
         $('input, select, button, .ui-btn').css({
             "font-size": tempFont,
             "font-family": "sans-serif"
-        });
-        gameButtonStyle = app.gameBtn + "rem;";
-        $('.gameButtons').css({
-            "font-size": gameButtonStyle,
         });
 
         app.imageHeight = app.selectImageHeight;

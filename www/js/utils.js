@@ -540,7 +540,6 @@ function setSelectedFontSizes() {
 
         $('.iconmoonFont.ui-btn').css("font-size", app.userSession.smallFont);
         $('.smallFont').css("font-size", app.userSession.smallFont);
-        $('.gameButtons').css("font-size", app.userSession.smallFont);
 
 
     }
@@ -610,7 +609,6 @@ function setFontsSizesInDoc(size) {
     app.userSession.smallFontPlus = (size * 0.9).toString() + 'rem';
     app.userSession.fontSize = (size) + 'rem';
     app.userSession.boxSize = (6.0 * size).toString() + 'rem';
-    $('.gameButtons').css("font-size", newSize);
     $('.selectImageChoose').css("height", app.userSession.boxSize);
     $('.ui-btn-type-text').css("font-size", newSize);
 

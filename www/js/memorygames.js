@@ -36,7 +36,7 @@ function storeGameResults(gameTracker) {
         "words": gameTracker.words
     };
     memlokServer.putGameInfo(gameInfo, function () {
-        renderGameResultsPerGame(app.gameVerse, app.userPreferences, gameInfo);
+        renderGameResults(app.gameVerse, app.userPreferences);
         }
     )
 }
@@ -90,9 +90,7 @@ function prepareBlanksButtons(inText, wordLength) {
 
     var outTextArray,
         blankWords = [],
-        positionOfWord = 0,
-        blankSelectWordsButtons = "<p data-theme='a' >",
-        a, suffixNum, suffixInt, buttonIdText;
+        blankSelectWordsButtons = "";
 
     outTextArray = inText.replace(/(\r\n|\n|\r)/gm, " ").split(" ");
 
@@ -115,30 +113,21 @@ function prepareBlanksButtons(inText, wordLength) {
     });
 
     $.each(blankWords, function (pos, itemWord) {
-            suffixNum = Math.random() * 100;
-            suffixInt = Math.ceil(suffixNum);
-            buttonIdText = "bb" + positionOfWord + suffixInt;
-            positionOfWord += 1;
-            blankSelectWordsButtons += '<div ' +
-                'id="' + buttonIdText + '" ' +
-                'class="gameButtons float-left my-2  w-25 mr-4 ui-btn-small  ui-btn-border" onclick="checkAndFillBlank(\'' + buttonIdText + '\')"><span style="font-size: ' + app.gameBtn + 'rem" class="black">' +
-                itemWord + '</span></div>';
-        }
-    );
-    blankSelectWordsButtons += "</p>";
+        blankSelectWordsButtons += '<button type="button" class="ml-game-word userFontSize" ' +
+            'onclick="checkAndFillBlank()">' + itemWord + '</button>';
+    });
 
     return blankSelectWordsButtons;
 
 }
 
 //click on a button to fill the first left to right blank
-function checkAndFillBlank(buttonId) {
+function checkAndFillBlank() {
     var myButton,
         domTarget,
         buttonText,
         firstBlank,
         dataWord,
-        wordButton,
         durMin,
         durSec,
         durMSec,
@@ -158,11 +147,7 @@ function checkAndFillBlank(buttonId) {
         speakWord(buttonText);
         firstBlank.removeClass('showBlanks');
         firstBlank.html(dataWord + " ");
-        wordButton = '#' + buttonId;
-        $(wordButton).addClass('game-btn-white');
-        $(wordButton + ' span').addClass('game-btn-white');
-        $(wordButton).click(function () {
-        });
+        $(myButton).addClass('ml-game-word-used');
         GGameTracker.correctClicks++;
         if (GGameTracker.correctClicks === GGameTracker.words) {
             GGameTracker.endTime = moment();
@@ -178,8 +163,9 @@ function checkAndFillBlank(buttonId) {
             GGameTracker.totalTime = parseFloat(durSec + durMSec + durMin).toFixed(4);
             message = (property.memlokGameFinished + GGameTracker.totalTime);
             BootstrapDialog.alert({
-                title: 'GAME FINISHED',
+                title: property.memlokGameFinishedTitle,
                 message: message,
+                cssClass: 'ml-game-finished',
                 type: BootstrapDialog.TYPE_WARNING, // <-- Default value is BootstrapDialog.TYPE_PRIMARY
                 closable: false, // <-- Default value is false
                 draggable: true, // <-- Default value is false

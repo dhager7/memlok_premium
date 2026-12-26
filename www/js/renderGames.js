@@ -3,7 +3,6 @@
  */
 function renderGames(verse, options) {
 	var source = $("#word-blanks-template").html();
-	var buttonViewHeight;
 	var template = Handlebars.compile(source);
 	resetGameMonitor();
 	var data = {
@@ -46,26 +45,6 @@ function renderGames(verse, options) {
 
 	});
 
-	Handlebars.registerHelper('buttonIdText', function () {
-		var suffixNum = 100,
-			suffixInt = Math.ceil(suffixNum);
-
-		return ( "bb" + this.index + suffixInt);
-
-	});
-
-	Handlebars.registerHelper('gameButtonStyle', function () {
-		var style = "font-size: " + app.gameBtn.toString() + "rem";
-		return ( style);
-
-	});
-
-	Handlebars.registerHelper('itemWord', function () {
-		return this.word;
-
-	});
-
-
 	$('#gameBlanks').empty().html(template(data));
 
 	source = $("#word-buttons-template").html();
@@ -90,19 +69,8 @@ function renderGames(verse, options) {
 	if (options.gameName) {
 		GGameTracker.gameName = options.gameName;
 	}
-	data.words = _.map(verseWords, function (word, index) {
-		var blankWord = {};
-		blankWord.word = word;
-		blankWord.index = index;
-		return blankWord;
-	});
-
 	$('#gameButtons').empty().html(template(data));
 
-	buttonViewHeight = parseInt((GGameTracker.words / 3) * 40 + 100);
-	buttonViewHeight = buttonViewHeight.toString() + 'px';
-	$('.game-buttons').css('height', buttonViewHeight);
-//	$('#gameButtons').addClass('game-buttons');
 	$('.jsGamesReference').html(generateReference(verse));
 
 	updateAppCSS();

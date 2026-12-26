@@ -714,13 +714,6 @@ div.absolute {
 }
 
 
-.gameVerseImagePractice {
-    display: block;
-    margin-left: auto;
-    margin-right: auto;
-    max-width: 45%;
-}
-
 
 .image-container-lg {
     display:block;
@@ -775,11 +768,6 @@ div.absolute {
 
 .mediumFont {
     font-size: 1.25rem;
-}
-
-.game-instruction {
-    margin-left: .5rem;
-    margin-right: .5rem;
 }
 
 .smallScreen {
@@ -999,10 +987,6 @@ p.dotted {
 
 .hideBlanks {
     visibility: collapse;
-}
-
-#myShowBlanksId {
-
 }
 
 .pictureVisibility {
@@ -1451,10 +1435,6 @@ ul.ml-navigation li a:hover {
 
 #booksListHeader {
 
-}
-
-.gameButtons {
-    /* set dynamically */
 }
 
 .headerButtonSize {
@@ -2297,12 +2277,6 @@ button,
     font-size: 1.2rem;
 }
 
-.game-verse-content {
-    display: block;
-    text-align: center;
-    font-size: 1.2rem;
-}
-
 .center {
     display: block;
     margin-left: auto;
@@ -2569,21 +2543,6 @@ input[type=radio] {
     display: none;
 }
 
-
-.game-title {
-    font-size: 1.5rem;
-    font-weight: bold;
-    margin-top: 1rem;
-    margin-bottom: 1rem;
-    text-align: center;
-}
-.game-box {
-    height: 200px;          /* Required */
-    width: auto;
-    overflow-y: auto;       /* Enables vertical scroll */
-    border: 1px solid #ccc;
-    padding: 10px;
-}
 
 .btn-primary {
     background-image: -webkit-linear-gradient(top, #fff 0%, #fff 100%);
@@ -3852,18 +3811,12 @@ body.modal-open div.modal-backdrop {
     margin-top: 5rem !important;
 }
 
-.game-btn-white {
-    color: white !important;
-}
 .bootstrap-dialog {
     margin-top: 3rem !important;
 }
 
 .sticky-top {
     margin-top: 40px;
-}
-.game-margin {
-    margin-top: 8rem;
 }
 .game-dump-margin {
     margin-top: 23rem;
@@ -3919,10 +3872,6 @@ header {
 .features {
     margin-top: -10px;
 
-}
-
-.game-buttons {
-    height: 1000px;
 }
 
 .review-border {
@@ -6449,4 +6398,304 @@ html.ml-android .ml-share-page .ml-ref-btn {
 }
 html.ml-android .ml-share-page .ml-ref-btn:not(.ml-ref-btn-filled) {
     border: 1px solid #74777f;
+}
+
+/* Games page and the pages it opens: Phrases, Words, Blanks, First Letter, No Letter and No Length.
+   Use the Select Verse(s), Account, Preferences and home page styles above.
+   iPhone, iPad and desktop: rows in rounded groups, as in iOS Settings.
+   Android: Material buttons, cards and lists. */
+.ml-games-page {
+    padding-top: calc(4rem + 24px); /* clear of the fixed header */
+}
+@media (min-width: 768px) and (min-height: 600px) {
+    .ml-games-page {
+        padding-top: calc(5rem + 24px); /* the header is taller on an iPad */
+    }
+}
+/* The picture and the sound button scroll under the header */
+#showPhrases-header .header-sticky,
+#fillInBlanks-header .header-sticky,
+#games-header .header-sticky {
+    z-index: 1;
+}
+.ml-games-page .gameVerseImageLayout {
+    max-height: 150px;
+    border-radius: 12px;
+}
+.ml-games-page button:focus:not(:focus-visible) {
+    outline: 0;
+}
+.ml-game-times-heading:has(+ :empty) {
+    display: none;
+}
+.ml-game-times-order {
+    display: block;
+    font-size: 0.85em;
+}
+.ml-game-time {
+    justify-content: space-between;
+    gap: 12px;
+    font-variant-numeric: tabular-nums;
+}
+.ml-game-time:active:not(.ml-ref-disabled) {
+    background-color: transparent;
+}
+.ml-game-time-name {
+    flex: none;
+}
+.ml-game-time > :last-child {
+    color: #6c6c70;
+    text-align: right;
+}
+
+/* The sound button sits in the corner, beside the picture */
+.ml-game-top {
+    position: relative;
+    min-height: 44px;
+}
+.ml-game-sound {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: #f2f2f7 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231a6fb8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z' fill='%231a6fb8'/%3E%3Cpath d='M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11'/%3E%3C/svg%3E") center / 24px no-repeat;
+}
+.ml-game-sound-off {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236c6c70' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z' fill='%236c6c70'/%3E%3Cpath d='m16 9.5 5 5m0-5-5 5'/%3E%3C/svg%3E");
+}
+.ml-game-sound:active {
+    opacity: 0.6;
+}
+.ml-game-sound:focus-visible,
+.ml-game-word:focus-visible {
+    outline: 2px solid #1a6fb8;
+    outline-offset: 2px;
+}
+
+.ml-game-help {
+    margin: 0;
+    padding: 12px 16px 0;
+    color: #6c6c70;
+    line-height: 1.35;
+    text-align: center;
+}
+.ml-game-help > span {
+    font-size: 0.85em;
+}
+.ml-game-verse {
+    margin-top: 12px;
+    padding: 12px 16px;
+    border-radius: 12px;
+    background-color: #f2f2f7;
+    color: #000000;
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+}
+.ml-game-reference {
+    font-weight: 600;
+}
+/* Show, Hide and Hide All stay in view under a long verse */
+.ml-games-page .ml-game-actions {
+    position: sticky;
+    bottom: 0;
+    margin-top: 0;
+    padding: 1rem 0 calc(env(safe-area-inset-bottom) + 1rem);
+    background-color: #ffffff;
+}
+.ml-game-actions > .ml-ref-btn {
+    padding: 8px;
+}
+.ml-game-words {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 1rem;
+}
+.ml-game-word {
+    min-width: 44px;
+    max-width: 100%;
+    min-height: 44px;
+    padding: 6px 14px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    background-color: #e9e9ee;
+    color: #000000;
+    font-weight: 500;
+}
+.ml-game-word:active {
+    background-color: #d1d1d6;
+}
+/* A used word leaves its place empty, so the others don't move */
+.ml-game-word-used,
+.ml-game-word-used:active {
+    border-color: #e5e5ea;
+    background-color: transparent;
+    color: transparent;
+}
+
+/* The message at the end of a timed game */
+.bootstrap-dialog.ml-game-finished {
+    margin-top: 0 !important;
+    background-color: rgba(0, 0, 0, 0.4);
+}
+.ml-game-finished .modal-dialog {
+    display: flex;
+    align-items: center;
+    max-width: 300px;
+    min-height: 100%;
+    margin: 0 auto;
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+}
+.ml-game-finished .modal-content {
+    border: 0;
+    border-radius: 14px;
+    overflow: hidden;
+}
+.bootstrap-dialog.ml-game-finished .modal-header {
+    padding: 20px 16px 4px;
+    border: 0;
+    background: none;
+}
+.bootstrap-dialog.ml-game-finished .bootstrap-dialog-title {
+    color: #000000;
+    font-weight: 600 !important;
+}
+.ml-game-finished .modal-body {
+    padding: 0 16px 20px;
+    color: #000000;
+    text-align: center;
+}
+.bootstrap-dialog.ml-game-finished .bootstrap-dialog-message {
+    font-size: 17px;
+}
+.ml-game-finished .modal-footer {
+    display: block;
+    padding: 0;
+    border-top: 1px solid #d1d1d6;
+}
+.bootstrap-dialog.ml-game-finished .bootstrap-dialog-footer-buttons .btn {
+    flex: 1 1 auto;
+    min-height: 48px;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    color: #1a6fb8;
+    font-family: inherit !important;
+    font-size: 18px;
+    font-weight: 600;
+    text-shadow: none;
+}
+.bootstrap-dialog.ml-game-finished .bootstrap-dialog-footer-buttons .btn:active {
+    background-color: #e5e5ea;
+}
+
+html.ml-android .ml-games-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 8px;
+}
+html.ml-android .ml-games-list > .ml-home-row {
+    justify-content: center;
+    min-height: 48px;
+    margin-top: 0;
+    padding: 8px 16px;
+    border-radius: 24px;
+    color: #1a6fb8;
+    font-weight: 500;
+    text-align: center;
+}
+html.ml-android .ml-games-list > .ml-home-row:nth-child(3) {
+    grid-column: span 2;
+}
+html.ml-android .ml-ref-field.ml-game-time {
+    min-height: 48px;
+    margin-top: 0;
+    padding: 8px 0;
+    border: 0;
+    border-bottom: 1px solid #c7c7ca;
+    border-radius: 0;
+    color: #1b1b1f;
+}
+html.ml-android .ml-game-time > :last-child,
+html.ml-android .ml-game-help {
+    color: #44474e;
+}
+html.ml-android .ml-game-times-order {
+    color: #44474e;
+    font-weight: 400;
+}
+html.ml-android .ml-game-sound {
+    width: 48px;
+    height: 48px;
+    background-color: transparent;
+}
+html.ml-android .ml-game-verse {
+    border: 1px solid #c7c7ca;
+    background-color: #ffffff;
+    color: #1b1b1f;
+}
+html.ml-android .ml-game-reference {
+    font-weight: 500;
+}
+html.ml-android .ml-game-actions > .ml-ref-btn {
+    flex: 1 1 0;
+}
+html.ml-android .ml-game-actions > .ml-ref-btn:not(.ml-ref-btn-filled) {
+    border: 1px solid #74777f;
+}
+html.ml-android .ml-game-word {
+    border-color: #74777f;
+    border-radius: 8px;
+    background-color: #ffffff;
+    color: #1b1b1f;
+}
+html.ml-android .ml-game-word:active {
+    background-color: #e3e3e6;
+}
+html.ml-android .ml-game-word-used,
+html.ml-android .ml-game-word-used:active {
+    border-color: #e3e3e6;
+    background-color: transparent;
+    color: transparent;
+}
+html.ml-android .ml-game-finished .modal-dialog {
+    max-width: 320px;
+    font-family: Roboto, sans-serif;
+}
+html.ml-android .ml-game-finished .modal-content {
+    border-radius: 28px;
+}
+html.ml-android .bootstrap-dialog.ml-game-finished .modal-header {
+    padding: 24px 24px 12px;
+}
+html.ml-android .bootstrap-dialog.ml-game-finished .bootstrap-dialog-title {
+    justify-content: flex-start !important;
+    color: #1b1b1f;
+    font-size: 24px !important;
+    font-weight: 400 !important;
+}
+html.ml-android .ml-game-finished .modal-body {
+    padding: 0 24px 16px;
+    color: #44474e;
+    text-align: left;
+}
+html.ml-android .ml-game-finished .modal-footer {
+    padding: 0 16px 16px;
+    border: 0;
+}
+html.ml-android .bootstrap-dialog.ml-game-finished .bootstrap-dialog-footer-buttons {
+    justify-content: flex-end !important;
+}
+html.ml-android .bootstrap-dialog.ml-game-finished .bootstrap-dialog-footer-buttons .btn {
+    flex: none;
+    min-width: 64px;
+    border-radius: 24px;
+    font-size: 16px;
+    font-weight: 500;
 }

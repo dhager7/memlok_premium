@@ -3785,63 +3785,45 @@
     <!--Group popup-->
     <div id="practiceHeader"></div>
 
+    <div class="container">
+        <div id="practiceDash" class="ml-account-page ml-games-page">
+            <div id="gameImage"></div>
 
-    <div id="practiceDash" class="game-margin container-fluid  ">
+            <h2 class="ml-pref-heading userFontSize HTMLPracticeVerse"></h2>
+            <div class="ml-ref-group ml-games-list">
+                <button type="button"
+                        class="ml-ref-field ml-home-row userFontSize jsVersePracticePhrases"><span
+                        class="HTMLShowPhrases"></span></button>
+                <button type="button"
+                        class="ml-ref-field ml-home-row userFontSize jsVersePracticeWords jsElLicensed jsElGames"><span
+                        class="HTMLShowWords"></span></button>
+                <button type="button" id="showBlanksId"
+                        class="ml-ref-field ml-home-row userFontSize jsElLicensed jsElGames"><span
+                        class="HTMLShowBlanks"></span></button>
+            </div>
 
-        <!--<div>-->
-        <!--<span class="jsElReviewVerseRef game-verse-content"></span>-->
-        <!--</div>-->
-        <div class="container-fluid ">
-            <div class="gameVerseImageLayout">
+            <h2 class="ml-pref-heading userFontSize HTMLChallengVerse jsElLicensed jsElGames"></h2>
+            <div class="ml-ref-group ml-games-list">
+                <button type="button"
+                        class="ml-ref-field ml-home-row userFontSize jsFillInBlanks0 jsElGames jsElLicensed"><span
+                        class="HTMLLevel1FillGame"></span></button>
+                <button type="button"
+                        class="ml-ref-field ml-home-row userFontSize jsFillInBlanks1 jsElLicensed jsElGames"><span
+                        class="HTMLLevel2FillGame"></span></button>
+                <button type="button"
+                        class="ml-ref-field ml-home-row userFontSize jsFillInBlanks3 jsElGames jsElLicensed"><span
+                        class="HTMLLevel3FillGame"></span></button>
+            </div>
 
-                <div>
-                    <div id="gameImage">
-                    </div>
-                </div>
-
-
+            <!-- The heading shows only when there are times to list -->
+            <div class="jsElLicensed jsElGames">
+                <h2 class="ml-pref-heading ml-game-times-heading userFontSize">
+                    <span class="HTMLGameTimes"></span>
+                    <span class="ml-game-times-order HTMLGameTimesOrder"></span>
+                </h2>
+                <div id="show-game-results"></div>
             </div>
         </div>
-        <div class="userFontSize HTMLPracticeVerse game-verse-content " style="margin-top: 2rem !important"></div>
-        <div class="container-fluid  ">
-
-            <div class="row justify-content-around">
-                <div id=" showShowId"
-                     class="col-5  userFontSize ui-btn-medium  ui-btn-border jsVersePracticePhrases HTMLShowPhrases"></div>
-
-
-                <div id=" showShowId1"
-                     class="col-5  userFontSize ui-btn-medium  ui-btn-border jsVersePracticeWords HTMLShowWords jsElLicensed jsElGames"></div>
-
-            </div>
-            <div class="row justify-content-around">
-                <div id="showBlanksId"
-                     class=" col-5   userFontSize ui-btn-medium  ui-btn-border  jsElLicensed jsElGames">Blanks
-                </div>
-            </div>
-
-        </div>
-
-        <div class="userFontSize HTMLChallengVerse game-verse-content jsElLicensed jsElGames"></div>
-
-        <div class=" container-fluid ">
-            <div class="row justify-content-around">
-                <div class="col-5   userFontSize ui-btn-medium  ui-btn-border  jsFillInBlanks0 jsElGames jsElLicensed HTMLLevel1FillGame"></div>
-
-
-                <div class="col-5   userFontSize ui-btn-medium  ui-btn-border  jsFillInBlanks1 jsElLicensed jsElGames HTMLLevel2FillGame"></div>
-
-            </div>
-            <div class="row justify-content-around">
-                <div class=" col-5   userFontSize ui-btn-medium  ui-btn-border jsFillInBlanks3 jsElGames jsElLicensed HTMLLevel3FillGame"></div>
-            </div>
-            <!--<button class="ui-ml-button jsGameProgress jsElLicensed HTMLGameProgress"></button>-->
-        </div>
-        <div class="game-title">
-            Game Times <br>
-            Fastest Listed First
-        </div>
-        <div id="show-game-results" class="jsElLicensed userFontSize jsElGames game-box"></div>
     </div>
     <span class="Template-normal-practice-footer"></span>
 </section>
@@ -3873,41 +3855,28 @@
     </div>
 </section>
 <!-- Game 1-->
-<section id="showPhrases" data-role="page" class="userFontSize ui-page-theme-b">
-
+<section id="showPhrases" data-role="page" class="ui-page-theme-b">
     <div id="showPhrases-header"></div>
-    <div class="game-margin">
-        <div id="sound1">
-            <span class="jsElSoundOff icomoonfont float-right pr-4 jsSoundOn">&#xea27;</span>
-            <span class="jsElSoundOn icomoonfont float-right pr-4 jsSoundOff">&#xea2a;</span>
-            <span class="jsElSoundOff icomoonfont float-right pr-4 jsSoundOn">&#xee74;</span>
-            <span class="jsElSoundOn icomoonfont float-right pr-4 jsSoundOFF">&#xee75;</span>
-        </div>
-        <div id="gameImage3" class="pt-5">
-        </div>
-    </div>
 
-    <div class="topicFont jsGameDiv container top-element-margin ">
-        <div id="myShowPractice container top-element-margin ">
-            <div class="reviewText leftText topicFont userFontSize practiceShowReferenceShow">
-
+    <div class="container jsGameDiv">
+        <div class="ml-account-page ml-games-page">
+            <div class="ml-game-top">
+                <button type="button" class="ml-game-sound jsElSoundOff"><span
+                        class="sr-only HTMLTurnSoundOff"></span></button>
+                <button type="button" class="ml-game-sound ml-game-sound-off jsElSoundOn"><span
+                        class="sr-only HTMLTurnSoundOn"></span></button>
+                <div id="gameImage3"></div>
             </div>
-            <div class="reviewText leftText topicFont userFontSize " id="practiceShowText">
-
+            <div id="myShowPractice" class="ml-game-verse userFontSize">
+                <div class="ml-game-reference practiceShowReferenceShow"></div>
+                <div id="practiceShowText"></div>
+                <div class="ml-game-reference practiceShowReferenceShow"></div>
             </div>
-            <div class="reviewText leftText topicFont userFontSize practiceShowReferenceShow">
-
-            </div>
-
-        </div>
-        <div class=" container align-content-center">
-            <div class="row">
-                <div id="showId" class=" col-3 userFontSize ui-btn-medium  ui-btn-border userFontSize HTMLShow">
-                </div>
-                <div id="hideId" class="col-3 userFontSize ui-btn-medium  ui-btn-border userFontSize HTMLHide">
-                </div>
-                <div id="hideIdAll" class="col-3 userFontSize ui-btn-medium  ui-btn-border userFontSize HTMLHideAll">
-                </div>
+            <div class="ml-ref-actions ml-game-actions">
+                <button type="button" id="showId"
+                        class="ml-ref-btn ml-ref-btn-filled userFontSize HTMLShow"></button>
+                <button type="button" id="hideId" class="ml-ref-btn userFontSize HTMLHide"></button>
+                <button type="button" id="hideIdAll" class="ml-ref-btn userFontSize HTMLHideAll"></button>
             </div>
         </div>
         <span class="Template-Normal-Footer"></span>
@@ -3916,105 +3885,77 @@
 
 <!-- Game 2-->
 
-<section id="fillInBlanks" data-role="page" class="userFontSize ui-page-theme-b">
+<section id="fillInBlanks" data-role="page" class="ui-page-theme-b">
     <div id="fillInBlanks-header"></div>
 
-    <div class=" userFontSize jsGameDiv container game-margin ">
-        <div id="sound2">
-            <span class="jsElSoundOff icomoonfont float-right pr-4 jsSoundOn">&#xea27;</span>
-            <span class="jsElSoundOn icomoonfont float-right pr-4 jsSoundOff">&#xea2a;</span>
-            <span class="jsElSoundOff icomoonfont float-right pr-4 jsSoundOn">&#xee74;</span>
-            <span class="jsElSoundOn icomoonfont float-right pr-4 jsSoundOFF">&#xee75;</span>
-        </div>
-        <div>
-            <div id="gameImage1" class="pt-5">
+    <div class="container jsGameDiv">
+        <div class="ml-account-page ml-games-page">
+            <div class="ml-game-top">
+                <button type="button" class="ml-game-sound jsElSoundOff"><span
+                        class="sr-only HTMLTurnSoundOff"></span></button>
+                <button type="button" class="ml-game-sound ml-game-sound-off jsElSoundOn"><span
+                        class="sr-only HTMLTurnSoundOn"></span></button>
+                <div id="gameImage1"></div>
             </div>
-        </div>
-        <div id="myShowBlanksId">
-            <div class="HTMLblankText mediumFont-fixed game-instruction"></div>
-            <div class="reviewText leftText userFontSize practiceShowBlanksReference">
-
-            </div>
-            <div class="reviewText leftText userFontSize" id="practiceShowBlanks">
-
-            </div>
-            <div class="reviewText leftText userFontSize practiceShowBlanksReference">
-
-            </div>
-            <div class="text-center">
-                <div id="blankSelectWords" class="container align-content-center userFontSize">
-
-
+            <div id="myShowBlanksId">
+                <p class="ml-game-help userFontSize"><span class="HTMLblankText"></span></p>
+                <div class="ml-game-verse userFontSize">
+                    <div class="ml-game-reference practiceShowBlanksReference"></div>
+                    <div id="practiceShowBlanks"></div>
+                    <div class="ml-game-reference practiceShowBlanksReference"></div>
                 </div>
+                <div id="blankSelectWords" class="ml-game-words"></div>
+                <span class="Template-Normal-Footer"></span>
             </div>
-            <span class="Template-Normal-Footer"></span>
         </div>
     </div>
-
 </section>
 
 
-<section id="games" data-role="page" class="userFontSize ui-page-theme-b">
+<section id="games" data-role="page" class="ui-page-theme-b">
     <div id="games-header"></div>
-    <div class="game-margin">
-        <div id="sound3">
-            <span class="jsElSoundOff icomoonfont float-right pr-4 jsSoundOn">&#xea27;</span>
-            <span class="jsElSoundOn icomoonfont float-right pr-4 jsSoundOff">&#xea2a;</span>
-            <span class="jsElSoundOff icomoonfont float-right pr-4 jsSoundOn">&#xee74;</span>
-            <span class="jsElSoundOn icomoonfont float-right pr-4 jsSoundOFF">&#xee75;</span>
-        </div>
-        <div id="gameImage2" class="pt-5">
-        </div>
-    </div>
-    <div class="userFontSize jsGameDiv container top-element-margin ">
 
-        <div id="blanks">
-            <p class="game-instruction userFontSize" id="gameInstructions"></p>
-            <div class="reviewText topicFont leftText userFontSize jsGamesReference">
-
+    <div class="container jsGameDiv">
+        <div class="ml-account-page ml-games-page">
+            <div class="ml-game-top">
+                <button type="button" class="ml-game-sound jsElSoundOff"><span
+                        class="sr-only HTMLTurnSoundOff"></span></button>
+                <button type="button" class="ml-game-sound ml-game-sound-off jsElSoundOn"><span
+                        class="sr-only HTMLTurnSoundOn"></span></button>
+                <div id="gameImage2"></div>
             </div>
-            <div class="reviewText topicFont leftText userFontSize" id="gameBlanks">
-
+            <div id="blanks">
+                <p class="ml-game-help userFontSize"><span id="gameInstructions"></span></p>
+                <div class="ml-game-verse userFontSize">
+                    <div class="ml-game-reference jsGamesReference"></div>
+                    <div id="gameBlanks"></div>
+                    <div class="ml-game-reference jsGamesReference"></div>
+                </div>
+                <div id="gameButtons" class="ml-game-words"></div>
             </div>
-            <div class="reviewText topicFont leftText userFontSize jsGamesReference">
-
-            </div>
-            <script id="word-buttons-template" type="text/x-handlebars-template">
-                {{#words}}
-                    <div id="{{buttonIdText}}"
-                         class=" gameButtons float-left w-25 mr-4 my-2 ui-btn-small  ui-btn-border dummy"
-                         onclick="checkAndFillBlank('{{buttonIdText}}')">
-                        <span style="{{gameButtonStyle}}" class="black">{{this.word}}</span>
-
-                    </div>
-                {{/words}}
-
-            </script>
-            <script id="word-blanks-template" type="text/x-handlebars-template">
-                {{#words}}
-                    <span class='showBlanks' data-word="{{this}}"> {{blanks}}</span>
-                {{/words}}
-
-            </script>
-
-            <div id="gameButtons" class="game-buttons"></div>
-
         </div>
     </div>
-
 </section>
 
+<script id="word-buttons-template" type="text/x-handlebars-template">
+    {{#words}}
+        <button type="button" class="ml-game-word userFontSize" onclick="checkAndFillBlank()">{{this}}</button>
+    {{/words}}
+</script>
+
+<script id="word-blanks-template" type="text/x-handlebars-template">
+    {{#words}}
+        <span class='showBlanks' data-word="{{this}}"> {{blanks}}</span>
+    {{/words}}
+</script>
 
 <script id="show-game-results-template" type="text/x-handlebars-template">
-    <div data-theme="c">
+    <div class="ml-ref-group">
         {{#gameResults}}
-            <p class="userFontSize">
-			<span class=" HTML{{this.gameName}}List">
-			</span>:
-                <span>
-				{{formatGameTime}}, {{formatGameDate}}
-			</span>
-            </p>
+            <div class="ml-ref-field ml-game-time userFontSize">
+                <span class="ml-game-time-name HTML{{this.gameName}}List"></span>
+                <span>{{formatGameTime}}, {{formatGameDate}}</span>
+            </div>
         {{/gameResults}}
     </div>
 </script>
