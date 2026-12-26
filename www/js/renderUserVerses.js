@@ -8,7 +8,7 @@ function retrieveUserImages() {
     getUserImages()  ;
     renderEditUserVerses();
     mlLoading('hide');
-    mlShowPage('editUserNewVerse');
+    showCustomCards();
     app.loadUserImages = false;
 }
 async function setupEditPage() {
@@ -17,8 +17,13 @@ async function setupEditPage() {
         memlokServer.getImages(retrieveUserImages);
     } else {
         mlLoading('hide');
-        mlShowPage('editUserNewVerse');
+        showCustomCards();
     }
+}
+
+function showCustomCards() {
+    mlShowPage('editUserNewVerse');
+    $('#customCardsScroll').scrollTop(0); // the list keeps its place only for the Back button
 }
 
 function setupGiftCardPage() {
@@ -154,6 +159,12 @@ function sortVerseList(verseList) {
 
 function filterByBook (book) {
 	renderEditUserVerses(book);
+	$('#customCardsScroll').scrollTop(0);
+}
+
+function sortCustomCards(newestFirst) {
+	app.customCardSort = newestFirst;
+	filterByBook($('#customCardBook').val());
 }
 
 async function renderEditUserVerses(book) {
@@ -166,7 +177,10 @@ async function renderEditUserVerses(book) {
 	}
 	var source = $("#edit-user-verses-template").html(),
 		template = Handlebars.compile(source),
-		content = '<div class="pt-3 userFontSize text-center">' + property.noNewVerses + '<div>';
+		scrollPos = $('#customCardsScroll').scrollTop(),
+		newTestament = mlConstants.booksOfBible.indexOf('Matthew'),
+		content = '<p class="ml-search-message userFontSize">' +
+			(book === '' ? property.noNewVerses : property.noNewVersesInBook.replace('{book}', book)) + '</p>';
 	var data = {
 		verses: []
 	};
@@ -203,8 +217,11 @@ async function renderEditUserVerses(book) {
 		verse.btnSize = app.btnTextSize.toString();
 	});
 	data.verses = verseList;
-	data.books = _.cloneDeep(mlConstants.booksOfBible);
-	data.books.unshift('All');
+	data.allBooks = property.allBooks;
+	data.testaments = [
+		{name: property.oldTestament, books: mlConstants.booksOfBible.slice(0, newTestament)},
+		{name: property.newTestament, books: mlConstants.booksOfBible.slice(newTestament)}
+	];
 	setCardDisplayState(data);
 
 
@@ -232,9 +249,9 @@ async function renderEditUserVerses(book) {
 	source = $("#bible-book-filter-template").html();
 	template = Handlebars.compile(source);
 
-	$('#template-bible-book-filter').empty();
-
-	$('#template-bible-book-filter').html(template(data));
+	$('#customCardBook').html(template(data)).val(book || 'All');
+	$('#customCardBookText').text(book || property.allBooks);
+	chooseSegment(app.customCardSort === false ? '#customSortBook' : '#customSortNewest');
 
 	localizeHTMLReplace(newVerseProperties);
 
@@ -260,6 +277,7 @@ async function renderEditUserVerses(book) {
 	if (app.iOSLandscape === true) {
 		setAppHeight($('#template-edit-user-verses'));
 	}
+	$('#customCardsScroll').scrollTop(scrollPos);
 	hideFeaturesForAndroid();
 }
 
@@ -297,7 +315,7 @@ function renderGiftCards() {
 	if (data.verses.length > 0) {
 		$('#template-edit-user-verses').html(template(data));
 	} else {
-		$('#template-edit-user-verses').html(property.noGiftCards);
+		$('#template-edit-user-verses').html('<p class="ml-search-message userFontSize">' + property.noGiftCards + '</p>');
 	}
 
 	localizeHTMLReplace(newVerseProperties);

@@ -563,7 +563,6 @@ function iphone15fix() {
         $('.header-sticky-two').css('padding-top', '60px');
         $('.sticky-top').css('margin-top', '15px');
         $('.game-margin').css('margin-top', '12rem');
-        $('.custom-cards-page').css('margin-top', '120');
         $('.carousel-top-margin').css('margin-top', '60');
         $('.sidenav').css('top', '4rem');
         $('.add-edit-user').css('padding-top', '2rem');
@@ -574,7 +573,6 @@ function iphone15fix() {
         $('.ml-nav-header-b6').css('padding-top', '50px');
         $('.add-new-verse-reference').css('margin-top', '100px');
         $('.game-margin').css('top-margin', '8rem');
-        $('.custom-cards-page').css('margin-top', '120');
         $('.waiting-verses-list').css('margin-top', '140px');
         $('.finished-review-margin').css('margin-top', '8rem');
 
@@ -607,7 +605,6 @@ function iPadFix() {
         $('.formLabelEmail').css('font-size', '2rem');
         $('.formTitleEmail').css('font-size', '2rem');
         $('input').css('font-size', '2rem');
-        $('.custom-cards-page').css('margin-top', '140px');
         $('.waiting-verses-list').css('margin-top', '80px');
         $('.add-edit-user').css('padding-top', '2rem');
         if (screen.orientation.type.search('portrait') >= 0) {
@@ -633,7 +630,6 @@ function iphone10fix() {
         $('.ml-nav-header-b6').css('height', '125px');
         $('.sticky-top').css('margin-top', '15px');
         $('.waiting-verses-list').css('margin-top', '140px');
-        $('.custom-cards-page').css('margin-top', '140px');
         $('.add-new-verse-reference').css('margin-top', '140px');
         $('.add-new-verse-text').css('margin-top', '140px');
         $('.carousel-top-margin').css('margin-top', '45px');

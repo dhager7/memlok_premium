@@ -3991,11 +3991,6 @@ body.modal-open div.modal-backdrop {
     padding-top: .1rem;
 }
 
-.custom-cards-page {
-    margin-top: 70px;
-    padding-top: .1rem;
-}
-
 /* Clears the fixed header on every device; !important overrides the smaller per-model
    value set in iosDeviceFixes(). */
 .add-edit-user {
@@ -4681,7 +4676,8 @@ html.ml-android .ml-topic-row > :checked ~ .ml-topic-mark {
 #topics.ui-page-active,
 #books.ui-page-active,
 #wordSelect.ui-page-active,
-#topicVerses.ui-page-active {
+#topicVerses.ui-page-active,
+#editUserNewVerse.ui-page-active {
     position: fixed;
     top: env(safe-area-inset-top);
     right: env(safe-area-inset-right);
@@ -4746,7 +4742,8 @@ html.ml-android .ml-topic-row > :checked ~ .ml-topic-mark {
 html.ml-android #topics.ui-page-active,
 html.ml-android #books.ui-page-active,
 html.ml-android #wordSelect.ui-page-active,
-html.ml-android #topicVerses.ui-page-active {
+html.ml-android #topicVerses.ui-page-active,
+html.ml-android #editUserNewVerse.ui-page-active {
     top: 0;
 }
 html.ml-android .ml-browse-page {
@@ -5876,7 +5873,8 @@ html.ml-android .ml-deck-often:active {
     line-height: 44px;
     text-align: center;
 }
-.ml-verse-list [id$="verseAssist3"] {
+.ml-verse-list [id$="verseAssist3"],
+.ml-verse-list [id$="verseAssist4"] {
     margin: 0 !important;
     padding: 12px 16px 0;
     color: #6c6c70;
@@ -5958,7 +5956,8 @@ html.ml-android .ml-verse-list .verseBox {
     padding-left: 0;
     padding-right: 0;
 }
-html.ml-android .ml-verse-list [id$="verseAssist3"] {
+html.ml-android .ml-verse-list [id$="verseAssist3"],
+html.ml-android .ml-verse-list [id$="verseAssist4"] {
     padding-left: 0;
     padding-right: 0;
     color: #44474e;
@@ -5986,4 +5985,79 @@ html.ml-android .ml-verse-list .verse-status-icon {
 html.ml-android .ml-verse-list hr {
     margin-right: 0;
     border-color: #c4c6d0;
+}
+
+/* Custom Cards page. Uses the Select Verse(s), Word Search and verse list styles above.
+   The book filter and sort buttons stay in view, and the cards scroll under them. */
+#editUserNewVerse .ml-nav-header-b6 {
+    position: static;
+    padding: 5px 15px !important; /* the page already sits inside the safe areas */
+}
+.ml-custom-form > .ml-ref-field {
+    border-radius: 12px;
+    background-color: #f2f2f7;
+}
+.ml-custom-sort {
+    display: flex;
+    align-items: center;
+    margin-top: 12px;
+    padding-left: 16px;
+}
+.ml-custom-sort > .ml-segments {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+.ml-custom-sort .ml-segment {
+    flex: 1 1 auto;
+}
+.ml-verse-list .ml-verse-detail {
+    margin-bottom: 8px;
+    color: #6c6c70;
+    line-height: 1.4;
+}
+/* A wide picture still leaves room for the verse */
+#editUserNewVerse .selectImageChoose {
+    max-width: 50%;
+    object-fit: contain;
+}
+/* The hint button sits beside the topic, and the hint opens under it */
+#editUserNewVerse .explainText:has(.icon-question-circle) {
+    margin: -10px -12px -10px 0 !important;
+}
+#editUserNewVerse [id$="verseAssist4"] {
+    padding: 0 0 8px;
+}
+.ml-verse-list .verse-icon-btn.deleteThisVerse {
+    color: #c62828 !important;
+}
+
+html.ml-android .ml-custom-form > .ml-ref-field {
+    margin-top: 8px;
+    border-radius: 4px;
+    background-color: transparent;
+}
+html.ml-android .ml-custom-sort {
+    padding-left: 0;
+}
+html.ml-android .ml-custom-sort > .ml-deck-sort-label,
+html.ml-android .ml-verse-list .ml-verse-detail {
+    color: #44474e;
+}
+
+@media (max-width: 340px) {
+    .ml-custom-sort > .ml-deck-sort-label {
+        display: none;
+    }
+}
+/* A phone on its side: one row leaves more room for the cards */
+@media (orientation: landscape) and (max-height: 500px) {
+    .ml-custom-form {
+        display: flex;
+        align-items: center;
+    }
+    .ml-custom-form > .ml-ref-field,
+    .ml-custom-form > .ml-custom-sort {
+        flex: 1 1 0;
+        margin-top: 0;
+    }
 }
