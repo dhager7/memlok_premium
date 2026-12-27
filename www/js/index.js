@@ -1855,7 +1855,7 @@ function userLoginSubmit() {
         });
 }
 
-function jsHistoryBackConfig(page) {
+function saveBibleVersion() {
     var inVersion = app.newUserVersion;
     if (inVersion === 'KJV') {
         inVersion = 'KJ';
@@ -1866,8 +1866,12 @@ function jsHistoryBackConfig(page) {
         memlokServer.createLicense('evaluation', userHasLicenseCB);
     }
     memlokServer.syncToServer(app.userPreferences, syncFromServerHomeCB);
+    showBibleVersion();
+}
+
+function jsHistoryBackConfig() {
+    saveBibleVersion();
     mlShowPage(browserHistoryBack());
-    showBibleVersion(app.newVersion);
 }
 
 function addVerseEventHandlers(organization) {

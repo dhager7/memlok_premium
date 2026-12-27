@@ -32,8 +32,59 @@ function toggleRotationOnOff() {
 
 }
 
-function showBibleVersion(version) {
-    $('#bibleVersionConfig').text(mlConstants.bgversions[version]);
+function licenseExpired(license) {
+    return license.expired === true || license.expired === 'true';
+}
+
+function currentBibleVersion() {
+    var bibleVersion = parseInt(app.userPreferences.version);
+    if (app.intro !== false || !licensed() || licenseExpired(app.license)) {
+        return 1;
+    }
+    if (!(bibleVersion > 0 && bibleVersion < mlConstants.versions.length)) {
+        return 1;
+    }
+    return bibleVersion;
+}
+
+function showBibleVersion() {
+    var version = currentBibleVersion();
+    var canChoose = licensed() && !licenseExpired(app.license);
+    var options = _.map(mlConstants.bgversions.slice(1), function (name, index) {
+        return '<option value="' + (index + 1) + '">' + name + '</option>';
+    }).join('');
+    showPrefSelect('bibleVersion', options, version);
+    $('#bibleVersionText').text(mlConstants.bgversions[version]);
+    $('#bibleVersionSelect').toggle(canChoose);
+    $('#bibleVersionUpgrade').toggle(!canChoose);
+    $('#bibleVersionArrow').toggleClass('ml-pref-link', !canChoose);
+}
+
+// Checks the license with the server before saving the version.
+function chooseBibleVersion(value) {
+    if (app.online !== true) {
+        showBibleVersion();
+        offlineAlert(property.offline);
+        return;
+    }
+    $('#bibleVersionText').text(mlConstants.bgversions[value]);
+    memlokServer.userHasLicense(function (license) {
+        if (licenseExpired(license)) {
+            showBibleVersion();
+            userHasLicenseConfigCB(license);
+            return;
+        }
+        checkUserLicenseConfig(license);
+        jsSelectVersion(mlConstants.versions[value], '4');
+        saveBibleVersion();
+    }, function (license) {
+        showBibleVersion();
+        if (license === undefined) {  // the server did not answer
+            offlineAlert(property.newVerseOffline);
+        } else {
+            userHasLicenseConfigCB(license);
+        }
+    }, showBibleVersion);
 }
 
 // Fills a list on the Preferences page and shows its value in the row under it.
@@ -48,7 +99,6 @@ function setupGoConfig() {
     var manSaysShow,
         topicReviewShow,
         setValue = 0,
-        bibleVersion = 1,
         prompt,
         rotation,
         picture;
@@ -56,28 +106,10 @@ function setupGoConfig() {
     if (app.os !== 'android') {
         $('#androidNotification').hide();
     }
-    if (app.intro === false && licensed()) {
-
-        bibleVersion = app.userPreferences.version;
-        if (!bibleVersion) {
-            app.userPreferences.version = 1;
-        }
-        if (typeof bibleVersion === 'string') {
-            bibleVersion = parseInt(bibleVersion);
-        }
-        if (bibleVersion <= 0 || bibleVersion >= mlConstants.versions.length) {
-            bibleVersion = 1;
-        }
-
-    } else {
-        bibleVersion = 1;
+    if (!app.userPreferences.version) {
+        app.userPreferences.version = 1;
     }
-
-    if (app.license && (app.license.expired === 'true' || app.license.expired === true)) {
-        bibleVersion = 1;
-    }
-
-    showBibleVersion(bibleVersion);
+    showBibleVersion();
 
     if (app.online === true) {
         setValue = true;

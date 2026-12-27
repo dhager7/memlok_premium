@@ -3978,10 +3978,14 @@
                     <span class="ml-switch" aria-hidden="true"></span>
                 </div>
                 <div class="ml-ref-field userFontSize">
-                    <span id="bibleVersionConfigLabel" class="ml-ref-label HTMLPrefBibleVersion"></span>
-                    <span id="bibleVersionConfig" class="ml-ref-value"></span>
-                    <span class="ml-ref-arrow ml-pref-link" aria-hidden="true"></span>
-                    <button type="button" class="ml-ref-select" aria-labelledby="bibleVersionConfigLabel bibleVersionConfig"
+                    <span id="bibleVersionLabel" class="ml-ref-label HTMLPrefBibleVersion"></span>
+                    <span id="bibleVersionText" class="ml-ref-value" aria-hidden="true"></span>
+                    <span id="bibleVersionArrow" class="ml-ref-arrow" aria-hidden="true"></span>
+                    <select id="bibleVersionSelect" class="ml-ref-select" aria-labelledby="bibleVersionLabel"
+                            onchange="chooseBibleVersion(this.value);"></select>
+                    <!-- Without a current license or trial, a tap opens the upgrade information instead. -->
+                    <button type="button" id="bibleVersionUpgrade" class="ml-ref-select"
+                            aria-labelledby="bibleVersionLabel bibleVersionText"
                             onclick="userHasLicenseForConfig();"></button>
                 </div>
                 <div class="ml-ref-field userFontSize">
