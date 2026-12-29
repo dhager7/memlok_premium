@@ -317,10 +317,11 @@ function scaleToSize(height, width, maxPixels) {
 function getMeta(url) {
     var r = $.Deferred();
 
-    $('<img/>').attr('src', url).load(function () {
+    // jQuery 3 removed .load(fn) as an event shortcut
+    $('<img/>').on('load', function () {
         var s = {w: this.width, h: this.height};
         r.resolve(s);
-    });
+    }).attr('src', url);
     return r;
 }
 
@@ -335,6 +336,10 @@ function getBase64ImageDimensions(base64String, callback) {
 // Example usage:
 
 function prepareImportedImage(imageUri) {
+    // Camera plugin 8 returns a full data URI; older versions returned only the base64
+    if (imageUri.indexOf('data:') !== 0) {
+        imageUri = 'data:image/jpeg;base64,' + imageUri;
+    }
     //   mlLoading('show');
     var imageWidth, imageHeight, imageWidthOrig, imageHeightOrg;
     var scale;

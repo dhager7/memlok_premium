@@ -1731,13 +1731,7 @@ function getImportImage() {
     if (app.desktop === false) {
         navigator.camera.getPicture(function (imageURI) {
             $('#savePicture').removeAttr('disabled');
-            if (app.os === 'android') {
-                prepareImportedImage(imageURI);
-
-            } else {
-                prepareImportedImage('data:image/jpeg;base64,' + imageURI);
-            }
-
+            prepareImportedImage(imageURI);
         }, function (error) {
             alert(error);
             mlConsoleLog('camera failure');
@@ -3847,7 +3841,7 @@ app = {
             //           alert('get picture');
             navigator.camera.getPicture(function (imageURI) {
                 $('#savePicture').removeAttr('disabled');
-                prepareImportedImage('data:image/jpeg;base64,' + imageURI);
+                prepareImportedImage(imageURI);
             }, function (error) {
                 alert(error);
                 mlConsoleLog('camera failure');
