@@ -314,17 +314,6 @@ function scaleToSize(height, width, maxPixels) {
     return {width: width2, height: height2};
 }
 
-function getMeta(url) {
-    var r = $.Deferred();
-
-    // jQuery 3 removed .load(fn) as an event shortcut
-    $('<img/>').on('load', function () {
-        var s = {w: this.width, h: this.height};
-        r.resolve(s);
-    }).attr('src', url);
-    return r;
-}
-
 function getBase64ImageDimensions(base64String, callback) {
     let img = new Image();
     img.onload = function () {
@@ -340,54 +329,33 @@ function prepareImportedImage(imageUri) {
     if (imageUri.indexOf('data:') !== 0) {
         imageUri = 'data:image/jpeg;base64,' + imageUri;
     }
-    //   mlLoading('show');
-    var imageWidth, imageHeight, imageWidthOrig, imageHeightOrg;
-    var scale;
-    var imageSrc = '<img id="importedImage" class="d-none" src="' + imageUri + '"/>';
-    getMeta(imageUri).done(function (dimensions) {
-//		alert(dimensions.w + ' ' + dimensions.h);
-        $('#newImageContent').html(imageSrc);
-        var imgElement = document.getElementById('importedImage');
-        if (app.os === 'iosa') {
-            imageWidth = dimensions.h;
-            imageHeight = dimensions.w;
-        } else {
-            imageWidth = dimensions.w;
-            imageHeight = dimensions.h;
-        }
+    $('#savePicture').attr('disabled', 'disabled');
+    $(new Image()).attr({id: 'importedImage', alt: ''}).css({maxWidth: '100%', maxHeight: '50vh'}).on('load', function () {
+        $('#canvasContainer').empty().append(this);
+        $('#savePicture').removeAttr('disabled');
+    }).on('error', function () {
+        $('#canvasContainer').empty();
+        alert('This picture could not be opened.');
+    }).attr('src', imageUri);
+}
 
-        imageWidthOrig = imageWidth;
-        imageHeightOrg = imageHeight;
-
-        scale = scaleToSize(imageHeight, imageWidth, mlConstants.maxImageSizeTransform);
-        imageWidth = 300;
-        imageHeight = 200;
-
-
-        $('#canvasContainer').html('<canvas id="myCanvas" width="' + imageWidth + '" height="' + imageHeight + '" ></canvas>');
-        var canvas = new fabric.Canvas('myCanvas');
-        var imgInstance = new fabric.Image(imgElement, {
-            fill: '#FFFFFF',
-        });
-        canvas.add(imgInstance);
-
-        imgInstance.filters.push(new fabric.Image.filters.Resize({
-            scaleY: imageWidth / imageWidthOrig,
-            scaleX: imageHeight / imageHeightOrg
-        }));
-        imgInstance.applyFilters();
-
-
-        canvas.add(imgInstance);
-
-        canvas.deactivateAll();
-        canvas.renderAll();
-        canvas.forEachObject(function (object) {
-            object.selectable = false;
-        });
-        //    mlLoading('hide');
-    });
-
+// The whole picture as a JPEG data URI no longer than maxLength
+function shrinkImage(img, maxLength) {
+    var canvas = document.createElement('canvas');
+    var context = canvas.getContext('2d');
+    var maxPixels = 800 * 1000;
+    var size, dataURL;
+    do {
+        size = scaleToSize(img.naturalHeight, img.naturalWidth, maxPixels);
+        canvas.width = size.width;
+        canvas.height = size.height;
+        context.fillStyle = '#FFFFFF'; // JPEG has no transparency
+        context.fillRect(0, 0, canvas.width, canvas.height);
+        context.drawImage(img, 0, 0, canvas.width, canvas.height);
+        dataURL = canvas.toDataURL('image/jpeg', 0.8);
+        maxPixels = maxPixels / 2;
+    } while (dataURL.length > maxLength && maxPixels > 10000);
+    return dataURL;
 }
 
 function processCardPicture() {

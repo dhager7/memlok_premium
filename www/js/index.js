@@ -1094,12 +1094,9 @@ function setupTopicPage() {
 }
 
 function saveImage() {
-    var canvas, dataURL;
-    dataURL = $('#importedImage').attr('src');
+    var dataURL = $('#importedImage').attr('src');
     if (dataURL.length > mlConstants.maxImageSize) {
-        canvas = document.getElementById("myCanvas");
-
-        dataURL = canvas.toDataURL("image/png");
+        dataURL = shrinkImage(document.getElementById('importedImage'), mlConstants.maxImageSize);
     }
     dataURL = dataURL.substring(dataURL.indexOf(',') + 1);
     memlokServer.writeImage(dataURL, 0, importImageFinish);
