@@ -2576,6 +2576,9 @@ var memlokServer = {
         setupUserProfile(returnObj);
         app.currentReviewDate = ''
         app.showSeldom = false;
+        if (rotationIsOff()) {
+            setReviewCardPos(0); // the saved position belongs to the previous login
+        }
         setupReviewFlow(setupVerseListForReview());
         firstVerse();
         //	mlShowPage('main');

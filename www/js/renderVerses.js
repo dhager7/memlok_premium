@@ -479,7 +479,7 @@ function slideForward() {
         renderReviewMsg();
         renderReviewCongrats();
         setReviewCardPos(0);
-        if (app.online === false) {
+        if (app.online === false && !rotationIsOff()) {
             setReviewCardPos(1);
         }
         setupAppReview();
@@ -593,15 +593,18 @@ function getSeldomVerses () {
 
 function firstVerse() {
     let reviewCardPos = getReviewCardPos();
-    mldisplay.reviewVerseFlowPos = reviewCardPos * 2;
-    if (mldisplay.reviewVerseFlowPos > mldisplay.reviewVerseFlow.length) {
-        mldisplay.reviewVerseFlowPos = 0;
+    // the saved position can be past the end when today's list is shorter
+    if (!(reviewCardPos >= 0 && reviewCardPos < mldisplay.reviewVerseFlowVerses.length)) {
+        reviewCardPos = 0;
     }
+    mldisplay.reviewVerseFlowPos = reviewCardPos * 2;
     mldisplay.reviewVerseFlowPos = mldisplay.reviewVerseFlowPos - 2;
 
     app.verse = getVerseById(mldisplay.reviewVerseFlowVerses[reviewCardPos]);
-    app.verse.scriptureOrig = _.clone(app.verse.scripture);
-    app.verse.scriptureBlank = blankWords (app.verse.scripture);
+    if (app.verse) { // slideForward skips a card that is not on this device
+        app.verse.scriptureOrig = _.clone(app.verse.scripture);
+        app.verse.scriptureBlank = blankWords (app.verse.scripture);
+    }
 
     slideForward();
     showNote(function (note){

@@ -102,12 +102,16 @@ function createTodayRotations() {
                         resetCardDisplay();
                         addReviewDate();
                         app.createdNewUser = false;
-                        if (app.userPreferences.setPos && (app.userPreferences.setPos === true || app.userPreferences.setPos === 'true')) {
-                            setReviewCardPos(app.reviewPos)
-                        }
-                        if (("setPos" in app.userPreferences) === false) {
-                            app.userPreferences.setPos = true;
-                            setReviewCardPos(0)
+                        // with rotation off, firstVerse resumes at the position saved on the device,
+                        // also after a restart or on a new day
+                        if (!rotationIsOff()) {
+                            if (app.userPreferences.setPos && (app.userPreferences.setPos === true || app.userPreferences.setPos === 'true')) {
+                                setReviewCardPos(app.reviewPos)
+                            }
+                            if (("setPos" in app.userPreferences) === false) {
+                                app.userPreferences.setPos = true;
+                                setReviewCardPos(0)
+                            }
                         }
                         firstVerse();
                         mlShowPage('review');
@@ -297,6 +301,12 @@ function getTranslationDisplayName(myThis) {
 
 function mlTruthy(value) {
     return (value && (value === true || value === 'true'));
+}
+
+// true when the user turned "Rotate Cards" off; the server can return the preference as a string
+function rotationIsOff() {
+    var rotation = app.userPreferences.rotation;
+    return rotation !== undefined && !mlTruthy(rotation);
 }
 
 function scaleToSize(height, width, maxPixels) {
@@ -755,7 +765,7 @@ function resetProfile(writeProfile) {
 function fixUserProfile() {
 
     app.userPreferences.manSaysShow = app.userPreferences.manSaysShow || true;
-    if (!app.userPreferences.rotation) {
+    if (!app.userPreferences.rotation && app.userPreferences.rotation !== false) { // keep it off if the user turned it off
         app.userPreferences.rotation = true;
     } else if (app.userPreferences.rotation === 'true') {
         app.userPreferences.rotation = true;
@@ -906,7 +916,7 @@ function getReviewVerses(prefs) {
                 if (mldisplay.reviewVerseFlow.length > 0) {
                     app.verse = getVerseById(mldisplay.reviewVerseFlow[0].id);
                     setupVersePagesExt(app.verse, true);
-                    if (app.userPreferences.rotation && (app.userPreferences.rotation === true || app.userPreferences.setPos === 'true')) {
+                    if (!rotationIsOff() && app.userPreferences.rotation && (app.userPreferences.rotation === true || app.userPreferences.setPos === 'true')) {
                         setReviewCardPos(0)
                     }
                     if (("rotation" in app.userPreferences) === false) {
