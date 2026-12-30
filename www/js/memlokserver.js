@@ -3071,6 +3071,7 @@ var memlokServer = {
             data.reference = generateReference(verse);
             data.mansays = verse.man_says;
             data.topic = verse.topic;
+            data.threeDimage = true;
             let secondImageVerse = _.find(verseImages, {'id': verse.id})
             if (secondImageVerse) {
                 data.imagepath = secondImageVerse.secondImage + '.webp';
@@ -3079,7 +3080,7 @@ var memlokServer = {
             }
             data.startColor = startColor;
             data.id = verse.id;
-            var url = this.imageServerPort + '/composeshare';
+            var url = this.serverPort + '/composeshare';
             $.ajax({
                 timeout: app.timeout,
                 url: url,
