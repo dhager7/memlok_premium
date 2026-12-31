@@ -260,6 +260,31 @@ function confirmDeleteSecondImage() {
     });
 }
 
+// Cancel on the card pages, which Create Card and Edit Card share
+function confirmCancelCard(leave) {
+    BootstrapDialog.show({
+        title: app.creatingCard ? 'CANCEL CARD' : 'CANCEL EDIT',
+        message: app.creatingCard ? property.cancelNewCard : property.cancelEditCard,
+        draggable: true,
+        closable: false,
+        buttons: [{
+            label: 'LEAVE',
+            cssClass: 'ui-btn-dialog-small btn-outline-memlok aleft',
+            action: function (dialogItself) {
+                dialogItself.close();
+                leave();
+            }
+        },
+            {
+                label: 'STAY',
+                cssClass: 'ui-btn-dialog-small btn-outline-memlok aleft',
+                action: function (dialogItself) {
+                    dialogItself.close();
+                }
+            }]
+    });
+}
+
 // Marks one button of a two-button switch (.ml-segments) as the chosen one
 function chooseSegment(selector) {
     $(selector).addClass('ml-segment-on').attr('aria-pressed', 'true')
@@ -1959,6 +1984,7 @@ function showWelcome() {
 }
 
 function setCreateCardHeader() {
+    app.creatingCard = true;
 
     let data = {};
     data.title = "CREATE CARD";
@@ -2002,6 +2028,7 @@ function setCreateCardHeader() {
 }
 
 function setEditCardHeader() {
+    app.creatingCard = false;
     var data = {};
     data.title = "EDIT CARD";
     data.backFunc = 'setReferenceValues(app.newVerse);';
@@ -2277,6 +2304,7 @@ app = {
     editFromReview: false,  // Custom Cards was opened from the review page
     sortBibleVerse: false,
     uiReferenceModified: false,
+    creatingCard: false, // the card pages are open for Create Card, not Edit Card
     editVerse: {},
     coreEdit: false,
     appleRestore: false,
@@ -3655,14 +3683,18 @@ app = {
 
         $('.jsCancelNewcard').unbind().bind('click', function () {
             event.stopPropagation();
-            app.startPointCardCreate = app.startPointCardCreate || "welcome-user"
-            getStartCard();
-            mlShowPage(app.startPointCardCreate);
+            confirmCancelCard(function () {
+                app.startPointCardCreate = app.startPointCardCreate || "welcome-user"
+                getStartCard();
+                mlShowPage(app.startPointCardCreate);
+            });
         });
 
         $('.jsCancelNewcardBegin').unbind().bind('click', function () {
             event.stopPropagation();
-            mlShowPage(browserHistoryBack());
+            confirmCancelCard(function () {
+                mlShowPage(browserHistoryBack());
+            });
         });
 
         $('.jsTopics').unbind().bind('click', function () {

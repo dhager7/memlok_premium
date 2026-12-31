@@ -71,6 +71,8 @@ var property = {
 	messageClose: 'Close',
 	imageSaved: 'The image is imported. To view it open Imported Images. It will be the first image.',
 	deleteSecondImage: 'Are you sure you want to delete the second image from this card?',
+	cancelNewCard: 'Do you want to leave without saving this card? What you have entered will be lost.',
+	cancelEditCard: 'Do you want to leave without saving this card? Your changes will be lost.',
 	saveGeneratedImage: 'Do you want to save this image and use it for your card?',
 	verseSaved: 'The verse is saved. You can find it in the menu under "Custom Cards" to select it for review, editing, adding to waiting list, deletion.',
 	imageToLarge: 'The image must be 500kb or less',
