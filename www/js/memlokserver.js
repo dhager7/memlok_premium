@@ -460,8 +460,19 @@ function showGenerateImageWorking(working) {
     $('#generateImageBtn').prop('disabled', working);
 }
 
+// Explains user:, memlok: and scene:. Coming back returns to the same place on the image page.
+function showImagePrefixHelp() {
+    var top = window.pageYOffset;
+    $('#addNewVerseImage').one('pageshow', function () {
+        window.scrollTo(0, top);
+    });
+    mlShowPage('imagePrefixHelp');
+}
+
 function generateImage(){
     let versePrompt = $("#versePrompt").val().trim();
+    // memlok:, scene: or user: goes in front of the prompt
+    versePrompt = $('#imagePrefix .ml-segment-on').attr('data-prefix') + ' ' + versePrompt;
     let reference = generateReference(app.editVerse);
     if (app.online === true) {
         showGenerateImageWorking(true);
@@ -575,7 +586,7 @@ var memlokServer = {
             mlLoading('show');
             $.ajax({
                 timeout: app.timeout,
-                url: this.serverPort + "/generate/image/" + reference+ '/' + prompt,
+                url: this.serverPort + "/generate/image/" + reference+ '/' + encodeURIComponent(prompt), // keeps the line breaks
                 dataType: "JSON",
                 type: 'GET',
                 cache: false,

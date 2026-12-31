@@ -489,6 +489,17 @@
                                           placeholder="Enter first 5 to 10 words of the verse..."></textarea>
                             </div>
                         </div>
+                        <p id="imagePrefixLabel" class="userFontSize ml-image-prefix-label HTMLImagePrefixField"></p>
+                        <div id="imagePrefix" class="ml-segments" role="group" aria-labelledby="imagePrefixLabel">
+                            <button type="button" class="ml-segment ml-segment-on userFontSize" data-prefix="memlok:"
+                                    aria-pressed="true" onclick="chooseSegment(this)">memlok:</button>
+                            <button type="button" class="ml-segment userFontSize" data-prefix="scene:"
+                                    aria-pressed="false" onclick="chooseSegment(this)">scene:</button>
+                            <button type="button" class="ml-segment userFontSize" data-prefix="user:"
+                                    aria-pressed="false" onclick="chooseSegment(this)">user:</button>
+                        </div>
+                        <button type="button" class="ml-image-link userFontSize HTMLImagePrefixHelpLink"
+                                onclick="showImagePrefixHelp()"></button>
                         <button type="button" id="generateImageBtn" class="ml-ref-btn ml-image-btn userFontSize"
                                 onclick="generateImage()">Generate Image
                         </button>
@@ -615,6 +626,24 @@
             </button>
         </div>
     </footer>
+</section>
+
+<section id="imagePrefixHelp" data-role="page" class="ui-page-theme-b">
+    <div id="imagePrefixHelpHeader"></div>
+
+    <div class="container column-center">
+        <div class="ml-image-page">
+            <h2 class="h2 text-center HTMLImagePrefixHelpTitle"></h2>
+            <dl class="ml-prefix-help">
+                <dt class="userFontSize">memlok:</dt>
+                <dd class="userFontSize HTMLImagePrefixHelpMemlok"></dd>
+                <dt class="userFontSize">scene:</dt>
+                <dd class="userFontSize HTMLImagePrefixHelpScene"></dd>
+                <dt class="userFontSize">user:</dt>
+                <dd class="userFontSize HTMLImagePrefixHelpUser"></dd>
+            </dl>
+        </div>
+    </div>
 </section>
 
 <section id="editUserNewVerse" data-role="page" class="ui-page-theme-b">

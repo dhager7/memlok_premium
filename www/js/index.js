@@ -2127,6 +2127,13 @@ function setCardHeader() {
     renderNavHeader(data);
 
     data = {};
+    data.title = 'GENERATE IMAGE';
+    data.back = 'back';
+    data.template = '#nav-header-simple-template';
+    data.location = '#imagePrefixHelpHeader';
+    renderNavHeader(data);
+
+    data = {};
     data.title = "SEND PASSWORD";
     data.template = '#intro-header-template';
     data.location = '#recoverPasswordHeader';
@@ -3750,6 +3757,7 @@ app = {
                 setupNewImages();
                 $('#versePrompt').val(app.editVerse.scripture.split(' ').slice(0, 9).toString().replace(/,/ig, " "))
                 fitTextBox('#versePrompt');
+                chooseSegment('#imagePrefix .ml-segment:first-child');
 
                 mlShowPage('addNewVerseImage');
                 showFirstImage();

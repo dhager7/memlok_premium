@@ -4948,6 +4948,26 @@ html.ml-android .ml-verse-help {
     margin-top: 12px;
     background-color: var(--ml-raised);
 }
+.ml-image-panel > .ml-image-prefix-label {
+    margin: 12px 0 6px;
+}
+.ml-prefix-help {
+    margin: 1rem 0 0;
+    padding: 0 16px;
+    color: var(--ml-text);
+    line-height: 1.35;
+}
+.ml-prefix-help > dd {
+    margin: 0 0 1.25rem;
+    color: var(--ml-text-muted);
+}
+#imagePrefix {
+    flex-wrap: wrap; /* large text needs two rows */
+}
+#imagePrefix > .ml-segment {
+    flex: 1 1 auto;
+    padding: 4px 6px;
+}
 .ml-image-btn {
     display: block;
     width: 100%;
@@ -5125,6 +5145,9 @@ html.ml-android .ml-image-panel .ml-ref-field:not(.ml-verse-field) {
 }
 html.ml-android .ml-image-panel .ml-image-icon {
     margin-right: 12px;
+}
+html.ml-android #imagePrefix > .ml-segment-on::before {
+    content: none; /* no room for the check mark beside the word */
 }
 html.ml-android .ml-image-btn {
     width: auto;
