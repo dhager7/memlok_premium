@@ -490,7 +490,7 @@ var HTMLProperties = {
 	HTMLImagePrefixHelpTitle: 'Image Types',
 	HTMLImagePrefixHelpMemlok: 'Default directions to create an image from the verse.',
 	HTMLImagePrefixHelpScene: 'Create a scene from the Bible verse if possible.',
-	HTMLImagePrefixHelpUser: 'List the images you want created on individual lines.',
+	HTMLImagePrefixHelpUser: 'List the images you want created on individual lines. Be very specific in what you want the image to be.',
 	HTMLNoImageChosen: 'No image chosen',
 	HTMLPreviewSaveInstructions: 'Tap Preview to view your custom card. If you like it, tap Save to save it to your custom card library.',
 	HTMLEditVerseHelp: 'Commas and periods separate the text into passages when it is displayed in HINTS.',
