@@ -5259,7 +5259,10 @@ html.ml-android .ml-save-page > .ml-image-btn {
     width: 100%;
 }
 html.ml-android .ml-save-page > .ml-ref-actions {
-    margin-top: 1.5rem;
+    margin-top: 12px;
+}
+html.ml-android .ml-save-page .ml-ref-btn-filled {
+    flex: 1 1 0; /* as wide as Preview */
 }
 
 /* Preview page, opened by Preview on the Preview and Save page. The page is exactly as tall as
