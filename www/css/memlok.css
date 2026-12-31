@@ -3083,8 +3083,8 @@ input[type=radio] {
 .ui-btn-dialog-medium-size-btn-message {
     font-size: 15px;
     font-weight: 700;
-    color: black ;
-    background-color: #ed7d31;
+    color: var(--ml-text);
+    background-color: var(--ml-bar);
     margin: .5rem;
 
 }

@@ -86,6 +86,12 @@ html.ml-dark .sidenav {
     background-color: var(--ml-group);
 }
 
+/* The < share > buttons in message popups blend into the popup */
+html.ml-dark .modal-footer .ui-btn-dialog-medium-size,
+html.ml-dark .modal-footer .ui-btn-dialog-medium-size-btn {
+    background-color: transparent;
+}
+
 /* The curved orange bar at the bottom of the review, preview and game pages */
 html.ml-dark .stickyFooter,
 html.ml-dark .stickyFooterS {
