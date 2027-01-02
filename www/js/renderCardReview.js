@@ -339,19 +339,21 @@ function displayVerseCard(doSync, verse) {
 }
 
 function renderImageCardDisplay(verse, doSync) {
+    if (verse && verse.picture_id) {
 
-    if (parseInt(verse.picture_id) > userImagesStartingIndex) {
-        pictureId = verse.picture_id;
-        if (!app.userImages[parseInt(pictureId)]) {
-            memlokServer.getImage(parseInt(pictureId), function (image) {
-                imageSrc = 'data:image/png;base64,' + app.userImages[parseInt(pictureId)];
+        if (parseInt(verse.picture_id) > userImagesStartingIndex) {
+            pictureId = verse.picture_id;
+            if (!app.userImages[parseInt(pictureId)]) {
+                memlokServer.getImage(parseInt(pictureId), function (image) {
+                    imageSrc = 'data:image/png;base64,' + app.userImages[parseInt(pictureId)];
+                    displayVerseCard(doSync, verse);
+                })
+            } else {
                 displayVerseCard(doSync, verse);
-            })
+            }
         } else {
             displayVerseCard(doSync, verse);
         }
-    } else {
-        displayVerseCard(doSync, verse);
     }
 
 
