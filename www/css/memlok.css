@@ -5356,6 +5356,7 @@ html.ml-android #addNewVersePreview.ui-page-active {
     border-radius: 16px;
     background-color: var(--ml-switch-off);
     transition: background-color 0.2s;
+    pointer-events: none; /* drawn over the see-through checkbox, which takes the tap */
 }
 .ml-switch::after {
     content: "";
